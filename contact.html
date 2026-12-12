@@ -18,7 +18,16 @@
     <li><a href="portfolio.html">Portfolio</a></li>
     <li><a href="articles.html">Articles</a></li>
     <li><a href="contact.html" class="active">Contact</a></li>
-    <li><a href="resume.html">Resume</a></li>
+    <li>   
+      <a href="assets/Chooladeva Piyasiri Resume.pdf" download="Chooladeva Piyasiri Resume.pdf" class="nav-cv-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3v12"></path>
+          <polyline points="8 11 12 15 16 11"></polyline>
+          <line x1="5" y1="20" x2="19" y2="20"></line>
+        </svg>
+        <span>DOWNLOAD CV</span>
+       </a>
+    </li>
   </ul>
 </nav>
 
@@ -30,38 +39,163 @@
       <p class="lede">I'm always open to discussing new data analytics projects, creative opportunities, or potential collaborations. Feel free to reach out.</p>
     </header>
 
-     <section>
-      <div class="direct-reach-section">
-      <ul class="contact-list">
-        <li><span class="k">Email</span><a href="mailto:chooladeva.lp@gmail.com">chooladeva.lp@gmail.com</a></li>
-        <li><span class="k">LinkedIn</span><a href="https://www.linkedin.com/in/chooladevapiyasiri/" target="_blank">linkedin.com/in/chooladevapiyasiri</a></li>
-        <li><span class="k">GitHub</span><a href="https://github.com/chooladevapiyasiri" target="_blank">github.com/chooladevapiyasiri</a></li>
-      </ul>
-     </section>
+    <section class="direct-reach-section" style="border-bottom:none">
+      <div class="contact-split-grid">
+        
+        <!-- 1st Grid Child (Left Column: Table + Schedule a Call) -->
+        <div class="contact-left-col">
+          <ul class="contact-list">
+            <li>
+              <span class="k">EMAIL</span>
+              <div class="contact-val-group">
+                <a href="mailto:chooladeva.lp@gmail.com">chooladeva.lp@gmail.com</a>
+                <button type="button" class="copy-email-btn" data-copy="chooladeva.lp@gmail.com">Copy</button>
+              </div>
+            </li>
+            <li>
+              <span class="k">LINKEDIN</span>
+              <a href="https://www.linkedin.com/in/chooladevapiyasiri/" target="_blank" rel="noopener noreferrer" class="contact-ext-link">
+                in/chooladevapiyasiri <span class="ext-arrow">&#8599;</span>
+              </a>
+            </li>
+            <li>
+              <span class="k">GITHUB</span>
+              <a href="https://github.com/chooladevapiyasiri" target="_blank" rel="noopener noreferrer" class="contact-ext-link">
+                github.com/chooladevapiyasiri <span class="ext-arrow">&#8599;</span>
+              </a>
+            </li>
+            <li>
+              <span class="k">BASED IN</span>
+              <span class="contact-plain-val">Colombo, Sri Lanka</span>
+            </li>
+          </ul>
 
-      <!-- Schedule Call Column -->
-     <section class="calendly-section">
-      <div class="section-head">
-        <h2>Schedule a Call</h2>
+          <div class="calendly-inline-block">
+            <h2>Schedule a Call</h2>
+            <p class="calendly-desc">Prefer a direct conversation? Pick a time that works best for you on my calendar.</p>
+            <a href="https://calendly.com/chooladeva-lp" target="_blank" rel="noopener noreferrer" class="calendly-btn">
+              <span>Book a 30-min Chat</span>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                <polyline points="15 3 21 3 21 9"></polyline>
+                <line x1="10" y1="14" x2="21" y2="3"></line>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- 2nd Grid Child (Right Column: Quick Message Form) -->
+        <div class="contact-form-box">
+          <span class="form-kicker">SEND A DIRECT MESSAGE</span>
+          <form id="quick-contact-form" action="https://api.web3forms.com/submit" method="POST" class="editorial-form">
+            <input type="hidden" name="access_key" value="YOUR_ACCESS_KEY_HERE">
+            <input type="hidden" name="subject" value="New Portfolio Message from Contact Page">
+            <input type="checkbox" name="botcheck" style="display: none;">
+
+            <div class="form-field">
+              <label for="sender-name">NAME</label>
+              <input type="text" id="sender-name" name="name" placeholder="Your name" required>
+            </div>
+
+            <div class="form-field">
+              <label for="sender-email">EMAIL</label>
+              <input type="email" id="sender-email" name="email" placeholder="you@example.com" required>
+            </div>
+
+            <div class="form-field">
+              <label for="sender-message">MESSAGE</label>
+              <textarea id="sender-message" name="message" rows="4" required></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="send-msg-btn" id="submit-msg-btn">
+                <span>Send Message</span>
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="22" y1="2" x2="11" y2="13"></line>
+                  <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                </svg>
+              </button>
+              <span id="form-status" class="form-status-msg"></span>
+            </div>
+          </form>
+        </div>
+
       </div>
-      <p class="calendly-desc">Prefer a direct conversation? Pick a time that works best for you on my calendar.</p>
-      
-      <a href="https://calendly.com/chooladeva-lp" target="_blank" rel="noopener noreferrer" class="calendly-btn">
-        <span>Book a 30-min Chat</span>
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-          <polyline points="15 3 21 3 21 9"></polyline>
-          <line x1="10" y1="14" x2="21" y2="3"></line>
-        </svg>
-      </a>
+    </section>
 
-      <div class="btn-divider"></div>
-     </section>
 
-  <!-- Copyright notice as inline hero text -->
-  <p class="copyright-text">&copy; Chooladeva Piyasiri. All rights reserved.</p>
+<!-- Full-page horizontal separator line -->
+    <div class="home-divider"></div>
 
+    <!-- Centered text links row -->
+    <div class="social-row">
+      <a href="about.html">ABOUT</a>
+      <a href="portfolio.html">PORTFOLIO</a>
+      <a href="articles.html">ARTICLES</a>
+    </div>
+
+    <!-- Content-width horizontal line below social row -->
+    <div class="home-content-divider"></div>
+
+    <!-- Copyright notice as inline hero text -->
+    <p class="copyright-text">&copy; 2026 Chooladeva Piyasiri. All rights reserved.</p>
   </div>
 </div>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    // Copy email button
+    const copyBtn = document.querySelector('.copy-email-btn');
+    if (copyBtn) {
+      copyBtn.addEventListener('click', () => {
+        const text = copyBtn.dataset.copy;
+        navigator.clipboard.writeText(text).then(() => {
+          copyBtn.textContent = 'Copied';
+          copyBtn.classList.add('copied');
+          setTimeout(() => {
+            copyBtn.textContent = 'Copy';
+            copyBtn.classList.remove('copied');
+          }, 1800);
+        });
+      });
+    }
+
+    // Quick Message Form AJAX submit
+    const form = document.getElementById('quick-contact-form');
+    const statusMsg = document.getElementById('form-status');
+    const submitBtn = document.getElementById('submit-msg-btn');
+
+    if (form) {
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        submitBtn.disabled = true;
+        statusMsg.textContent = 'Sending...';
+        statusMsg.className = 'form-status-msg';
+
+        try {
+          const response = await fetch(form.action, {
+            method: 'POST',
+            body: new FormData(form),
+            headers: { 'Accept': 'application/json' }
+          });
+          const data = await response.json();
+
+          if (data.success) {
+            statusMsg.textContent = 'Message sent. Thank you!';
+            statusMsg.classList.add('success');
+            form.reset();
+          } else {
+            statusMsg.textContent = 'Something went wrong. Please email directly.';
+            statusMsg.classList.add('error');
+          }
+        } catch (err) {
+          statusMsg.textContent = 'Network error. Please email directly.';
+          statusMsg.classList.add('error');
+        } finally {
+          submitBtn.disabled = false;
+        }
+      });
+    }
+  });
+</script>
 </body>
 </html>
