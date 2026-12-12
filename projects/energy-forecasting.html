@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Regional Energy Demand Forecasting &amp; Planning — Chooladeva Piyasiri</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="energy_demand_forecasting case-study-page">
+
+<nav class="topnav">
+  <a href="../index.html" class="brand">Chooladeva Piyasiri</a>
+  <ul class="topnav-links">
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="../about.html">About</a></li>
+    <li><a href="../portfolio.html" class="active">Portfolio</a></li>
+    <li><a href="../articles.html">Articles</a></li>
+    <li><a href="../contact.html">Contact</a></li>
+    <li>   
+      <a href="../assets/Chooladeva Piyasiri Resume.pdf" download="Chooladeva Piyasiri Resume.pdf" class="nav-cv-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3v12"></path>
+          <polyline points="8 11 12 15 16 11"></polyline>
+          <line x1="5" y1="20" x2="19" y2="20"></line>
+        </svg>
+        <span>DOWNLOAD CV</span>
+      </a>
+    </li>
+  </ul>
+</nav>
+
+<div class="content">
+  <div class="wrap">
+
+    <!-- Header Section -->
+    <header class="cs-header">
+      <a href="../portfolio.html" class="breadcrumb">&larr; Back to Portfolio</a>
+      <h1>Regional Energy Demand Forecasting &amp; Planning</h1>
+      <p class="lede">A scalable, cloud-native machine learning framework built on AWS SageMaker to forecast half-hourly regional electricity demand across five Australian states using two decades of high-frequency weather and grid load data.</p>
+      
+      <div class="meta-row">
+              <span class="tag">PYTHON</span>
+              <span class="tag">SCIKIT-LEARN</span>
+              <span class="tag">MACHINE LEARNING</span>
+              <span class="tag">EDA</span>
+              <span class="tag">DATA CLEANING</span>
+              <span class="tag">DATA VISUALIZATION</span>
+              <span class="tag">STATISTICAL ANALYSIS</span>
+      </div>
+
+      <div class="link-row">
+        <a href="https://github.com/chooladevapiyasiri/Short-term-Energy-Demand-Predictions" class="btn" target="_blank" rel="noopener">View GitHub Repository</a>
+      </div>
+    </header>
+
+    <!-- Two-Column Case Study Layout (Sticky TOC + Main Narrative) -->
+    <div class="cs-layout">
+
+      <!-- Left Sidebar: ON THIS PAGE -->
+      <aside class="cs-sidebar" aria-label="On this page">
+        <span class="cs-toc-label">ON THIS PAGE</span>
+        <nav class="cs-toc-nav">
+          <a href="#the-problem" class="cs-toc-link active">The Problem</a>
+          <a href="#the-approach" class="cs-toc-link">The Approach</a>
+          <a href="#key-decisions" class="cs-toc-link">Key Decisions</a>
+          <a href="#the-outcome" class="cs-toc-link">The Outcome</a>
+        </nav>
+      </aside>
+
+      <!-- Right Main Column -->
+      <main class="cs-main">
+
+        <!-- 1. The Problem -->
+        <section id="the-problem" class="cs-editorial-section">
+          <h2>The Problem</h2>
+          <p>Forecasting electricity demand across eastern Australia is difficult because each state has different weather patterns and energy needs. Queensland experiences summer demand peaks driven by cooling loads, whereas New South Wales, Victoria, and Tasmania peak during winter heating periods. A uniform macro-level forecasting model fails to capture these opposing seasonal drivers and daily double-peak load curves.</p>
+          <p>Integrating two decades of half-hourly meteorological logs and regional grid load records across five states (NSW, VIC, QLD, SA, and TAS), the goal was to build a pipeline that trains localized per-state estimators and deploys a stacked meta-model for accurate short-term demand planning.</p>
+
+<!-- 3-Column KPI Stat Grid -->
+          <div class="cs-stat-grid">
+            <div class="cs-stat-box">
+              <span class="cs-stat-num">5 States</span>
+              <span class="cs-stat-label">GEOGRAPHIC SCOPE &middot; NSW, VIC, QLD, SA, TAS</span>
+            </div>
+            <div class="cs-stat-box">
+              <span class="cs-stat-num">Stacked Meta-Model</span>
+              <span class="cs-stat-label">PRIMARY ESTIMATOR &middot; XGBOOST, LIGHTGBM &amp; RF</span>
+            </div>
+            <div class="cs-stat-box">
+              <span class="cs-stat-num">r = 0.394</span>
+              <span class="cs-stat-label">TOP SIGNAL &middot; WET BULB TEMPERATURE</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. The Approach -->
+        <section id="the-approach" class="cs-editorial-section">
+          <h2>The Approach</h2>
+          <p>Irregularly sampled weather sensor logs and regional grid demand series were preprocessed and analyzed on AWS SageMaker across four cloud engineering and modeling stages:</p>
+
+          <ul class="cs-bullet-list">
+            <li><strong>Temporal Alignment &amp; Outlier Mitigation</strong> Synchronized unaligned half-hourly meteorological readings with grid load records via time-aware  <code>merge_asof</code> joins, resampled to an hourly modeling table, imputed gaps with time interpolation, and capped sensor anomalies via per-region IQR bounds and Winsorization.</li>
+            <li><strong>Meteorological &amp; Behavioral Feature Engineering</strong> Derived Wet Bulb Temperature, temperature–dew point spreads, and station-to-sea-level pressure variances, paired with one-hot encoded calendar indicators and seasonal-trend target decomposition (Statsmodels).</li>
+            <li><strong>Per-Region Algorithm Benchmarking</strong> Trained seven independent model pipelines per state (Extra Trees, GBDT, CatBoost, XGBoost, LightGBM, and AdaBoost) to capture state-specific climate and load dynamics.</li>
+            <li><strong>Two-Stage Hyperparameter Tuning &amp; Stacking</strong> Ran RandomizedSearchCV for broad search followed by GridSearchCV refinement on LightGBM before combining base learners into a Random Forest Stacked Meta-Model.</li>
+          </ul>
+
+          <!-- Pipeline Diagram -->
+          <div class="pipeline-wrapper" style="margin-top: 32px;">
+            <div class="pipeline-container">
+              <div class="pipeline-step">
+                <div class="step-badge">01</div>
+                <div class="step-card">
+                  <div class="step-title">AWS SageMaker Data Preprocessing &amp; Analysis</div>
+                  <p class="step-desc">Time-interpolation for missing values, per-region IQR bound calculations, and Winsorization outlier capping</p>
+                  <span class="step-tag">SageMaker Processing</span>
+                </div>
+              </div>
+              <div class="pipeline-arrow">&darr;</div>
+              <div class="pipeline-step">
+                <div class="step-badge">02</div>
+                <div class="step-card">
+                  <div class="step-title">Feature Engineering &amp; Temporal Join</div>
+                  <p class="step-desc">Time-aware <code>merge_asof</code> joins, seasonal indicators, Wet Bulb Temp, and pressure spread derivations</p>
+                  <span class="step-tag">Feature Engineering</span>
+                </div>
+              </div>
+              <div class="pipeline-arrow">&darr;</div>
+              <div class="pipeline-step">
+                <div class="step-badge">03</div>
+                <div class="step-card">
+                  <div class="step-title">Per-Region Model Benchmarking</div>
+                  <p class="step-desc">Trained 7 independent model pipelines per state (Extra Trees, GBDT, CatBoost, XGBoost, LightGBM, AdaBoost)</p>
+                  <span class="step-tag">SageMaker Training</span>
+                </div>
+              </div>
+              <div class="pipeline-arrow">&darr;</div>
+              <div class="pipeline-step">
+                <div class="step-badge">04</div>
+                <div class="step-card">
+                  <div class="step-title">Hyperparameter Tuning &amp; Stacking</div>
+                  <p class="step-desc">RandomizedSearchCV for broad exploration, followed by GridSearchCV for focused refinement on LightGBM, then final Stacked Meta-Learner deployment</p>
+                  <span class="step-tag">Model Stacking</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="figcaption">Figure 1: End-to-end cloud-native data ingestion, feature pipeline, and stacked ensemble architecture on AWS SageMaker.</p>
+        </section>
+
+        <!-- 3. Key Decisions -->
+        <section id="key-decisions" class="cs-editorial-section">
+          <h2>Key Decisions</h2>
+
+          <div class="cs-accordion">
+            <details class="cs-accordion-item">
+              <summary>
+                <span class="acc-num">01</span>
+                <span class="acc-title">Per-State Localized Pipelines over a Unified National Model</span>
+                <span class="acc-icon">+</span>
+              </summary>
+              <div class="acc-body">
+                <p>Analysis showed that Queensland's electricity demand peaks during summer, while southern states (NSW, VIC, TAS) experience higher demand in winter. Training dedicated regional pipelines prevented opposing temperature–demand relationships from canceling out in a single global model.</p>
+              </div>
+            </details>
+
+            <details class="cs-accordion-item">
+              <summary>
+                <span class="acc-num">02</span>
+                <span class="acc-title">Engineering Wet Bulb Temperature &amp; Dew-Point Spreads</span>
+                <span class="acc-icon">+</span>
+              </summary>
+              <div class="acc-body">
+                <p>Wet Bulb Temperature captured compound heat–humidity stress that drives HVAC cooling loads, outperforming raw dry-bulb temperature as the strongest weather predictor across all five states  (<code>r = 0.394</code>).</p>
+              </div>
+            </details>
+
+            <details class="cs-accordion-item">
+              <summary>
+                <span class="acc-num">03</span>
+                <span class="acc-title">Time-Aware <code>merge_asof</code> Joins &amp; Stacked Meta-Learning</span>
+                <span class="acc-icon">+</span>
+              </summary>
+              <div class="acc-body">
+                <p>Using backward-looking <code>merge_asof</code> joins eliminated look-ahead leakage when aligning unaligned weather stations with grid timestamps, while combining tuned gradient-boosted base learners under a Random Forest meta-learner improved cross-region stability.</p>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <!-- 4. The Outcome -->
+        <section id="the-outcome" class="cs-editorial-section">
+          <h2>The Outcome</h2>
+          <p>Benchmarking across seven regression algorithms demonstrated that modern gradient-boosted trees significantly outperform simpler boosting methods when forecasting complex electricity demand. On the Queensland (QLD) test set, CatBoost Regressor achieved the strongest single-model accuracy with an  R&sup2; of 0.840 and the lowest error (337.8 MW RMSE), closely followed by LightGBM ( R&sup2;=0.827, 351.9 MW RMSE) and XGBoost ( R&sup2;=0.823, 355.4 MW RMSE). In contrast, AdaBoost trailed far behind ( R&sup2;=0.691, 470.2 MW RMSE), confirming that deeper tree-based ensembles are essential for capturing sudden, non-linear weather and load spikes. Across all five states, high-demand regions like Queensland and New South Wales consistently achieved stronger adjusted  R&sup2; fits than smaller grids like South Australia and Tasmania.</p>
+          <p>To ensure dependable performance across diverse regional climates, a Stacked Ensemble architecture was deployed, combining XGBoost and LightGBM as base learners with a Random Forest Regressor meta-model trained to correct residual error patterns. While matching XGBoost's benchmark accuracy on Queensland ( R&sup2;=0.823, 355.4 MW RMSE), this multi-model stacking approach improved generalization and prediction stability across all five state grids on unseen data.</p>
+
+          <!-- Model Benchmark Matrix -->
+          <div class="summary-box" style="padding: 0; overflow: hidden; margin: 28px 0;">
+            <table style="width: 100%; border-collapse: collapse; font-size: 0.92rem; text-align: left;">
+              <thead>
+                <tr style="border-bottom: 1px solid var(--line); background: rgba(255,255,255,0.03);">
+                  <th style="padding: 14px 18px; font-family: var(--font-mono); color: var(--text-muted);">Model Architecture</th>
+                  <th style="padding: 14px 18px; font-family: var(--font-mono); color: var(--text-muted);">R&sup2; Score</th>
+                  <th style="padding: 14px 18px; font-family: var(--font-mono); color: var(--text-muted);">RMSE (MW)</th>
+                  <th style="padding: 14px 18px; font-family: var(--font-mono); color: var(--text-muted);">Performance Profile</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr style="border-bottom: 1px solid var(--line);">
+                  <td style="padding: 14px 18px; font-weight: 600; color: #38BDF8;">CatBoost Regressor</td>
+                  <td style="padding: 14px 18px; font-weight: 600; color: #38BDF8;">0.840</td>
+                  <td style="padding: 14px 18px;">337.8</td>
+                  <td style="padding: 14px 18px;">Best single-model performance on Queensland validation.</td>
+                </tr>
+                <tr style="border-bottom: 1px solid var(--line);">
+                  <td style="padding: 14px 18px; font-weight: 600; color: #38BDF8;">LightGBM Regressor</td>
+                  <td style="padding: 14px 18px;">0.827</td>
+                  <td style="padding: 14px 18px;">351.9</td>
+                  <td style="padding: 14px 18px;">Selected for hyperparameter tuning — best accuracy/speed balance.</td>
+                </tr>
+                <tr style="border-bottom: 1px solid var(--line);">
+                  <td style="padding: 14px 18px; font-weight: 600; color: #38BDF8;">XGBoost Regressor</td>
+                  <td style="padding: 14px 18px;">0.823</td>
+                  <td style="padding: 14px 18px;">355.4</td>
+                  <td style="padding: 14px 18px;">Strong baseline tree-boosting performance.</td>
+                </tr>
+                <tr style="border-bottom: 1px solid var(--line);">
+                  <td style="padding: 14px 18px; font-weight: 600; color: #38BDF8;">Stacked Meta-Model</td>
+                  <td style="padding: 14px 18px;">0.823</td>
+                  <td style="padding: 14px 18px;">355.4</td>
+                  <td style="padding: 14px 18px;">Matched XGBoost's accuracy while improving generalization stability across regions.</td>
+                </tr>
+                <tr>
+                  <td style="padding: 14px 18px; font-weight: 600; color: #38BDF8;">AdaBoost Regressor</td>
+                  <td style="padding: 14px 18px;">0.691</td>
+                  <td style="padding: 14px 18px;">470.2</td>
+                  <td style="padding: 14px 18px;">Underperformed on non-linear load spikes.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Bottom Editorial Takeaway Callout -->
+          <blockquote class="cs-takeaway-quote">
+            Training localized per-state ensemble models with time-aligned weather data captures opposing regional climate patterns that uniform national grid model may miss.
+          </blockquote>
+        </section>
+
+      </main>
+    </div>
+
+    <!-- Full-page horizontal separator line -->
+    <div class="home-divider"></div>
+
+    <!-- Right-aligned text links row -->
+    <div class="social-row">
+      <a href="https://www.linkedin.com/in/chooladevapiyasiri/" target="_blank" rel="noopener">LINKEDIN</a>
+      <a href="mailto:chooladeva.lp@gmail.com">EMAIL</a>
+      <a href="https://github.com/chooladevapiyasiri" target="_blank" rel="noopener">GITHUB</a>
+      <a href="../contact.html">CONTACT</a>
+    </div> 
+
+    <!-- Content-width horizontal line below social row -->
+    <div class="home-content-divider"></div>
+
+    <!-- Copyright notice -->
+    <p class="copyright-text">&copy; 2026 Chooladeva Piyasiri. All rights reserved.</p>
+  </div>
+</div> 
+
+<!-- Scroll-Spy Script for "ON THIS PAGE" Sidebar -->
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const sections = document.querySelectorAll('.cs-editorial-section');
+    const navLinks = document.querySelectorAll('.cs-toc-link');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = entry.target.getAttribute('id');
+          navLinks.forEach(link => {
+            link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
+          });
+        }
+      });
+    }, {
+      rootMargin: '-20% 0px -65% 0px',
+      threshold: 0
+    });
+
+    sections.forEach(sec => observer.observe(sec));
+  });
+</script>
+
+</body>
+</html>

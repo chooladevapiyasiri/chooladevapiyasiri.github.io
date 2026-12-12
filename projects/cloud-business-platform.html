@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cloud-Based Business Operations &amp; Analytics Platform — Chooladeva Piyasiri</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="lugx_cloud_microservices case-study-page">
+
+<nav class="topnav">
+  <a href="../index.html" class="brand">Chooladeva Piyasiri</a>
+  <ul class="topnav-links">
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="../about.html">About</a></li>
+    <li><a href="../portfolio.html" class="active">Portfolio</a></li>
+    <li><a href="../articles.html">Articles</a></li>
+    <li><a href="../contact.html">Contact</a></li>
+    <li>   
+      <a href="../assets/Chooladeva Piyasiri Resume.pdf" download="Chooladeva Piyasiri Resume.pdf" class="nav-cv-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3v12"></path>
+          <polyline points="8 11 12 15 16 11"></polyline>
+          <line x1="5" y1="20" x2="19" y2="20"></line>
+        </svg>
+        <span>DOWNLOAD CV</span>
+      </a>
+    </li>
+  </ul>
+</nav>
+
+<div class="content">
+  <div class="wrap">
+
+    <!-- Header Section -->
+    <header class="cs-header">
+      <a href="../portfolio.html" class="breadcrumb">&larr; Back to Portfolio</a>
+      <h1>Cloud-Based Business Operations &amp; Analytics Platform</h1>
+      <p class="lede">An end-to-end cloud-native microservices platform and analytics architecture featuring a production-ready video game e-commerce store (Lugx Gaming) with automated Blue-Green deployments and real-time telemetry pipelines.</p>
+      
+      <div class="meta-row">
+              <span class="tag">PYTHON</span>
+              <span class="tag">SQL (POSTGRESQL)</span>
+              <span class="tag">FASTAPI</span>
+              <span class="tag">CLICKHOUSE</span>
+              <span class="tag">DOCKER</span>
+              <span class="tag">KUBERNETES (GKE)</span>
+              <span class="tag">GIT / GITHUB (ACTIONS CI/CD)</span>
+              <span class="tag">AWS S3</span>
+              <span class="tag">POWER BI</span>
+              <span class="tag">CLOUD &amp; DEVOPS</span>
+      </div>
+
+      <div class="link-row">
+        <a href="https://github.com/chooladevapiyasiri/lugx-cloud-deployment" class="btn" target="_blank" rel="noopener">View GitHub Repository</a>
+      </div>
+    </header>
+
+    <!-- Two-Column Case Study Layout (Sticky TOC + Main Narrative) -->
+    <div class="cs-layout">
+
+      <!-- Left Sidebar: ON THIS PAGE -->
+      <aside class="cs-sidebar" aria-label="On this page">
+        <span class="cs-toc-label">ON THIS PAGE</span>
+        <nav class="cs-toc-nav">
+          <a href="#the-problem" class="cs-toc-link active">The Problem</a>
+          <a href="#the-approach" class="cs-toc-link">Technical Architecture</a>
+          <a href="#security-governance" class="cs-toc-link">Security &amp; Governance</a>
+          <a href="#the-outcome" class="cs-toc-link">The Outcome</a>
+          <a href="#tools-technologies" class="cs-toc-link">Tools &amp; Technologies</a>
+        </nav>
+      </aside>
+
+      <!-- Right Main Column -->
+      <main class="cs-main">
+
+        <!-- 1. The Problem -->
+        <section id="the-problem" class="cs-editorial-section">
+          <h2>Project Overview</h2>
+          <p>The project combines DevOps/MLOps infrastructure with business intelligence through a cloud-native microservices platform for a video game e-commerce store (Lugx Gaming). It integrates rolling KL divergence monitoring for environmental data with containerized services, automated zero-downtime Blue-Green deployments on Google Kubernetes Engine (GKE) using GitHub Actions, and real-time user telemetry tracking (clicks, scrolls, and session duration). User activity data is processed through ClickHouse and AWS S3 and connected to Power BI for executive reporting. This architecture combines automated deployments with high-performance analytics, enabling real-time customer engagement monitoring without affecting microservice response times.</p>
+     
+          <!-- 3-Column KPI Stat Grid -->
+          <div class="cs-stat-grid">
+            <div class="cs-stat-box">
+              <span class="cs-stat-num">Blue-Green</span>
+              <span class="cs-stat-label">ZERO-DOWNTIME GITHUB ACTIONS</span>
+            </div>
+            <div class="cs-stat-box">
+              <span class="cs-stat-num">3</span>
+              <span class="cs-stat-label">ORCHESTRATION &amp; INGRESS</span>
+            </div>
+            <div class="cs-stat-box">
+              <span class="cs-stat-num">ClickHouse + S3</span>
+              <span class="cs-stat-label">TELEMETRY &amp; OLAP STACK</span>
+            </div>
+          </div>
+        </section>
+
+         <!-- 2. Technical Architecture & Cloud Workflow -->
+        <section id="the-approach" class="cs-editorial-section">
+          <h2>Technical Architecture &amp; Cloud Workflow</h2>
+          <p>The platform separates transactional commerce workloads from analytical telemetry ingestion across four cloud-native architectural tiers:</p>
+
+          <!-- Pipeline Diagram -->
+          <div class="pipeline-wrapper" style="margin-top: 32px;">
+            <div class="pipeline-container">
+              <div class="pipeline-step">
+                <div class="step-badge">01</div>
+                <div class="step-card">
+                  <div class="step-title">NGINX Ingress &amp; Routing</div>
+                  <p class="step-desc">Handles SSL termination, path-based routing, and automated load balancing across services</p>
+                  <span class="step-tag">NGINX Ingress</span>
+                </div>
+              </div>
+              <div class="pipeline-arrow">&darr;</div>
+              <div class="pipeline-step">
+                <div class="step-badge">02</div>
+                <div class="step-card">
+                  <div class="step-title">Microservice Layer</div>
+                  <p class="step-desc">Decoupled Game and Order services powered by FastAPI and dedicated PostgreSQL databases</p>
+                  <span class="step-tag">FastAPI + PostgreSQL</span>
+                </div>
+              </div>
+              <div class="pipeline-arrow">&darr;</div>
+              <div class="pipeline-step">
+                <div class="step-badge">03</div>
+                <div class="step-card">
+                  <div class="step-title">Real-Time Telemetry Engine</div>
+                  <p class="step-desc">Streams user clicks, page views, and scroll depth directly into ClickHouse for OLAP processing</p>
+                  <span class="step-tag">ClickHouse Analytics</span>
+                </div>
+              </div>
+              <div class="pipeline-arrow">&darr;</div>
+              <div class="pipeline-step">
+                <div class="step-badge">04</div>
+                <div class="step-card">
+                  <div class="step-title">Data Lake &amp; BI Dashboards</div>
+                  <p class="step-desc">Exports event logs to Amazon S3 for long-term storage and connects Power BI for visual reporting</p>
+                  <span class="step-tag">AWS S3 + Power BI</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="figcaption">Figure 1: Microservices layout, NGINX routing, real-time analytics streaming, and data lake ingestion architecture.</p>
+
+          <h3 style="margin-top: 32px;">Infrastructure &amp; Continuous Delivery (CI/CD)</h3>
+          <p>A production-ready Kubernetes setup paired with an automated deployment pipeline to ensure continuous availability:</p>
+          <ul class="cs-bullet-list">
+            <li><strong>Kubernetes Orchestration &amp; Service Mesh:</strong> Tested locally using Minikube before deploying to Google Kubernetes Engine (GKE). NGINX Ingress Controller manages path-based routing, SSL/TLS termination, and load balancing across the decoupled Game Service (FastAPI + PostgreSQL), Order Service (FastAPI + PostgreSQL), and Analytics Service.</li>
+            <li><strong>Zero-Downtime Blue-Green Pipeline:</strong> GitHub Actions workflow automates GCP authentication, Docker container builds, and static security vulnerability scanning on push.</li>
+            <li><strong>Automated Cutover:</strong> Deploys new builds to an inactive staging color, runs automated health check integration tests against live endpoints, and updates NGINX routing rules for seamless traffic cutover with instant rollback capability.</li>
+          </ul>
+
+          <h3 style="margin-top: 32px;">Analytics Pipeline &amp; Business Intelligence</h3>
+          <p>Captures dynamic user interactions across the storefront to enable real-time operational visibility:</p>
+          <ul class="cs-bullet-list">
+            <li><strong>Event Ingestion:</strong> Ingests frontend clickstream events, scroll depth, page views, and session durations directly into ClickHouse for high-throughput OLAP querying.</li>
+            <li><strong>Data Lake Export:</strong> Stages telemetry logs to Amazon S3 using an AWS SDK integration for decoupled storage.</li>
+            <li><strong>Power BI Integration:</strong> Connects to the exported data layer to visualize event counts by type, page views by page, scroll depth distribution, and average session duration per page.</li>
+          </ul>
+        </section>
+
+        <!-- 3. Security, Governance & Observability -->
+        <section id="security-governance" class="cs-editorial-section">
+          <h2>Security, Governance &amp; Observability</h2>
+
+          <ul class="rec-list">
+            <li>
+              <span class="n">01</span>
+              <div>
+                <strong>Secrets Management &amp; RBAC:</strong> Enforced least-privilege cluster access via Kubernetes RBAC, with sensitive credentials (GCP service keys, Docker tokens) secured using GitHub Secrets and branch protection rules restricting deployment to trusted contributors.
+              </div>
+            </li>
+            <li>
+              <span class="n">02</span>
+              <div>
+                <strong>Automated Container Guardrails:</strong> Implemented static vulnerability scanning on Docker images within CI pipelines prior to registry pushes, enforced alongside protected main-branch deployment policies.
+              </div>
+            </li>
+            <li>
+              <span class="n">03</span>
+              <div>
+                <strong>Centralized Cluster Observability:</strong> Configured Google Cloud Operations Suite (Stackdriver) for centralized cluster logging, resource metric monitoring, and distributed tracing across all active microservices.
+              </div>
+            </li>
+          </ul>
+        </section>
+
+        <!-- 4. Real-Time Telemetry & BI Stack -->
+        <section id="the-outcome" class="cs-editorial-section">
+          <h2>Real-Time Telemetry & BI Stack</h2>
+          <p>A functional breakdown of the analytical processing layers supporting operational and business visibility:</p>
+
+          <!-- Telemetry & BI Architecture Breakdown Table -->
+          <div class="summary-box" style="padding: 0; overflow: hidden; margin: 28px 0 0 0;">
+            <table style="width: 100%; border-collapse: collapse; font-size: 0.92rem; text-align: left;">
+              <thead>
+                <tr style="border-bottom: 1px solid var(--line); background: rgba(255,255,255,0.03);">
+                  <th style="padding: 14px 18px; font-family: var(--font-mono); color: var(--text-muted);">Architecture Layer</th>
+                  <th style="padding: 14px 18px; font-family: var(--font-mono); color: var(--text-muted);">Core Technology</th>
+                  <th style="padding: 14px 18px; font-family: var(--font-mono); color: var(--text-muted);">Functional Role</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr style="border-bottom: 1px solid var(--line);">
+                  <td style="padding: 14px 18px; font-weight: 600; color: #38BDF8;">Real-Time Analytics Engine</td>
+                  <td style="padding: 14px 18px;">ClickHouse Engine</td>
+                  <td style="padding: 14px 18px;">Captures clickstream, scroll depth, and page view events for high-throughput OLAP querying.</td>
+                </tr>
+                <tr style="border-bottom: 1px solid var(--line);">
+                  <td style="padding: 14px 18px; font-weight: 600; color: #38BDF8;">Data Lake Storage Layer</td>
+                  <td style="padding: 14px 18px;">Amazon S3</td>
+                  <td style="padding: 14px 18px;">Exports event logs to AWS S3 for long-term storage and decoupled analytical access.</td>
+                </tr>
+                <tr>
+                  <td style="padding: 14px 18px; font-weight: 600; color: #38BDF8;">Executive BI Reporting</td>
+                  <td style="padding: 14px 18px;">Microsoft Power BI</td>
+                  <td style="padding: 14px 18px;">Visualizes event counts by type, page views, scroll depth distribution, and average session duration.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <!-- 5. Tools & Technologies -->
+        <section id="tools-technologies" class="cs-editorial-section">
+          <h2>Tools &amp; Technologies</h2>
+
+          <ul class="rec-list">
+            <li>
+              <span class="n">01</span>
+              <div>
+                <strong>Containerization &amp; Orchestration:</strong> Kubernetes, Google Kubernetes Engine (GKE), Docker, Minikube, NGINX Ingress.
+              </div>
+            </li>
+            <li>
+              <span class="n">02</span>
+              <div>
+                <strong>CI/CD &amp; MLOps:</strong> GitHub Actions, Docker Hub, GCP IAM, Blue-Green Deployment Strategies.
+              </div>
+            </li>
+            <li>
+              <span class="n">03</span>
+              <div>
+                <strong>Backend Services &amp; Databases:</strong> Python, FastAPI, PostgreSQL, ClickHouse.
+              </div>
+            </li>
+            <li>
+              <span class="n">04</span>
+              <div>
+                <strong>Cloud &amp; Business Intelligence:</strong> Amazon S3, Google Cloud Platform (GCP), Microsoft Power BI.
+              </div>
+            </li>
+          </ul>
+        </section>
+      </main>
+    </div>
+
+    <!-- Full-page horizontal separator line -->
+    <div class="home-divider"></div>
+
+    <!-- Right-aligned text links row -->
+    <div class="social-row">
+      <a href="https://www.linkedin.com/in/chooladevapiyasiri/" target="_blank" rel="noopener">LINKEDIN</a>
+      <a href="mailto:chooladeva.lp@gmail.com">EMAIL</a>
+      <a href="https://github.com/chooladevapiyasiri" target="_blank" rel="noopener">GITHUB</a>
+      <a href="../contact.html">CONTACT</a>
+    </div> 
+
+    <!-- Content-width horizontal line below social row -->
+    <div class="home-content-divider"></div>
+
+    <!-- Copyright notice -->
+    <p class="copyright-text">&copy; 2026 Chooladeva Piyasiri. All rights reserved.</p>
+  </div>
+</div> 
+
+<!-- Scroll-Spy Script for "ON THIS PAGE" Sidebar -->
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const sections = document.querySelectorAll('.cs-editorial-section');
+    const navLinks = document.querySelectorAll('.cs-toc-link');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = entry.target.getAttribute('id');
+          navLinks.forEach(link => {
+            link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
+          });
+        }
+      });
+    }, {
+      rootMargin: '-20% 0px -65% 0px',
+      threshold: 0
+    });
+
+    sections.forEach(sec => observer.observe(sec));
+  });
+</script>
+
+</body>
+</html>

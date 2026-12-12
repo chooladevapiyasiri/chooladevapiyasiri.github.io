@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Supermarket Demand Forecasting &amp; Inventory Planning — Chooladeva Piyasiri</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="supermarket_sales_forecasting case-study-page">
+
+<nav class="topnav">
+  <a href="../index.html" class="brand">Chooladeva Piyasiri</a>
+  <ul class="topnav-links">
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="../about.html">About</a></li>
+    <li><a href="../portfolio.html" class="active">Portfolio</a></li>
+    <li><a href="../articles.html">Articles</a></li>
+    <li><a href="../contact.html">Contact</a></li>
+    <li>   
+      <a href="../assets/Chooladeva Piyasiri Resume.pdf" download="Chooladeva Piyasiri Resume.pdf" class="nav-cv-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3v12"></path>
+          <polyline points="8 11 12 15 16 11"></polyline>
+          <line x1="5" y1="20" x2="19" y2="20"></line>
+        </svg>
+        <span>DOWNLOAD CV</span>
+      </a>
+    </li>
+  </ul>
+</nav>
+
+<div class="content">
+  <div class="wrap">
+
+    <!-- Header Section -->
+    <header class="cs-header">
+      <a href="../portfolio.html" class="breadcrumb">&larr; Back to Portfolio</a>
+      <h1>Supermarket Demand Forecasting &amp; Inventory Planning</h1>
+      <p class="lede">A modular machine learning pipeline engineered to forecast next-week sales volume for high-velocity product categories across five supermarket outlets, enabling data-driven inventory optimization and stockout reduction.</p>
+      
+      <div class="meta-row">
+        <span class="tag">Python</span>
+        <span class="tag">Scikit-Learn</span>
+        <span class="tag">pandas</span>
+        <span class="tag">NumPy</span>
+        <span class="tag">Matplotlib</span>
+        <span class="tag">Seaborn</span>
+      </div>
+
+      <div class="link-row">
+        <a href="https://github.com/chooladevapiyasiri/Supermarket_Sales_Forecasting/tree/main" class="btn" target="_blank" rel="noopener">View GitHub Repository</a>
+      </div>
+    </header>
+
+    <!-- Two-Column Case Study Layout (Sticky TOC + Main Narrative) -->
+    <div class="cs-layout">
+
+      <!-- Left Sidebar: ON THIS PAGE -->
+      <aside class="cs-sidebar" aria-label="On this page">
+        <span class="cs-toc-label">ON THIS PAGE</span>
+        <nav class="cs-toc-nav">
+          <a href="#the-problem" class="cs-toc-link active">The Problem</a>
+          <a href="#the-approach" class="cs-toc-link">The Approach</a>
+          <a href="#key-decisions" class="cs-toc-link">Key Decisions</a>
+          <a href="#the-outcome" class="cs-toc-link">The Outcome</a>
+          <a href="#visual-artifacts" class="cs-toc-link">Visual Artifacts</a>
+        </nav>
+      </aside>
+
+      <!-- Right Main Column -->
+      <main class="cs-main">
+
+        <!-- 1. The Problem -->
+        <section id="the-problem" class="cs-editorial-section">
+          <h2>The Problem</h2>
+          <p>Supermarket supply chains managing fast-moving consumer goods often rely on rigid, static reordering rules that fail to adapt to outlet-level demand shifts and changing weekly demand. Under-ordering can lead to stock shortages of popular products, while over-ordering causes excess inventory of perishable goods, resulting in lost sales and unnecessary costs.</p>
+          <p>The goal was to build a modular machine learning pipeline capable of forecasting next week's aggregate sales volume at the granular <code>[Outlet ID] | [Item Category] | [Week]</code> level across five supermarket outlets and three item categories (Grocery, Beverages, and Chilled).</p>
+
+          <!-- 3-Column KPI Stat Grid -->
+          <div class="cs-stat-grid">
+            <div class="cs-stat-box">
+              <span class="cs-stat-num">5</span>
+              <span class="cs-stat-label">SUPERMARKET OUTLETS</span>
+            </div>
+            <div class="cs-stat-box">
+              <span class="cs-stat-num">t+1</span>
+              <span class="cs-stat-label">NEXT WEEK FORECAST HORIZON</span>
+            </div>
+            <div class="cs-stat-box">
+              <span class="cs-stat-num">MAPE</span>
+              <span class="cs-stat-label">KEY-LEVEL EVALUATION</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. The Approach -->
+        <section id="the-approach" class="cs-editorial-section">
+          <h2>The Approach</h2>
+          <p>Before modeling, exploratory statistical testing and time-series decomposition uncovered consistent weekly seasonality, store-to-store baseline variance, and distinct category velocity across Grocery, Beverages, and Chilled categories. The forecasting workflow was structured as a series of single-purpose notebooks, each handling a specific task, with shared utilities coordinating the overall process:</p>
+
+          <ul class="cs-bullet-list">
+            <li><strong>Data Preprocessing &amp; Key Alignment:</strong> Cleaned raw transactional records and implemented strict <code>[Outlet ID] | [Item Category] | [Week]</code> composite keys aligned with weekly purchasing trends.</li>
+            <li><strong>Target &amp; Rolling Feature Engineering:</strong> Defined next-week sales (<code>t+1</code>) as the prediction target and engineered multi-week rolling statistics, historical lags, calendar signals, and store-level indicators.</li>
+            <li><strong>Master Table Consolidation &amp; Encoding:</strong> Unified engineered features into a modeling master table and applied categorical encoding prior to pipeline fitting.</li>
+            <li><strong>Pipeline Fitting &amp; Key-Level Evaluation:</strong> Trained and evaluated machine learning models via time-aware train/test splitting using Mean Absolute Percentage Error (MAPE) and feature importance diagnostics.</li>
+          </ul>
+
+          <!-- Pipeline Diagram -->
+          <div class="pipeline-wrapper" style="margin-top: 32px;">
+            <div class="pipeline-container">
+              <div class="pipeline-step">
+                <div class="step-badge">01</div>
+                <div class="step-card">
+                  <div class="step-title">Data Preprocessing &amp; Key Creation</div>
+                  <p class="step-desc">Cleans raw data sources and establishes primary keys across outlet, category, and week</p>
+                  <span class="step-tag">src/model</span>
+                </div>
+              </div>
+              <div class="pipeline-arrow">&darr;</div>
+              <div class="pipeline-step">
+                <div class="step-badge">02</div>
+                <div class="step-card">
+                  <div class="step-title">Target &amp; Feature Engineering</div>
+                  <p class="step-desc">Defines next-week sales as the prediction target and builds sales, time, and store-related features</p>
+                  <span class="step-tag">src/model</span>
+                </div>
+              </div>
+              <div class="pipeline-arrow">&darr;</div>
+              <div class="pipeline-step">
+                <div class="step-badge">03</div>
+                <div class="step-card">
+                  <div class="step-title">Master Table &amp; Encoding</div>
+                  <p class="step-desc">Consolidates engineered features into a master table and encodes categorical variables</p>
+                  <span class="step-tag">src/models</span>
+                </div>
+              </div>
+              <div class="pipeline-arrow">&darr;</div>
+              <div class="pipeline-step">
+                <div class="step-badge">04</div>
+                <div class="step-card">
+                  <div class="step-title">Pipeline Fitting &amp; Key-Level Evaluation</div>
+                  <p class="step-desc">Trained and evaluated a <code>GradientBoostingRegressor</code> pipeline via time-aware train/test splitting using R&sup2;, Total and Key-Level Mean Absolute Percentage Error (MAPE), MAE, and feature importance diagnostics.</p>
+                  <span class="step-tag">src/models</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="figcaption">Figure 1: Sequential notebook pipeline — preprocessing through model training and evaluation.</p>
+
+          <p><strong>Modular Repository Layout:</strong> Rather than a single monolithic script, each pipeline stage lives in a numbered notebook under <code>src/</code>, with shared logic and orchestration centralized in a  <code>utils/</code> module:</p>
+          <pre><code>src/
+├── model/    # Numbered, sequential notebooks: preprocessing → primary key
+│             # &amp; target creation → feature engineering → master table →
+│             # encoding → pipeline fitting → train/test split →
+│             # model training → feature importance
+└── utils/    # Data-source loading scripts, shared utility functions,
+              # and a run_script notebook that orchestrates the sequence</code></pre>
+        </section>
+
+        <!-- 3. Key Decisions -->
+        <section id="key-decisions" class="cs-editorial-section">
+          <h2>Key Decisions</h2>
+
+          <div class="cs-accordion">
+            <details class="cs-accordion-item">
+              <summary>
+                <span class="acc-num">01</span>
+                <span class="acc-title">Operational Key Alignment vs. Global Aggregation</span>
+                <span class="acc-icon">+</span>
+              </summary>
+              <div class="acc-body">
+                <p>Evaluating models strictly at the <code>[Outlet | Category | Week]</code> key level prevented high sales at larger stores from hiding potential stock shortages at smaller outlets.</p>
+              </div>
+            </details>
+
+            <details class="cs-accordion-item">
+              <summary>
+                <span class="acc-num">02</span>
+                <span class="acc-title">Sequential Single-Purpose Notebooks vs. Monolithic Script</span>
+                <span class="acc-icon">+</span>
+              </summary>
+              <div class="acc-body">
+                <p>Splitting preprocessing, key/target creation, feature engineering, and model training into individual notebooks made every stage easier to understand, check, debug, and extend to additional stores.</p>
+              </div>
+            </details>
+
+            <details class="cs-accordion-item">
+              <summary>
+                <span class="acc-num">03</span>
+                <span class="acc-title">Multi-Week Rolling Statistics over Point-in-Time Lags</span>
+                <span class="acc-icon">+</span>
+              </summary>
+              <div class="acc-body">
+                <p>Constructing rolling demand windows alongside point-in-time historical lags identified consistent increases or decreases in demand, rather than relying on individual weekly sales figures.</p>
+              </div>
+            </details>
+          </div>
+        </section>
+
+<!-- 4. The Outcome -->
+        <section id="the-outcome" class="cs-editorial-section">
+          <h2>The Outcome</h2>
+          <p>The <code>GradientBoostingRegressor</code> forecasting framework explains 92.6% of weekly demand variance (R² = 0.926$, Adjusted R² = 0.922$) with a Total Mean Absolute Percentage Error (MAPE) of 12.72% across aggregate volume (and a 24.39% average key-level MAPE, MAE of 84.71 units, and RMSLE of 1.81). Exploratory sales analysis revealed clear monthly, weekly, and product-level demand patterns that can support better inventory planning. Monthly sales increased from 35,348 units in Month 1 to a peak of 83,595 units in Month 5, before falling to 28,373 units in Month 10. Within each month, demand was highest in Week 4 (143,012 units) and Week 1 (139,840 units), suggesting stronger purchasing activity around payday periods. Sales also increased towards the weekend, with Saturday (98,054 units) and Sunday (90,398 units) recording the highest volumes. Grocery consistently led daily sales across all departments, reaching 62,785 units on Saturdays, followed by Beverages and Chilled goods.</p>
+          <p>Store and product-level analysis showed that Store D (28.2%), Store A (27.3%), and Store C (23.0%) accounted for nearly 80% of total sales, while Store E contributed only 6.2%. The highest-selling products included Ambient Instant Noodles (95,536 units), Ambient Liquid Milk (77,618 units), and Rice (48,830 units).</p>
+
+          <!-- 3-Column Model Evaluation KPI Stat Grid -->
+          <div class="cs-stat-grid">
+            <div class="cs-stat-box">
+              <span class="cs-stat-num">0.926</span>
+              <span class="cs-stat-label">R-SQUARED (ADJ. 0.922)</span>
+            </div>
+            <div class="cs-stat-box">
+              <span class="cs-stat-num">12.72%</span>
+              <span class="cs-stat-label">TOTAL MAPE (24.39% AVG)</span>
+            </div>
+            <div class="cs-stat-box">
+              <span class="cs-stat-num">84.71</span>
+              <span class="cs-stat-label">MEAN ABSOLUTE ERROR</span>
+            </div>
+          </div>
+
+          <!-- Retail Supply Chain Impact Table -->
+          <div class="summary-box" style="padding: 0; overflow: hidden; margin: 28px 0;">
+            <table style="width: 100%; border-collapse: collapse; font-size: 0.92rem; text-align: left;">
+              <thead>
+                <tr style="border-bottom: 1px solid var(--line); background: rgba(255,255,255,0.03);">
+                  <th style="padding: 14px 18px; font-family: var(--font-mono); color: var(--text-muted);">Impact Pillar</th>
+                  <th style="padding: 14px 18px; font-family: var(--font-mono); color: var(--text-muted);">Operational Mechanism</th>
+                  <th style="padding: 14px 18px; font-family: var(--font-mono); color: var(--text-muted);">Business Outcome</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr style="border-bottom: 1px solid var(--line);">
+                  <td style="padding: 14px 18px; font-weight: 600; color: #38BDF8;">Inventory Optimization</td>
+                  <td style="padding: 14px 18px;">Gradient Boosting forecasts achieving 12.72% total MAPE (R&sup2; = 0.926$)</td>
+                  <td style="padding: 14px 18px;">Prevents revenue loss from stockouts on high-velocity FMCG lines</td>
+                </tr>
+                <tr style="border-bottom: 1px solid var(--line);">
+                  <td style="padding: 14px 18px; font-weight: 600; color: #38BDF8;">Capital Preservation</td>
+                  <td style="padding: 14px 18px;">Demand-matched inventory reordering schedules (84.71 units MAE)</td>
+                  <td style="padding: 14px 18px;">Limits holding costs &amp; perishable spoilage from over-ordering</td>
+                </tr>
+                <tr>
+                  <td style="padding: 14px 18px; font-weight: 600; color: #38BDF8;">Operational Scale</td>
+                  <td style="padding: 14px 18px;">Sequential, single-purpose notebook pipeline under <code>src/</code></td>
+                  <td style="padding: 14px 18px;">Enables clear, auditable extension to new outlets and categories</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>Future improvement steps include external demand drivers (promotional calendars, discount pricing signals, and localized weather data) and upgrading to Gradient Boosted Decision Trees (XGBoost, LightGBM, and CatBoost) to further reduce low-volume outlet MAPE (RMSLE 1.81). Adding hierarchical top-down/bottom-up reconciliation and packaging the scoring pipeline into a REST API will also enable automated, real-time inventory recommendations for supply chain teams.</p>
+
+          <!-- Bottom Editorial Takeaway Callout -->
+          <blockquote class="cs-takeaway-quote">
+            GradientBoostingRegressor achieved strong predictive accuracy by sequentially correcting residual errors and capturing non-linear interactions across multi-week rolling demand windows, lag patterns, pay-cycle seasonality, and store-specific velocity baselines.
+          </blockquote>
+        </section>
+<!-- 4. Visual Artifacts -->
+        <section id="visual-artifacts" class="cs-editorial-section">
+          <h2>Visual Artifacts</h2>
+          <p>Exploratory visual diagnostics uncovered the temporal seasonality, store concentration, category velocity, and outlet infrastructure drivers that shaped feature engineering.</p>
+
+          <!-- Row 1: Monthly & Intra-Month Seasonality -->
+          <div class="artifact-grid-2">
+            <figure class="artifact-card">
+              <div class="artifact-card-header">
+                <span class="artifact-label">Temporal Trend</span>
+                <span class="artifact-badge">Monthly</span>
+              </div>
+              <div class="artifact-media">
+                <img src="assets/demand_forecasting/1.png" alt="Distribution of Sales by Month bar chart showing a peak in Month 5 at 83,595 units" loading="lazy">
+              </div>
+              <figcaption class="artifact-caption">
+                Sales rise steadily from Month 1 to a peak in Month 5 before declining through Month 10, capturing broad seasonal demand shifts.
+              </figcaption>
+            </figure>
+
+            <figure class="artifact-card">
+              <div class="artifact-card-header">
+                <span class="artifact-label">Pay-Cycle Rhythm</span>
+                <span class="artifact-badge">Week of Month</span>
+              </div>
+              <div class="artifact-media">
+                <img src="assets/demand_forecasting/2.png" alt="Distribution of Sales by the Week of Month bar chart" loading="lazy">
+              </div>
+              <figcaption class="artifact-caption">
+                Demand peaks during Week 4 and Week 1 around monthly salary cycles, while Week 5 reflects fewer calendar days.
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Row 2: Weekly & Department Demand -->
+          <div class="artifact-grid-2">
+            <figure class="artifact-card">
+              <div class="artifact-card-header">
+                <span class="artifact-label">Weekly Cadence</span>
+                <span class="artifact-badge">Day of Week</span>
+              </div>
+              <div class="artifact-media">
+                <img src="assets/demand_forecasting/3.png" alt="Distribution of Sales by the Day of Week bar chart" loading="lazy">
+              </div>
+              <figcaption class="artifact-caption">
+                Weekend shopping drives peak volume on Saturday and Sunday, whereas early-week volume dips to a low on Monday.
+              </figcaption>
+            </figure>
+
+            <figure class="artifact-card">
+              <div class="artifact-card-header">
+                <span class="artifact-label">Department Velocity</span>
+                <span class="artifact-badge">3 Lines</span>
+              </div>
+              <div class="artifact-media">
+                <img src="assets/demand_forecasting/4.png" alt="Distribution of Day of Week Sales by the Item Department grouped bar chart" loading="lazy">
+              </div>
+              <figcaption class="artifact-caption">
+                Grocery dominates daily volume across every day of the week, followed by Beverages and lower-volume Chilled lines.
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Row 3: Outlet Share & Top Categories -->
+          <div class="artifact-grid-2">
+            <figure class="artifact-card">
+              <div class="artifact-card-header">
+                <span class="artifact-label">Store Footprint</span>
+                <span class="artifact-badge">5 Outlets</span>
+              </div>
+              <div class="artifact-media">
+                <img src="assets/demand_forecasting/5.png" alt="Distribution of Sales by the Outlet pie chart" loading="lazy">
+              </div>
+              <figcaption class="artifact-caption">
+                Store D, Store A, and Store C generate nearly four-fifths of total volume, while Store E accounts for 6.2%.
+              </figcaption>
+            </figure>
+
+            <figure class="artifact-card">
+              <div class="artifact-card-header">
+                <span class="artifact-label">SKU Velocity</span>
+                <span class="artifact-badge">Top 10</span>
+              </div>
+              <div class="artifact-media">
+                <img src="assets/demand_forecasting/6.png" alt="Distribution of Sales by the Top Ten Item Categories horizontal bar chart" loading="lazy">
+              </div>
+              <figcaption class="artifact-caption">
+                Ambient Instant Noodles, Ambient Liquid Milk, and Rice lead all categories as core high-turnover replenishment staples.
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Row 4: Outlet Infrastructure Drivers -->
+          <div class="artifact-grid-2">
+            <figure class="artifact-card">
+              <div class="artifact-card-header">
+                <span class="artifact-label">Floor Space</span>
+                <span class="artifact-badge">Outlet Area</span>
+              </div>
+              <div class="artifact-media">
+                <img src="assets/demand_forecasting/7.png" alt="Distribution of Sales by the Outlet Area treemap" loading="lazy">
+              </div>
+              <figcaption class="artifact-caption">
+                The 11,237 sq. ft. and 10,150 sq. ft. outlets outperform the largest 14,425 sq. ft. site, showing location beats raw floor size alone.
+              </figcaption>
+            </figure>
+
+            <figure class="artifact-card">
+              <div class="artifact-card-header">
+                <span class="artifact-label">Customer Access</span>
+                <span class="artifact-badge">Parking Capacity</span>
+              </div>
+              <div class="artifact-media">
+                <img src="assets/demand_forecasting/8.png" alt="Distribution of Sales by the No. of Outlet Parking Lots bar chart" loading="lazy">
+              </div>
+              <figcaption class="artifact-caption">
+                Sales scale strongly with parking capacity, rising from 51,562 units at 12-lot outlets to 249,788 units at outlets with 68 parking lots.
+              </figcaption>
+            </figure>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Full-page horizontal separator line -->
+    <div class="home-divider"></div>
+
+    <!-- Right-aligned text links row -->
+    <div class="social-row">
+      <a href="https://www.linkedin.com/in/chooladevapiyasiri/" target="_blank" rel="noopener">LINKEDIN</a>
+      <a href="mailto:chooladeva.lp@gmail.com">EMAIL</a>
+      <a href="https://github.com/chooladevapiyasiri" target="_blank" rel="noopener">GITHUB</a>
+      <a href="../contact.html">CONTACT</a>
+    </div> 
+
+    <!-- Content-width horizontal line below social row -->
+    <div class="home-content-divider"></div>
+
+    <!-- Copyright notice -->
+    <p class="copyright-text">&copy; 2026 Chooladeva Piyasiri. All rights reserved.</p>
+  </div>
+</div> 
+
+<!-- Scroll-Spy Script for "ON THIS PAGE" Sidebar -->
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const sections = document.querySelectorAll('.cs-editorial-section');
+    const navLinks = document.querySelectorAll('.cs-toc-link');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = entry.target.getAttribute('id');
+          navLinks.forEach(link => {
+            link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
+          });
+        }
+      });
+    }, {
+      rootMargin: '-20% 0px -65% 0px',
+      threshold: 0
+    });
+
+    sections.forEach(sec => observer.observe(sec));
+  });
+</script>
+
+</body>
+</html>

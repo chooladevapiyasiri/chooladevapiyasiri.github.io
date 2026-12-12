@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diabetic Retinopathy Severity Grading: Custom CNN vs. Transfer Learning — Chooladeva Piyasiri</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="dr_classification case-study-page">
+
+<nav class="topnav">
+  <a href="../index.html" class="brand">Chooladeva Piyasiri</a>
+  <ul class="topnav-links">
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="../about.html">About</a></li>
+    <li><a href="../portfolio.html" class="active">Portfolio</a></li>
+    <li><a href="../articles.html">Articles</a></li>
+    <li><a href="../contact.html">Contact</a></li>
+    <li>   
+      <a href="../assets/Chooladeva Piyasiri Resume.pdf" download="Chooladeva Piyasiri Resume.pdf" class="nav-cv-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3v12"></path>
+          <polyline points="8 11 12 15 16 11"></polyline>
+          <line x1="5" y1="20" x2="19" y2="20"></line>
+        </svg>
+        <span>DOWNLOAD CV</span>
+      </a>
+    </li>
+  </ul>
+</nav>
+
+<div class="content">
+  <div class="wrap">
+
+    <!-- Header Section -->
+    <header class="cs-header">
+      <a href="../portfolio.html" class="breadcrumb">&larr; Back to Portfolio</a>
+      <h1>Diabetic Retinopathy Severity Grading: Custom CNN vs. Transfer Learning</h1>
+      <p class="lede">A deep learning framework engineered to grade Diabetic Retinopathy (DR) severity across five clinical stages using ~35,000 retinal fundus images, stress-testing Custom CNN and Transfer Learning architectures for clinical trustworthiness.</p>
+      
+      <div class="meta-row">
+              <span class="tag">PYTHON</span>
+              <span class="tag">SCIKIT-LEARN</span>
+              <span class="tag">PYTORCH</span>
+              <span class="tag">MACHINE LEARNING</span>
+              <span class="tag">EDA</span>
+              <span class="tag">DATA CLEANING</span>
+              <span class="tag">DATA VISUALIZATION</span>
+              <span class="tag">DEEP LEARNING</span>
+              <span class="tag">COMPUTER VISION</span>
+      </div>
+
+      <div class="link-row">
+        <a href="https://github.com/chooladevapiyasiri/Diabetic-Retinopathy-Classification" class="btn" target="_blank" rel="noopener">View GitHub Repository</a>
+      </div>
+    </header>
+
+    <!-- Two-Column Case Study Layout (Sticky TOC + Main Narrative) -->
+    <div class="cs-layout">
+
+      <!-- Left Sidebar: ON THIS PAGE -->
+      <aside class="cs-sidebar" aria-label="On this page">
+        <span class="cs-toc-label">ON THIS PAGE</span>
+        <nav class="cs-toc-nav">
+          <a href="#the-problem" class="cs-toc-link active">The Problem</a>
+          <a href="#the-approach" class="cs-toc-link">The Approach</a>
+          <a href="#key-decisions" class="cs-toc-link">Key Decisions</a>
+          <a href="#the-outcome" class="cs-toc-link">The Outcome</a>
+          <a href="#visual-artifacts" class="cs-toc-link">Visual Artifacts</a>
+        </nav>
+      </aside>
+
+      <!-- Right Main Column -->
+      <main class="cs-main">
+
+        <!-- 1. The Problem -->
+        <section id="the-problem" class="cs-editorial-section">
+          <h2>The Problem</h2>
+          <p>Diabetic Retinopathy (DR) is a major cause of preventable blindness, but manually examining thousands of retinal images places a significant workload on eye specialists. AI can help automate severity grading across five clinical stages, from healthy eyes (Grade 0) to severe, sight-threatening proliferative DR (Grade 4). Automated screening of Diabetic Retinopathy (DR) requires accurate grading accuracy alongside verifiable clinical safety, probability calibration, and the ability to handle variations in real-world retinal images. Standard classification pipelines often suffer from cross-eye data leakage, severe class imbalance (73.5% Healthy Grade 0 vs. <5% Severe/Proliferative Grades 3–4), and overconfident predictions.</p>
+          <p>The objective was to compare Transfer Learning (EfficientNet-B4) against a custom Squeeze-and-Excitation ResNet architecture (RetinalNet) across five clinical severity stages. The evaluation focused on Quadratic Weighted Kappa (QWK), Grade 4 Proliferative Recall, Grad-CAM lesion localization, and prevalence bias across 53,000 unlabeled retinal images.</p>
+
+         <!-- 3-Column KPI Stat Grid -->
+          <div class="cs-stat-grid">
+            <div class="cs-stat-box">
+              <span class="cs-stat-num">~35,000</span>
+              <span class="cs-stat-label">LABELED RETINAL IMAGES</span>
+            </div>
+            <div class="cs-stat-box">
+              <span class="cs-stat-num">73.5%</span>
+              <span class="cs-stat-label">GRADE 0 (HEALTHY) CLASS SKEW</span>
+            </div>
+            <div class="cs-stat-box">
+              <span class="cs-stat-num">53,000+</span>
+              <span class="cs-stat-label">UNLABELED IMAGES (BIAS AUDIT)</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. The Approach -->
+        <section id="the-approach" class="cs-editorial-section">
+          <h2>The Approach</h2>
+          <p>Because 87% of patients exhibited matching disease grades across both eyes, raw retinal scans were partitioned strictly at the patient level before passing through a five-stage computer vision preprocessing and training workflow:</p>
+
+          <ul class="cs-bullet-list">
+            <li><strong>Patient-Level Split &amp; Spatial Normalization:</strong> Enforced zero cross-eye leakage across train/test sets, trimmed non-informative black borders, scaled retinas to a uniform radius, and applied square padding with circular masking.</li>
+            <li><strong>Ben Graham Contrast Enhancement:</strong>  Isolated channel color variances to amplify subtle retinal lesions such as microaneurysms, hemorrhages, and hard exudates.</li>
+            <li><strong>Class Imbalance Mitigation:</strong> Combined focal loss, weighted sampling, and Mixup data augmentation to improve learning from underrepresented advanced disease stages.</li>
+            <li><strong>Dual-Architecture Benchmarking &amp; Safety Audit:</strong> Trained ImageNet-pretrained EfficientNet-B4 (two-phase frozen warm-up and progressive unfreezing) alongside a custom SE-ResNet (RetinalNet with Kaiming initialization and warmup schedule), followed by Grad-CAM, calibration, and 53,000-image bias audits.</li>
+          </ul>
+
+          <!-- Pipeline Diagram -->
+          <div class="pipeline-wrapper" style="margin-top: 32px;">
+            <div class="pipeline-container">
+              <div class="pipeline-step">
+                <div class="step-badge">01</div>
+                <div class="step-card">
+                  <div class="step-title">Raw Fundus Ingestion</div>
+                  <p class="step-desc">~35,000 retinal images with patient-level splitting to prevent eye leakage</p>
+                </div>
+              </div>
+              <div class="pipeline-arrow">&darr;</div>
+              <div class="pipeline-step">
+                <div class="step-badge">02</div>
+                <div class="step-card">
+                  <div class="step-title">5-Stage Image Preprocessing</div>
+                  <p class="step-desc">Auto-cropping, radius scaling, padding, Ben Graham contrast enhancement &amp; circular masking</p>
+                  <span class="step-tag">Data Engineering</span>
+                </div>
+              </div>
+              <div class="pipeline-arrow">&darr;</div>
+              <div class="pipeline-step">
+                <div class="step-badge">03</div>
+                <div class="step-card">
+                  <div class="step-title">Architectural Benchmarking</div>
+                  <p class="step-desc">Comparing Transfer Learning (EfficientNet-B4) vs. Custom SE-ResNet (RetinalNet)</p>
+                  <span class="step-tag">Model Training</span>
+                </div>
+              </div>
+              <div class="pipeline-arrow">&darr;</div>
+              <div class="pipeline-step">
+                <div class="step-badge">04</div>
+                <div class="step-card">
+                  <div class="step-title">Trustworthiness Evaluation</div>
+                  <p class="step-desc">QWK evaluation, Grad-CAM heatmap audits, calibration, and 53k image bias testing</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="figcaption">Figure 1: End-to-end medical computer vision training and clinical verification pipeline.</p>
+        </section>
+
+        <!-- 3. Key Decisions -->
+        <section id="key-decisions" class="cs-editorial-section">
+          <h2>Key Decisions</h2>
+
+          <div class="cs-accordion">
+            <details class="cs-accordion-item">
+              <summary>
+                <span class="acc-num">01</span>
+                <span class="acc-title">Patient-Level Splitting &amp; Ben Graham Preprocessing</span>
+                <span class="acc-icon">+</span>
+              </summary>
+              <div class="acc-body">
+                <p>Grouping left and right eye scans by patient ID prevented optimistic validation leakage, while Ben Graham local color-variance filtering standardized illumination across diverse retinal cameras and highlighted microaneurysms.</p>
+              </div>
+            </details>
+
+            <details class="cs-accordion-item">
+              <summary>
+                <span class="acc-num">02</span>
+                <span class="acc-title">Prioritizing QWK Evaluation &amp; Grad-CAM Interpretability Audits</span>
+                <span class="acc-icon">+</span>
+              </summary>
+              <div class="acc-body">
+                <p>Missing a severe Grade 4 case by classifying it as healthy (Grade 0) is more serious than confusing two adjacent stages. Evaluating models with Quadratic Weighted Kappa penalized severe misgradings appropriately, while Grad-CAM saliency maps verified that predictions relied on pathological lesions rather than camera borders or lighting gradients.</p>
+              </div>
+            </details>
+
+            <details class="cs-accordion-item">
+              <summary>
+                <span class="acc-num">03</span>
+                <span class="acc-title">Out-of-Distribution Prevalence Bias Stress-Testing (53k Images)</span>
+                <span class="acc-icon">+</span>
+              </summary>
+              <div class="acc-body">
+                <p>Running inference across 53,000 unlabeled retinal images exposed majority-class drift toward Grade 0 under real-world distributions, demonstrating that custom SE-ResNet maintained stronger calibration and lower bias drift than transfer learning.</p>
+              </div>
+            </details>
+          </div>
+        </section>
+
+<!-- 4. The Outcome -->
+        <section id="the-outcome" class="cs-editorial-section">
+          <h2>The Outcome</h2>
+          <p>Benchmarking revealed a clear clinical trade-off between urgent disease recall and probability calibration in the two models. RetinalNet achieved a higher peak QWK (0.6399 vs. 0.6111), better overall accuracy (76.5% vs. 73.7%), faster inference, and higher Grade 2 precision (0.71 vs. 0.58). Its calibration curve also stayed closer to the ideal diagonal, indicating more reliable confidence scores. However, EfficientNet-B4 performed better in safety-critical detection, achieving 74% recall for Grade 4 cases, compared with 60% for RetinalNet, and a higher ROC AUC (0.7877 vs. 0.7719).</p>
+          <p>Further testing on 53,000 unlabelled retinal images and Grad-CAM visualizations highlighted how both models behaved on unseen data. RetinalNet focused on broader retinal structures, including central blood vessels and hemorrhages, while EfficientNet-B4 identified finer features such as microaneurysms. However, both models struggled to identify mild Grade 1 cases, with recall scores of just 0.11 and 0.04, respectively. On the deployment dataset, both models showed a stronger bias towards Healthy (Grade 0) predictions than the 73.5% training baseline. RetinalNet showed less bias (83.6% vs. 88.8%) and identified moderate Grade 2 cases at roughly twice the rate of EfficientNet-B4 (6.1% vs. 3.0%).</p>
+
+          <!-- 3-Column Outcome KPI Stat Grid -->
+          <div class="cs-stat-grid">
+            <div class="cs-stat-box">
+              <span class="cs-stat-num">0.6399</span>
+              <span class="cs-stat-label">BEST QWK (RETINALNET)</span>
+            </div>
+            <div class="cs-stat-box">
+              <span class="cs-stat-num">74.0%</span>
+              <span class="cs-stat-label">GRADE 4 RECALL (EFFICIENTNET-B4)</span>
+            </div>
+            <div class="cs-stat-box">
+              <span class="cs-stat-num">76.5%</span>
+              <span class="cs-stat-label">TOP ACCURACY (0.3856 MCC)</span>
+            </div>
+          </div>
+
+          <!-- Model Comparison Table -->
+          <div class="summary-box" style="padding: 0; overflow: hidden; margin: 28px 0;">
+            <table style="width: 100%; border-collapse: collapse; font-size: 0.92rem; text-align: left;">
+              <thead>
+                <tr style="border-bottom: 1px solid var(--line); background: rgba(255,255,255,0.03);">
+                  <th style="padding: 14px 18px; font-family: var(--font-mono); color: var(--text-muted);">Evaluation Metric / Feature</th>
+                  <th style="padding: 14px 18px; font-family: var(--font-mono); color: var(--text-muted);">EfficientNet-B4 (Transfer)</th>
+                  <th style="padding: 14px 18px; font-family: var(--font-mono); color: var(--text-muted);">RetinalNet (Custom SE-ResNet)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr style="border-bottom: 1px solid var(--line);">
+                  <td style="padding: 14px 18px; font-weight: 600; color: #38BDF8;">Quadratic Weighted Kappa (QWK)</td>
+                  <td style="padding: 14px 18px;">0.6111</td>
+                  <td style="padding: 14px 18px; font-weight: 600; color: #38BDF8;">0.6399</td>
+                </tr>
+                <tr style="border-bottom: 1px solid var(--line);">
+                  <td style="padding: 14px 18px; font-weight: 600; color: #38BDF8;">Overall Accuracy</td>
+                  <td style="padding: 14px 18px;">73.7%</td>
+                  <td style="padding: 14px 18px; font-weight: 600; color: #38BDF8;">76.5%</td>
+                </tr>
+                <tr style="border-bottom: 1px solid var(--line);">
+                  <td style="padding: 14px 18px; font-weight: 600; color: #38BDF8;">Matthews Correlation Coefficient (MCC)</td>
+                  <td style="padding: 14px 18px;">0.3328</td>
+                  <td style="padding: 14px 18px; font-weight: 600; color: #38BDF8;">0.3856</td>
+                </tr>
+                <tr style="border-bottom: 1px solid var(--line);">
+                  <td style="padding: 14px 18px; font-weight: 600; color: #38BDF8;">ROC AUC</td>
+                  <td style="padding: 14px 18px; font-weight: 600; color: #38BDF8;">0.7877</td>
+                  <td style="padding: 14px 18px;">0.7719</td>
+                </tr>
+                <tr style="border-bottom: 1px solid var(--line);">
+                  <td style="padding: 14px 18px; font-weight: 600; color: #38BDF8;">Grade 4 (Proliferative) Recall</td>
+                  <td style="padding: 14px 18px; font-weight: 600; color: #38BDF8;">74.0% (Higher Urgent Recall)</td>
+                  <td style="padding: 14px 18px;">60.0%</td>
+                </tr>
+                <tr style="border-bottom: 1px solid var(--line);">
+                  <td style="padding: 14px 18px; font-weight: 600; color: #38BDF8;">Grade 2 Average Precision (AP)</td>
+                  <td style="padding: 14px 18px;">0.44</td>
+                  <td style="padding: 14px 18px; font-weight: 600; color: #38BDF8;">0.55</td>
+                </tr>
+                <tr style="border-bottom: 1px solid var(--line);">
+                  <td style="padding: 14px 18px; font-weight: 600; color: #38BDF8;">Probability Calibration</td>
+                  <td style="padding: 14px 18px;">Overconfident (High ECE)</td>
+                  <td style="padding: 14px 18px;">Well-Calibrated (Reliable Risk Score)</td>
+                </tr>
+                <tr style="border-bottom: 1px solid var(--line);">
+                  <td style="padding: 14px 18px; font-weight: 600; color: #38BDF8;">Prevalence Bias (53k Test)</td>
+                  <td style="padding: 14px 18px;">Moderate Majority Bias</td>
+                  <td style="padding: 14px 18px;">Lower Majority Bias</td>
+                </tr>
+                <tr>
+                  <td style="padding: 14px 18px; font-weight: 600; color: #38BDF8;">Inference Speed</td>
+                  <td style="padding: 14px 18px;">Slower (TTA)</td>
+                  <td style="padding: 14px 18px; font-weight: 600; color: #38BDF8;">Faster</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p><strong>Deployment Strategy:</strong> Deploy EfficientNet-B4 for safety-first primary screening classification where maximizing Grade 4 recall and early Grade 1 sensitivity unmonitored vision loss. Deploy RetinalNet for fast clinical decision support requiring well-calibrated risk probabilities and stronger Grade 2 precision, or combine both into a dual-model hybrid ensemble.</p>
+
+          <!-- Bottom Editorial Takeaway Callout -->
+          <blockquote class="cs-takeaway-quote">
+            Pairing EfficientNet-B4’s high Proliferative DR sensitivity and ROC AUC with RetinalNet’s superior QWK, probability calibration, and faster inference provides a clinically safer foundation than relying on a single accuracy metric.
+          </blockquote>
+        </section>
+
+<!-- 5. Visual Artifacts -->
+        <section id="visual-artifacts" class="cs-editorial-section">
+          <h2>Visual Artifacts</h2>
+          <h3 class="cs-artifact-subhead">Exploratory Diagnostics &amp; Preprocessing</h3>
+          <p>Exploratory dataset diagnostics and preprocessing transformations demonstrating class skew, bilateral eye symmetry, image geometry variance, and retinal lesion enhancement.</p>
+
+          <!-- Subheading 1 Grid (2x2) -->
+          <div class="artifact-grid-2" style="margin: 24px 0 28px;">
+            <figure class="artifact-card" style="margin: 0;">
+              <div class="artifact-card-header">
+                <span class="artifact-label">Class Imbalance</span>
+                <span class="artifact-badge">5 Grades</span>
+              </div>
+              <div class="artifact-media">
+                <img src="assets/diabetic_retinopathy/1.png" alt="Distribution of Diabetic Retinopathy Levels bar chart showing 25,810 No DR cases versus 708 Proliferative DR cases" loading="lazy">
+              </div>
+              <figcaption class="artifact-caption">
+                Severe class skew across ~35,126 labeled scans: Grade 0 accounts for 73.5% of cases, while Severe and Proliferative DR represent under 5%.
+              </figcaption>
+            </figure>
+
+            <figure class="artifact-card" style="margin: 0;">
+              <div class="artifact-card-header">
+                <span class="artifact-label">Leakage Prevention</span>
+                <span class="artifact-badge">Bilateral Crosstab</span>
+              </div>
+              <div class="artifact-media">
+                <img src="assets/diabetic_retinopathy/2.png" alt="Symmetry Analysis: Left vs Right Eye Grade Crosstab heatmap" loading="lazy">
+              </div>
+              <figcaption class="artifact-caption">
+                Strong diagonal symmetry (94% agreement on Grade 0; 72%–75% across Grades 2–4) necessitated strict patient-level train/test splitting to prevent cross-eye leakage.
+              </figcaption>
+            </figure>
+
+            <figure class="artifact-card" style="margin: 0;">
+              <div class="artifact-card-header">
+                <span class="artifact-label">Illumination Audit</span>
+                <span class="artifact-badge">Pixel Intensity</span>
+              </div>
+              <div class="artifact-media">
+                <img src="assets/diabetic_retinopathy/3.png" alt="Image Brightness Distribution per Disease Level boxplot" loading="lazy">
+              </div>
+              <figcaption class="artifact-caption">
+                Consistent median pixel intensity across all five severity grades confirms that raw exposure levels do not introduce confounding label leakage.
+              </figcaption>
+            </figure>
+
+            <figure class="artifact-card" style="margin: 0;">
+              <div class="artifact-card-header">
+                <span class="artifact-label">Camera Geometry</span>
+                <span class="artifact-badge">3637 &times; 2473 Avg</span>
+              </div>
+              <div class="artifact-media">
+                <img src="assets/diabetic_retinopathy/4.png" alt="Image Resolution Distribution scatter plot comparing width and height against a 1:1 square line" loading="lazy">
+              </div>
+              <figcaption class="artifact-caption">
+                Multi-camera acquisitions span wide rectangular resolutions (mean 3637&times;2473, aspect ratio 1.46), requiring automated border cropping and square padding before CNN ingestion.
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Full-Width Preprocessing Demonstrations (20px vertical gap) -->
+          <div class="artifact-stack">
+            <figure class="artifact-card" style="margin: 0;">
+              <div class="artifact-card-header">
+                <span class="artifact-label">Preprocessing Demo 01</span>
+                <span class="artifact-badge">Spatial Normalization</span>
+              </div>
+              <div class="artifact-media">
+                <img src="assets/diabetic_retinopathy/5.png" alt="Four-step spatial normalization comparison: Original, Auto-Cropped, Scaled, and Padded Square 384x384 fundus images" loading="lazy">
+              </div>
+              <figcaption class="artifact-caption">
+                Step-by-step geometric standardization across three fundus scans: trimming non-informative black borders, scaling retinal diameter uniformly, and square-padding to 384&times;384 pixels.
+              </figcaption>
+            </figure>
+
+            <figure class="artifact-card" style="margin: 0;">
+              <div class="artifact-card-header">
+                <span class="artifact-label">Preprocessing Demo 02</span>
+                <span class="artifact-badge">Ben Graham Enhancement</span>
+              </div>
+              <div class="artifact-media">
+                <img src="assets/diabetic_retinopathy/6.png" alt="Before and after comparison showing Local Mean Subtraction and Circular Masking on 384x384 retinal scans" loading="lazy">
+              </div>
+              <figcaption class="artifact-caption">
+                Before-and-after Ben Graham local mean subtraction and circular masking (384&times;384), neutralizing camera lighting gradients while amplifying vascular structures, microaneurysms, and exudates.
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Subheading 2: Model Evaluation & Clinical Trustworthiness -->
+          <h3 class="cs-artifact-subhead cs-artifact-subhead--spaced">Model Evaluation &amp; Clinical Trustworthiness</h3>
+          <p>Head-to-head diagnostic evaluation comparing Transfer Learning (EfficientNet-B4) and Custom SE-ResNet (RetinalNet) across discrimination curves, Grad-CAM lesion saliency, and probability calibration.</p>
+
+          <!-- Subheading 2 Grid (Single 2x3 Grid matching hotel-sentiment.html) -->
+          <div class="artifact-grid-2">
+            <figure class="artifact-card" style="margin: 0;">
+              <div class="artifact-card-header">
+                <span class="artifact-label">SS 01 &middot; ROC &amp; PR Curves</span>
+                <span class="artifact-badge">EfficientNet-B4</span>
+              </div>
+              <div class="artifact-media">
+                <img src="assets/diabetic_retinopathy/7.png" alt="ROC Curve (AUC = 0.7877) and Multiclass Precision-Recall Curve for EfficientNet-B4" loading="lazy">
+              </div>
+              <figcaption class="artifact-caption">
+                <strong>EfficientNet-B4 Discrimination:</strong> Achieves 0.7877 screening ROC AUC and strong Proliferative Grade 4 Average Precision (0.67), excelling at detecting severe, vision-threatening pathology.
+              </figcaption>
+            </figure>
+
+            <figure class="artifact-card" style="margin: 0;">
+              <div class="artifact-card-header">
+                <span class="artifact-label">SS 02 &middot; ROC &amp; PR Curves</span>
+                <span class="artifact-badge">RetinalNet</span>
+              </div>
+              <div class="artifact-media">
+                <img src="assets/diabetic_retinopathy/8.png" alt="ROC Curve (AUC = 0.7719) and Multiclass Precision-Recall Curve for RetinalNet" loading="lazy">
+              </div>
+              <figcaption class="artifact-caption">
+                <strong>RetinalNet Discrimination:</strong> Delivers 0.7719 screening ROC AUC while outperforming on Moderate Grade 2 Average Precision (0.55 vs. 0.44), capturing the key clinical transition stage.
+              </figcaption>
+            </figure>
+
+            <figure class="artifact-card" style="margin: 0;">
+              <div class="artifact-card-header">
+                <span class="artifact-label">SS 03 &middot; Grad-CAM Saliency</span>
+                <span class="artifact-badge">EfficientNet-B4</span>
+              </div>
+              <div class="artifact-media">
+                <img src="assets/diabetic_retinopathy/9.png" alt="Grad-CAM Error Analysis showing correct vs incorrect predictions per grade for EfficientNet-B4" loading="lazy">
+              </div>
+              <figcaption class="artifact-caption">
+                <strong>EfficientNet-B4 Attention:</strong> Focuses on fine-grained localized lesions (microaneurysms and widespread Grade 4 abnormalities) in correct predictions, but occasionally attends to outer border lighting artifacts in misclassifications.
+              </figcaption>
+            </figure>
+
+            <figure class="artifact-card" style="margin: 0;">
+              <div class="artifact-card-header">
+                <span class="artifact-label">SS 04 &middot; Grad-CAM Saliency</span>
+                <span class="artifact-badge">RetinalNet</span>
+              </div>
+              <div class="artifact-media">
+                <img src="assets/diabetic_retinopathy/10.png" alt="Grad-CAM Error Analysis showing correct vs incorrect predictions per grade for RetinalNet" loading="lazy">
+              </div>
+              <figcaption class="artifact-caption">
+                <strong>RetinalNet Attention:</strong> Exhibits structured central retinal and vascular focus across severe stages, while error audits reveal sensitivity to horizontal padding stripes on borderline cases.
+              </figcaption>
+            </figure>
+
+            <figure class="artifact-card" style="margin: 0;">
+              <div class="artifact-card-header">
+                <span class="artifact-label">SS 05 &middot; Reliability Diagram</span>
+                <span class="artifact-badge">EfficientNet-B4</span>
+              </div>
+              <div class="artifact-media">
+                <img src="assets/diabetic_retinopathy/11.png" alt="Reliability Diagram (Calibration) curve for EfficientNet-B4" loading="lazy">
+              </div>
+              <figcaption class="artifact-caption">
+                <strong>EfficientNet-B4 Calibration:</strong> Deviates below the ideal calibration diagonal across mid-range probabilities, reflecting overconfident risk estimates typical of fine-tuned ImageNet backbones.
+              </figcaption>
+            </figure>
+
+            <figure class="artifact-card" style="margin: 0;">
+              <div class="artifact-card-header">
+                <span class="artifact-label">SS 06 &middot; Reliability Diagram</span>
+                <span class="artifact-badge">RetinalNet</span>
+              </div>
+              <div class="artifact-media">
+                <img src="assets/diabetic_retinopathy/12.png" alt="Reliability Diagram (Calibration) curve for RetinalNet" loading="lazy">
+              </div>
+              <figcaption class="artifact-caption">
+                <strong>RetinalNet Calibration:</strong> Closely tracks the ideal diagonal reference line across probability bins, producing well-calibrated, trustworthy clinical risk scores.
+              </figcaption>
+            </figure>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Full-page horizontal separator line -->
+    <div class="home-divider"></div>
+
+    <!-- Right-aligned text links row -->
+    <div class="social-row">
+      <a href="https://www.linkedin.com/in/chooladevapiyasiri/" target="_blank" rel="noopener">LINKEDIN</a>
+      <a href="mailto:chooladeva.lp@gmail.com">EMAIL</a>
+      <a href="https://github.com/chooladevapiyasiri" target="_blank" rel="noopener">GITHUB</a>
+      <a href="../contact.html">CONTACT</a>
+    </div> 
+
+    <!-- Content-width horizontal line below social row -->
+    <div class="home-content-divider"></div>
+
+    <!-- Copyright notice -->
+    <p class="copyright-text">&copy; 2026 Chooladeva Piyasiri. All rights reserved.</p>
+  </div>
+</div> 
+
+<!-- Scroll-Spy Script for "ON THIS PAGE" Sidebar -->
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const sections = document.querySelectorAll('.cs-editorial-section');
+    const navLinks = document.querySelectorAll('.cs-toc-link');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = entry.target.getAttribute('id');
+          navLinks.forEach(link => {
+            link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
+          });
+        }
+      });
+    }, {
+      rootMargin: '-20% 0px -65% 0px',
+      threshold: 0
+    });
+
+    sections.forEach(sec => observer.observe(sec));
+  });
+</script>
+
+</body>
+</html>

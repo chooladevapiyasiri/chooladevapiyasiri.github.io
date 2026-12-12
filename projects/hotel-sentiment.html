@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hotel Customer Feedback &amp; Sentiment Intelligence — Chooladeva Piyasiri</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="tripadvisor_reviews case-study-page">
+
+<nav class="topnav">
+  <a href="../index.html" class="brand">Chooladeva Piyasiri</a>
+  <ul class="topnav-links">
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="../about.html">About</a></li>
+    <li><a href="../portfolio.html" class="active">Portfolio</a></li>
+    <li><a href="../articles.html">Articles</a></li>
+    <li><a href="../contact.html">Contact</a></li>
+    <li>   
+      <a href="../assets/Chooladeva Piyasiri Resume.pdf" download="Chooladeva Piyasiri Resume.pdf" class="nav-cv-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3v12"></path>
+          <polyline points="8 11 12 15 16 11"></polyline>
+          <line x1="5" y1="20" x2="19" y2="20"></line>
+        </svg>
+        <span>DOWNLOAD CV</span>
+      </a>
+    </li>
+  </ul>
+</nav>
+
+<div class="content">
+  <div class="wrap">
+
+    <!-- Header Section -->
+    <header class="cs-header">
+      <a href="../portfolio.html" class="breadcrumb">&larr; Back to Portfolio</a>
+      <h1>Hotel Customer Feedback &amp; Sentiment Intelligence</h1>
+      <p class="lede">An end-to-end NLP framework designed to translate thousands of unstructured guest reviews into actionable operational intelligence for hospitality decision-makers.</p>
+      
+      <div class="meta-row">
+              <span class="tag">PYTHON</span>
+              <span class="tag">PYTORCH</span>
+              <span class="tag">SCIKIT-LEARN</span>
+              <span class="tag">MACHINE LEARNING</span>
+              <span class="tag">EDA</span>
+              <span class="tag">DATA CLEANING</span>
+              <span class="tag">DATA VISUALIZATION</span>
+              <span class="tag">DEEP LEARNING</span>
+              <span class="tag">NLP &amp; SENTIMENT ANALYSIS</span>
+           </div>
+
+      <div class="link-row">
+        <a href="https://github.com/chooladevapiyasiri/tripsdvisor-reviews" class="btn" target="_blank" rel="noopener">View GitHub Repository</a>
+      </div>
+    </header>
+
+    <!-- Two-Column Case Study Layout (Sticky TOC + Main Narrative) -->
+    <div class="cs-layout">
+
+      <!-- Left Sidebar: ON THIS PAGE -->
+      <aside class="cs-sidebar" aria-label="On this page">
+        <span class="cs-toc-label">ON THIS PAGE</span>
+        <nav class="cs-toc-nav">
+          <a href="#the-problem" class="cs-toc-link active">The Problem</a>
+          <a href="#the-approach" class="cs-toc-link">The Approach</a>
+          <a href="#key-decisions" class="cs-toc-link">Key Decisions</a>
+          <a href="#the-outcome" class="cs-toc-link">The Outcome</a>
+          <a href="#visual-artifacts" class="cs-toc-link">Visual Artifacts</a>
+        </nav>
+      </aside>
+
+      <!-- Right Main Column -->
+      <main class="cs-main">
+
+        <!-- 1. The Problem -->
+        <section id="the-problem" class="cs-editorial-section">
+          <h2>The Problem</h2>
+          <p>Hospitality groups receive thousands of online guest reviews, making it nearly impossible for managers to manually read and track every piece of feedback. While most reviews are positive (over 97% in this dataset), critical negative complaints often get buried in the noise. Without an automated way to pinpoint what guests are unhappy about, whether it is room cleanliness, dining, or front-desk service, decision-makers struggle to prioritize facility upgrades and staff training effectively.</p>
+          <p>The goal was to build an NLP pipeline capable of reliably detecting rare negative feedback under extreme class imbalance and isolating specific operational drivers (room quality, dining, staff service, and location) so hotel managers can act on real friction points.</p>
+          
+          <!-- 3-Column KPI Stat Grid -->
+          <div class="cs-stat-grid">
+            <div class="cs-stat-box">
+              <span class="cs-stat-num">5,960</span>
+              <span class="cs-stat-label">REVIEWS ANALYZED</span>
+            </div>
+            <div class="cs-stat-box">
+              <span class="cs-stat-num">116</span>
+              <span class="cs-stat-label">HOTELS COVERED</span>
+            </div>
+            <div class="cs-stat-box">
+              <span class="cs-stat-num">&gt;97%</span>
+              <span class="cs-stat-label">POSITIVE CLASS SKEW</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. The Approach -->
+        <section id="the-approach" class="cs-editorial-section">
+          <h2>The Approach</h2>
+          <p>An automated Natural Language Processing (NLP) pipeline developed to analyse 5,960 TripAdvisor reviews across 116 hotels and turn customer feedback into clear, actionable insights.</p>
+
+          <ul class="cs-bullet-list">
+            <li><strong>Data Cleaning & Labeling:</strong> Cleaned and standardized the text into 5,320 core reviews, using a multi-tool sentiment system to automatically label positive and negative feedback.</li>
+            <li><strong>Handling Rare Complaints:</strong> Applied specialized balancing techniques (SMOTE and dynamic class-weighting) so the models would not ignore the rare ~3% negative reviews.</li>
+            <li><strong>Model Benchmarking:</strong> Tested traditional machine learning models (Logistic Regression, SVM, XGBoost) against a deep-learning language model (Fine-Tuned BERT) to examine which best detected subtle guest dissatisfaction.</li>
+            <li><strong>Topic Extraction:</strong> Used BERTopic clustering to automatically group reviews into specific operational categories like dining, staff performance, and room quality.</li>
+          </ul>
+
+          <!-- Pipeline Diagram -->
+          <div class="pipeline-wrapper" style="margin-top: 32px;">
+            <div class="pipeline-container">
+              <div class="pipeline-step">
+                <div class="step-badge">01</div>
+                <div class="step-card">
+                  <div class="step-title">Raw Data Collection</div>
+                  <p class="step-desc">5,960 TripAdvisor Reviews across 116 Hotels</p>
+                </div>
+              </div>
+              <div class="pipeline-arrow">&darr;</div>
+              <div class="pipeline-step">
+                <div class="step-badge">02</div>
+                <div class="step-card">
+                  <div class="step-title">Text Processing &amp; Labeling</div>
+                  <p class="step-desc">Tokenization, Lemmatization, and Noise Removal (5,320 core reviews)</p>
+                  <span class="step-tag">Ensemble Sentiment Labeling</span>
+                </div>
+              </div>
+              <div class="pipeline-arrow">&darr;</div>
+              <div class="pipeline-step">
+                <div class="step-badge">03</div>
+                <div class="step-card">
+                  <div class="step-title">Model Training &amp; Benchmarking</div>
+                  <p class="step-desc">Classical Models (SVM, XGBoost, LogReg) vs. Fine-tuned BERT</p>
+                  <span class="step-tag">Class-Weighting &amp; SMOTE Balancing</span>
+                </div>
+              </div>
+              <div class="pipeline-arrow">&darr;</div>
+              <div class="pipeline-step">
+                <div class="step-badge">04</div>
+                <div class="step-card">
+                  <div class="step-title">Aspect Extraction</div>
+                  <p class="step-desc">BERTopic Clustering to extract specific operational aspect categories</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="figcaption">Figure 1: End-to-end NLP and aspect extraction pipeline architecture.</p>
+        </section>
+
+        <!-- 3. Key Decisions -->
+        <section id="key-decisions" class="cs-editorial-section">
+          <h2>Key Decisions</h2>
+
+          <div class="cs-accordion">
+            <details class="cs-accordion-item">
+              <summary>
+                <span class="acc-num">01</span>
+                <span class="acc-title">Optimizing for Minority F1 over Headline Accuracy</span>
+                <span class="acc-icon">+</span>
+              </summary>
+              <div class="acc-body">
+                <p>With 97% of reviews being positive, a basic model could achieve 97% accuracy by predicting every review as positive while missing all complaints. Models were therefore evaluated mainly using the Minority F1-Score, which measures how effectively they identify negative feedback.</p>
+              </div>
+            </details>
+
+            <details class="cs-accordion-item">
+              <summary>
+                <span class="acc-num">02</span>
+                <span class="acc-title">Fine-Tuned BERT vs. Traditional Models</span>
+                <span class="acc-icon">+</span>
+              </summary>
+              <div class="acc-body">
+                <p>Although traditional models required less computing power, they struggled to understand context and subtle language. Fine-tuning BERT provided better results in identifying less obvious complaints within the highly imbalanced dataset.</p>
+              </div>
+            </details>
+
+            <details class="cs-accordion-item">
+              <summary>
+                <span class="acc-num">03</span>
+                <span class="acc-title">Identifying Topic Modeling Trade-offs:</span>
+                <span class="acc-icon">+</span>
+              </summary>
+              <div class="acc-body">
+                <p>Unsupervised clustering identified major feedback themes but sometimes grouped overlapping topics, such as room amenities and lobby features. This highlighted the need for more guided, KPI-focused topic modelling in future improvements.</p>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <!-- 4. The Outcome -->
+        <section id="the-outcome" class="cs-editorial-section">
+          <h2>The Outcome</h2>
+          <p>The Fine-Tuned BERT model achieved 98.87% overall accuracy and a 78.57% Minority F1-Score, outperforming the best traditional baseline (SVM at 50.70%) by nearly 28 percentage points on negative review detection. The evaluation confusion matrix showed that it correctly classified 22 of 28 negative reviews and 1,028 of 1,034 positive reviews, with only six misclassifications in each class.</p>
+          <p>The dataset was heavily weighted towards positive reviews, with 4,519 five-star ratings compared to only 104 one-star and 65 two-star ratings. However, dissatisfied guests tended to write much longer reviews. One- and two-star reviews averaged 215.4 and 209.8 words, nearly three times the 80.5-word average for five-star reviews. Family (39.4%) and Couples (35.0%) were the largest guest groups, together accounting for nearly three-quarters of reviews. Common feedback topics included staff friendliness, room quality, food, breakfast, and overall service.</p>
+
+          <!-- 3-Column Outcome KPI Stat Grid -->
+          <div class="cs-stat-grid">
+            <div class="cs-stat-box">
+              <span class="cs-stat-num">98.87%</span>
+              <span class="cs-stat-label">OVERALL ACCURACY</span>
+            </div>
+            <div class="cs-stat-box">
+              <span class="cs-stat-num">78.57%</span>
+              <span class="cs-stat-label">MINORITY F1-SCORE</span>
+            </div>
+            <div class="cs-stat-box">
+              <span class="cs-stat-num">+27.9%</span>
+              <span class="cs-stat-label">F1 LIFT OVER SVM</span>
+            </div>
+          </div>
+
+          <!-- Full Benchmark Table -->
+          <div class="summary-box" style="padding: 0; overflow: hidden; margin: 28px 0;">
+            <table style="width: 100%; border-collapse: collapse; font-size: 0.92rem; text-align: left;">
+              <thead>
+                <tr style="border-bottom: 1px solid var(--line); background: rgba(255,255,255,0.03);">
+                  <th style="padding: 14px 18px; font-family: var(--font-mono); color: var(--text-muted);">Model / Approach</th>
+                  <th style="padding: 14px 18px; font-family: var(--font-mono); color: var(--text-muted);">Overall Accuracy</th>
+                  <th style="padding: 14px 18px; font-family: var(--font-mono); color: var(--text-muted);">Minority Class F1-Score</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr style="border-bottom: 1px solid var(--line);">
+                  <td style="padding: 14px 18px;">Logistic Regression + BERT Embeddings</td>
+                  <td style="padding: 14px 18px;">94.71%</td>
+                  <td style="padding: 14px 18px;">45.44%</td>
+                </tr>
+                <tr style="border-bottom: 1px solid var(--line);">
+                  <td style="padding: 14px 18px;">SVM + BERT Embeddings</td>
+                  <td style="padding: 14px 18px;">96.55%</td>
+                  <td style="padding: 14px 18px;">50.70%</td>
+                </tr>
+                <tr style="border-bottom: 1px solid var(--line);">
+                  <td style="padding: 14px 18px;">XGBoost + BERT Embeddings</td>
+                  <td style="padding: 14px 18px;">93.63%</td>
+                  <td style="padding: 14px 18px;">40.58%</td>
+                </tr>
+                <tr>
+                  <td style="padding: 14px 18px; font-weight: 600; color: #38BDF8;">Fine-Tuned BERT</td>
+                  <td style="padding: 14px 18px; font-weight: 600; color: #38BDF8;">98.87%</td>
+                  <td style="padding: 14px 18px; font-weight: 600; color: var(--accent-2);">78.57%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>For production deployment, next steps include seeded topic modelling around hospitality KPIs through guided topic modelling, DistilBERT/ONNX quantization for faster, real-time dashboard performance, SHAP/LIME trigger-word highlighting, and active learning on low-confidence negative reviews.</p>
+
+          <!-- Bottom Editorial Takeaway Callout -->
+          <blockquote class="cs-takeaway-quote">
+            Fine-tuned transformer models identify subtle guest dissatisfaction that traditional embeddings often miss, turning heavily skewed positive reviews into actionable insights for hotel operations.
+          </blockquote>
+        </section>
+
+        <!-- 5. Visual Artifacts -->
+        <section id="visual-artifacts" class="cs-editorial-section">
+          <h2>Visual Artifacts</h2>
+
+<!-- Artifact Group 1: Exploratory Data Analysis (2x3 Grid) -->
+          <div class="artifact-grid-2">
+            <!-- Figure 2A -->
+            <figure class="artifact-card" style="margin: 0;">
+              <div class="artifact-card-header">
+                <span class="artifact-label">Figure 2A &middot; Corpus Distribution</span>
+                <span class="artifact-badge">EDA</span>
+              </div>
+              <div class="artifact-media">
+                <img src="assets/tripadvisor/1.png" alt="Distribution of review word lengths across TripAdvisor reviews" loading="lazy">
+              </div>
+              <figcaption class="artifact-caption">
+                <strong>Review Length Distribution:</strong> Most hotels received between 30 and 60 reviews, with an average of 87 words per review.
+              </figcaption>
+            </figure>
+
+            <!-- Figure 2B -->
+            <figure class="artifact-card" style="margin: 0;">
+              <div class="artifact-card-header">
+                <span class="artifact-label">Figure 2B &middot; Class Skew (Log Scale)</span>
+                <span class="artifact-badge">EDA</span>
+              </div>
+              <div class="artifact-media">
+                <img src="assets/tripadvisor/2.png" alt="Log-scale distribution of TripAdvisor star ratings showing positive skew" loading="lazy">
+              </div>
+              <figcaption class="artifact-caption">
+                <strong>Rating Skew Profile:</strong> Visualizes the extreme 97:3 positive-to-negative class imbalance across star ratings.
+              </figcaption>
+            </figure>
+
+            <!-- Figure 2C -->
+            <figure class="artifact-card" style="margin: 0;">
+              <div class="artifact-card-header">
+                <span class="artifact-label">Figure 2C &middot; Length by Rating</span>
+                <span class="artifact-badge">EDA</span>
+              </div>
+              <div class="artifact-media">
+                <img src="assets/tripadvisor/3.png" alt="Average review word count across 1-star to 5-star ratings" loading="lazy">
+              </div>
+              <figcaption class="artifact-caption">
+                <strong>Length vs. Rating:</strong> Lower-rated reviews (1–2 stars) average over 200 words, reflecting detailed guest complaints.
+              </figcaption>
+            </figure>
+
+            <!-- Figure 2D -->
+            <figure class="artifact-card" style="margin: 0;">
+              <div class="artifact-card-header">
+                <span class="artifact-label">Figure 2D &middot; Lexical Frequency</span>
+                <span class="artifact-badge">EDA</span>
+              </div>
+              <div class="artifact-media">
+                <img src="assets/tripadvisor/4.png" alt="Most frequent terms appearing across cleaned TripAdvisor reviews" loading="lazy">
+              </div>
+              <figcaption class="artifact-caption">
+                <strong>Dominant Corpus Vocabulary:</strong> High-frequency terms center on core hospitality pillars: staff, room, food, service, and stay.
+              </figcaption>
+            </figure>
+
+
+            <!-- Figure 2E -->
+            <figure class="artifact-card" style="margin: 0;">
+              <div class="artifact-card-header">
+                <span class="artifact-label">Figure 2E &middot; Length by Trip Type</span>
+                <span class="artifact-badge">EDA</span>
+              </div>
+              <div class="artifact-media">
+                <img src="assets/tripadvisor/5.png" alt="Distribution of review word lengths across traveler trip types" loading="lazy">
+              </div>
+              <figcaption class="artifact-caption">
+                <strong>Narrative Depth by Segment:</strong> Leisure segments (couples and families) write noticeably longer reviews than business travelers.
+              </figcaption>
+            </figure>
+
+            <!-- Figure 2F -->
+            <figure class="artifact-card" style="margin: 0;">
+              <div class="artifact-card-header">
+                <span class="artifact-label">Figure 2F &middot; Volume by Trip Type</span>
+                <span class="artifact-badge">EDA</span>
+              </div>
+              <div class="artifact-media">
+                <img src="assets/tripadvisor/6.png" alt="Total review count segmented by traveler trip type" loading="lazy">
+              </div>
+              <figcaption class="artifact-caption">
+                <strong>Traveler Segment Share:</strong> Couples and family travelers contribute the majority of guest feedback across the dataset.
+              </figcaption>
+            </figure>
+          </div>
+          <!-- Centered Confusion Matrix -->
+           <div class="artifact-stack" style="align-items: center;">
+            <figure class="artifact-card" style="width: 100%; max-width: 580px;">
+              <div class="artifact-card-header">
+                <span class="artifact-label">Figure 3 &middot; Confusion Matrix</span>
+                <span class="artifact-badge">Evaluation</span>
+              </div>
+              <div class="artifact-media">
+                <img src="assets/tripadvisor/7.png" alt="Fine-tuned BERT confusion matrix on TripAdvisor sentiment classification" loading="lazy">
+              </div>
+              <figcaption class="artifact-caption">
+                <strong>Classification Error Profile:</strong> This confusion matrix shows that the model accurately identified 22 negative reviews (class 0) and 1,028 positive reviews (class 1), while misclassifying only 6 cases in each category.
+              </figcaption>
+            </figure>
+          </div>
+
+<!-- Artifact Group 2: Pure-CSS Visual Benchmark Chart -->
+          <div class="bar-chart-box">
+            <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 18px;">
+              <span class="artifact-label">Figure 4 &middot; Minority Class F1-Score Comparison</span>
+              <span class="artifact-badge">Benchmark</span>
+            </div>
+
+            <div class="bar-row">
+              <div class="bar-meta">
+                <span class="bar-model-name" style="color: #38BDF8; font-weight: 600;">Fine-Tuned BERT (End-to-End)</span>
+                <span class="bar-score" style="color: var(--accent-2); font-weight: 600;">78.57%</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill highlight" style="width: 78.57%;"></div>
+              </div>
+            </div>
+
+            <div class="bar-row">
+              <div class="bar-meta">
+                <span class="bar-model-name">SVM + Static BERT [CLS]</span>
+                <span class="bar-score">50.70%</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill" style="width: 50.70%;"></div>
+              </div>
+            </div>
+
+            <div class="bar-row">
+              <div class="bar-meta">
+                <span class="bar-model-name">Logistic Regression + Static BERT [CLS]</span>
+                <span class="bar-score">45.44%</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill" style="width: 45.44%;"></div>
+              </div>
+            </div>
+
+            <div class="bar-row">
+              <div class="bar-meta">
+                <span class="bar-model-name">XGBoost + Static BERT [CLS]</span>
+                <span class="bar-score">40.58%</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill" style="width: 40.58%;"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Full-page horizontal separator line -->
+    <div class="home-divider"></div>
+
+    <!-- Centered text links row -->
+    <div class="social-row">
+      <a href="https://www.linkedin.com/in/chooladevapiyasiri/" target="_blank" rel="noopener">LINKEDIN</a>
+      <a href="mailto:chooladeva.lp@gmail.com">EMAIL</a>
+      <a href="https://github.com/chooladevapiyasiri" target="_blank" rel="noopener">GITHUB</a>
+      <a href="../contact.html">CONTACT</a>
+    </div> 
+
+    <!-- Content-width horizontal line below social row -->
+    <div class="home-content-divider"></div>
+
+    <!-- Copyright notice -->
+    <p class="copyright-text">&copy; 2026 Chooladeva Piyasiri. All rights reserved.</p>
+  </div>
+</div> 
+
+<!-- Scroll-Spy Script for "ON THIS PAGE" Sidebar -->
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const sections = document.querySelectorAll('.cs-editorial-section');
+    const navLinks = document.querySelectorAll('.cs-toc-link');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = entry.target.getAttribute('id');
+          navLinks.forEach(link => {
+            link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
+          });
+        }
+      });
+    }, {
+      rootMargin: '-20% 0px -65% 0px',
+      threshold: 0
+    });
+
+    sections.forEach(sec => observer.observe(sec));
+  });
+</script>
+
+</body>
+</html>

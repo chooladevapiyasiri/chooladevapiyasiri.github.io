@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sri Lanka Climate Analytics &amp; Agricultural Risk Insights — Chooladeva Piyasiri</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="srilanka_climate_analysis case-study-page">
+
+<nav class="topnav">
+  <a href="../index.html" class="brand">Chooladeva Piyasiri</a>
+  <ul class="topnav-links">
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="../about.html">About</a></li>
+    <li><a href="../portfolio.html" class="active">Portfolio</a></li>
+    <li><a href="../articles.html">Articles</a></li>
+    <li><a href="../contact.html">Contact</a></li>
+    <li>   
+      <a href="../assets/Chooladeva Piyasiri Resume.pdf" download="Chooladeva Piyasiri Resume.pdf" class="nav-cv-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3v12"></path>
+          <polyline points="8 11 12 15 16 11"></polyline>
+          <line x1="5" y1="20" x2="19" y2="20"></line>
+        </svg>
+        <span>DOWNLOAD CV</span>
+      </a>
+    </li>
+  </ul>
+</nav>
+
+<div class="content">
+  <div class="wrap">
+
+    <!-- Header Section -->
+    <header class="cs-header">
+      <a href="../portfolio.html" class="breadcrumb">&larr; Back to Portfolio</a>
+      <h1>Sri Lanka Climate Analytics &amp; Agricultural Risk Insights</h1>
+      <p class="lede">A large-scale climate analytics and predictive modeling framework processing 14+ years of daily weather observations across all administrative districts in Sri Lanka using a distributed Big Data pipeline.</p>
+      
+      <div class="meta-row">
+              <span class="tag">PYTHON (PYSPARK)</span>
+              <span class="tag">SQL (HIVEQL)</span>
+              <span class="tag">APACHE SPARK</span>
+              <span class="tag">TABLEAU</span>
+              <span class="tag">MACHINE LEARNING</span>
+              <span class="tag">ETL &amp; DATA PIPELINES</span>
+              <span class="tag">EDA</span>
+              <span class="tag">DATA VISUALIZATION</span>
+              <span class="tag">BIG DATA ANALYTICS</span>
+      </div>
+
+      <div class="link-row">
+        <a href="https://github.com/chooladevapiyasiri/SL_weather_analysis_BDP" class="btn" target="_blank" rel="noopener">View GitHub Repository</a>
+        <a href="https://public.tableau.com/views/SriLankaAnalyticsDashboard_17677487310780/Overview?:language=en-US&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link" class="btn btn-outline" target="_blank" rel="noopener">Launch Live Tableau Dashboard</a>
+      </div>
+    </header>
+
+    <!-- Two-Column Case Study Layout (Sticky TOC + Main Narrative) -->
+    <div class="cs-layout">
+
+      <!-- Left Sidebar: ON THIS PAGE -->
+      <aside class="cs-sidebar" aria-label="On this page">
+        <span class="cs-toc-label">ON THIS PAGE</span>
+        <nav class="cs-toc-nav">
+          <a href="#the-problem" class="cs-toc-link active">The Problem</a>
+          <a href="#the-approach" class="cs-toc-link">The Approach</a>
+          <a href="#key-decisions" class="cs-toc-link">Key Decisions</a>
+          <a href="#the-outcome" class="cs-toc-link">The Outcome</a>
+          <a href="#visual-artifacts" class="cs-toc-link">Visual Artifacts</a>
+        </nav>
+      </aside>
+
+      <!-- Right Main Column -->
+      <main class="cs-main">
+
+        <!-- 1. The Problem -->
+        <section id="the-problem" class="cs-editorial-section">
+          <h2>The Problem</h2>
+          <p>Managing water resources and agricultural planning across Sri Lanka's diverse climatic zones requires long-term, high-resolution climate analytics rather than static seasonal predictions. However, analysing more than 14 years of daily climate data across temperature, rainfall, wind, solar radiation, and evapotranspiration is challenging using traditional spreadsheets. Relying on fixed irrigation schedules leaves Maha and Yala cultivation seasons vulnerable to shifting regional weather patterns and water evapotranspiration windows.</p>
+          <p>The goal was to engineer an enterprise distributed big-data pipeline spanning 2010–2024 daily district weather records, isolating regional rainfall anomalies, tracking seasonal evapotranspiration shifts, and predicting low-evapotranspiration events during critical May planting season.</p>
+
+          <!-- 3-Column KPI Stat Grid -->
+          <div class="cs-stat-grid">
+            <div class="cs-stat-box">
+              <span class="cs-stat-num">14+ Yrs</span>
+              <span class="cs-stat-label">DAILY CLIMATE RECORDS</span>
+            </div>
+            <div class="cs-stat-box">
+              <span class="cs-stat-num">25</span>
+              <span class="cs-stat-label">SRI LANKAN DISTRICTS</span>
+            </div>
+            <div class="cs-stat-box">
+              <span class="cs-stat-num">3-Tier</span>
+              <span class="cs-stat-label">HADOOP / HIVE / SPARK</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. The Approach -->
+        <section id="the-approach" class="cs-editorial-section">
+          <h2>The Approach</h2>
+          <p>Multi-year daily weather readings, covering temperature, precipitation, wind, solar radiation, and evapotranspiration, were stored on HDFS and processed across three dedicated big-data execution layers:</p>
+
+          <ul class="cs-bullet-list">
+            <li><strong>Batch Storage &amp; Computation (Hadoop MapReduce):</strong> Ingested 2010–2024 daily records across all Sri Lankan districts to calculate monthly precipitation and temperature aggregates and identify historical rainfall extremes.</li>
+            <li><strong>Structured Seasonal Analytics (Apache Hive):</strong> Executed distributed SQL queries on partitioned tables to calculate evapotranspiration averages across the Maha and Yala seasons and rank cooler urban microclimates.</li>
+            <li><strong>In-Memory Analytics (Apache Spark / PySpark):</strong> Performed large-scale solar radiation threshold analysis and calculated weekly temperature extremes during peak heat periods.</li>
+            <li><strong>Predictive Modeling (Spark MLlib):</strong> Built an in-memory regression pipeline combining solar radiation, precipitation hours, sunshine duration, average temperature, and wind speed via <code>VectorAssembler</code> (with feature scaling and an 80/20 train-test split) to benchmark Linear Regression, Random Forest Regressor, and Gradient Boosted Trees—tuned via grid search and evaluated using 5-fold cross-validation on RMSE, MAE, and R&sup2; for May low-evapotranspiration forecasting.</li>
+          </ul>
+
+          <!-- Pipeline Diagram -->
+          <div class="pipeline-wrapper" style="margin-top: 32px;">
+            <div class="pipeline-container">
+              <div class="pipeline-step">
+                <div class="step-badge">01</div>
+                <div class="step-card">
+                  <div class="step-title">Raw Climate Data Ingestion</div>
+                  <p class="step-desc">2010–2024 daily district readings: Temperature, Precipitation, Wind, Radiation, and Evapotranspiration</p>
+                </div>
+              </div>
+              <div class="pipeline-arrow">&darr;</div>
+              <div class="pipeline-step">
+                <div class="step-badge">02</div>
+                <div class="step-card">
+                  <div class="step-title">HDFS Storage (Hadoop)</div>
+                  <p class="step-desc">Distributed storage layer hosting raw multi-year climate observations</p>
+                  <span class="step-tag">Distributed Storage</span>
+                </div>
+              </div>
+              <div class="pipeline-arrow">&darr;</div>
+              <div class="pipeline-step">
+                <div class="step-badge">03</div>
+                <div class="step-card">
+                  <div class="step-title">Distributed Processing Layer</div>
+                  <p class="step-desc">MapReduce batch aggregations, Hive SQL seasonal queries, and Spark MLlib pipelines</p>
+                  <span class="step-tag">Hadoop / Hive / Spark</span>
+                </div>
+              </div>
+              <div class="pipeline-arrow">&darr;</div>
+              <div class="pipeline-step">
+                <div class="step-badge">04</div>
+                <div class="step-card">
+                  <div class="step-title">Analytics &amp; Visualization</div>
+                  <p class="step-desc">Tableau interactive dashboards and Apache Zeppelin model validation notebooks</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="figcaption">Figure 1: Multi-tier big data processing framework for climate analytics.</p>
+        </section>
+
+        <!-- 3. Key Decisions -->
+        <section id="key-decisions" class="cs-editorial-section">
+          <h2>Key Decisions</h2>
+
+          <div class="cs-accordion">
+            <details class="cs-accordion-item">
+              <summary>
+                <span class="acc-num">01</span>
+                <span class="acc-title">In-Memory Spark Execution over Disk-Based MapReduce for Iterative Workloads</span>
+                <span class="acc-icon">+</span>
+              </summary>
+              <div class="acc-body">
+                <p>While Hadoop MapReduce handled initial multi-year batch aggregations reliably, migrating complex time-series calculations and ML feature transformations to Spark in-memory DataFrames reduced iterative analysis runtime significantly across the 14+ year dataset.</p>
+              </div>
+            </details>
+
+            <details class="cs-accordion-item">
+              <summary>
+                <span class="acc-num">02</span>
+                <span class="acc-title">Combining Sunshine Duration &amp; Precipitation Hours for Evapotranspiration</span>
+                <span class="acc-icon">+</span>
+              </summary>
+              <div class="acc-body">
+                <p>Combining sunshine duration and precipitation hours as interaction features in Spark MLlib captured higher predictive accuracy far better than temperature alone, revealing their combined role as the primary co-drivers of low evapotranspiration in May.</p>
+              </div>
+            </details>
+
+            <details class="cs-accordion-item">
+              <summary>
+                <span class="acc-num">03</span>
+                <span class="acc-title">Query-Level Regex Validation &amp; Dynamic Season Derivation in Hive</span>
+                <span class="acc-icon">+</span>
+              </summary>
+              <div class="acc-body">
+                <p>Hive queries validated date formats via regex and filtered out null evapotranspiration records prior to aggregation, deriving Maha and Yala season classifications directly from parsed date components rather than relying on pre-built labels.</p>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <!-- 4. The Outcome -->
+        <section id="the-outcome" class="cs-editorial-section">
+          <h2>The Outcome</h2>
+          <p>The distributed pipeline replaces static water-allocation schedules with dynamic, weather-driven evapotranspiration models, identifying the main weather factors influencing reference evapotranspiration during May. Feature importance analysis shows that precipitation hours (44.6%) and sunshine duration (43.2%) were the strongest predictors, together accounting for nearly 88% of the model's predictive importance. Maximum wind speed contributes 12.3%. Further analysis showed that longer rainfall periods combined with lower sunshine were associated with lower evaporation levels (1.6–2.0 mm).</p>
+          <p>Model evaluation also showed a close relationship between predicted and actual evapotranspiration values across the main data range. Prediction errors were approximately normally distributed around zero, with no clear systematic bias. Interactive Tableau dashboards also highlight long-term rainfall extremes, temperature trends, and seasonal climate patterns across Sri Lankan districts, supporting better water resource management and agricultural planning.</p>
+
+<!-- 3-Column Outcome KPI Stat Grid -->
+          <div class="cs-stat-grid">
+            <div class="cs-stat-box">
+              <span class="cs-stat-num">0.84</span>
+              <span class="cs-stat-label">RF R&sup2; SCORE (5-FOLD CV)</span>
+            </div>
+            <div class="cs-stat-box">
+              <span class="cs-stat-num">~93%</span>
+              <span class="cs-stat-label">LOW-ET&#8320; EVENT RECALL</span>
+            </div>
+            <div class="cs-stat-box">
+              <span class="cs-stat-num">0.48 / 0.37</span>
+              <span class="cs-stat-label">RMSE / MAE</span>
+            </div>
+          </div>
+
+          <!-- Engine Breakdown Table -->
+          <div class="summary-box" style="padding: 0; overflow: hidden; margin: 28px 0;">
+            <table style="width: 100%; border-collapse: collapse; font-size: 0.92rem; text-align: left;">
+              <thead>
+                <tr style="border-bottom: 1px solid var(--line); background: rgba(255,255,255,0.03);">
+                  <th style="padding: 14px 18px; font-family: var(--font-mono); color: var(--text-muted);">Big Data Layer</th>
+                  <th style="padding: 14px 18px; font-family: var(--font-mono); color: var(--text-muted);">Core Operations</th>
+                  <th style="padding: 14px 18px; font-family: var(--font-mono); color: var(--text-muted);">Analytical Output</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr style="border-bottom: 1px solid var(--line);">
+                  <td style="padding: 14px 18px; font-weight: 600; color: #38BDF8;">MapReduce Batch Engine</td>
+                  <td style="padding: 14px 18px;">Batch aggregation across 14+ years of district records</td>
+                  <td style="padding: 14px 18px;">Historical extreme rainfall &amp; temperature events</td>
+                </tr>
+                <tr style="border-bottom: 1px solid var(--line);">
+                  <td style="padding: 14px 18px; font-weight: 600; color: #38BDF8;">Hive SQL Layer</td>
+                  <td style="padding: 14px 18px;">Distributed SQL queries on partitioned tables</td>
+                  <td style="padding: 14px 18px;">Yala &amp; Maha season ET averages &amp; zone rankings</td>
+                </tr>
+                <tr>
+                  <td style="padding: 14px 18px; font-weight: 600; color: #38BDF8;">Spark MLlib Pipeline</td>
+                  <td style="padding: 14px 18px;">In-memory feature transformation &amp; regression</td>
+                  <td style="padding: 14px 18px;">May Evapotranspiration (ET) driver predictions</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p><strong>Operational Next Steps &amp; Publications:</strong> This batch framework can be extended with Apache Kafka and Spark Streaming to ingest live hourly weather station feeds for real-time flood alerts. Full technical walkthroughs are also published on Medium:</p>
+          <ul class="cs-bullet-list">
+            <li><a href="https://medium.com/@chooladevapiyasiri/harnessing-big-data-for-climate-insights-decoding-a-decade-of-weather-trends-across-sri-lanka-5d74f8ca4fb2" class="medium-link" target="_blank" rel="noopener">Harnessing Big Data for Climate Insights: Decoding a Decade of Weather Trends Across Sri Lanka</a></li>
+            <li><a href="https://medium.com/@chooladevapiyasiri/predicting-low-evapotranspiration-events-in-sri-lanka-using-apache-spark-mllib-9b4c18400cb0" class="medium-link" target="_blank" rel="noopener">Predicting Low Evapotranspiration Events in Sri Lanka Using Apache Spark MLlib</a></li>
+          </ul>
+
+        </section>
+        <!-- 5. Visual Artifacts -->
+        <section id="visual-artifacts" class="cs-editorial-section">
+          <h2>Visual Artifacts</h2>
+          <p>Click any dashboard view below to explore the interactive Tableau workbook.</p>
+
+          <div class="dashboard-gallery-vertical">
+
+            <!-- View 01: Overview -->
+            <figure class="artifact-card" style="margin: 0;">
+              <div class="artifact-card-header">
+                <span class="artifact-label">View 01 &middot; National Climate Overview (2010–2024)</span>
+                <span class="artifact-badge">Tableau</span>
+              </div>
+              <a href="https://public.tableau.com/views/SriLankaAnalyticsDashboard_17677487310780/Overview?:language=en-US&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link" target="_blank" rel="noopener" class="dash-card-large artifact-media--dark" style="border: none; border-radius: 0;">
+                <img src="assets/climate_analytics/1.png" alt="Sri Lanka Climate Analytics Dashboard — Overview" class="dash-card-large-img" loading="lazy">
+              </a>
+              <figcaption class="artifact-caption">
+                <strong>National Overview &amp; Seasonal Evapotranspiration:</strong> Summarizes 17 extreme weather days, October's peak rainfall (10,340 h), high-radiation share (83.16% &gt; 15 MJ/m&sup2;), and Yala (4.472 mm) vs. Maha (3.945 mm) evapotranspiration across all 25 districts.
+              </figcaption>
+            </figure>
+
+            <!-- View 02: Precipitation Analysis -->
+            <figure class="artifact-card" style="margin: 0;">
+              <div class="artifact-card-header">
+                <span class="artifact-label">View 02 &middot; Precipitation Analysis</span>
+                <span class="artifact-badge">Tableau</span>
+              </div>
+              <a href="https://public.tableau.com/views/SriLankaAnalyticsDashboard_17677487310780/Overview?:language=en-US&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link" target="_blank" rel="noopener" class="dash-card-large artifact-media--dark" style="border: none; border-radius: 0;">
+                <img src="assets/climate_analytics/2.png" alt="Sri Lanka Climate Analytics Dashboard — Precipitation Analysis" class="dash-card-large-img" loading="lazy">
+              </a>
+              <figcaption class="artifact-caption">
+                <strong>District Rainfall Distribution &amp; Monsoon Trends:</strong> Maps 645,662 mm of cumulative precipitation across Sri Lanka, highlighting Ratnapura as the wettest district (351.9 mm/mo average) and October as the wettest month (315.7 mm).
+              </figcaption>
+            </figure>
+
+            <!-- View 03: Temperature Analysis -->
+            <figure class="artifact-card" style="margin: 0;">
+              <div class="artifact-card-header">
+                <span class="artifact-label">View 03 &middot; Temperature Analysis</span>
+                <span class="artifact-badge">Tableau</span>
+              </div>
+              <a href="https://public.tableau.com/views/SriLankaAnalyticsDashboard_17677487310780/Overview?:language=en-US&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link" target="_blank" rel="noopener" class="dash-card-large artifact-media--dark" style="border: none; border-radius: 0;">
+                <img src="assets/climate_analytics/3.png" alt="Sri Lanka Climate Analytics Dashboard — Temperature Analysis" class="dash-card-large-img" loading="lazy">
+              </a>
+              <figcaption class="artifact-caption">
+                <strong>Regional Thermal Profiles &amp; Extreme Heat Frequency:</strong> Contrasts lowland heat hotspots like Mullaitivu (27.76 &deg;C average) and Polonnaruwa (31.91 &deg;C daily max) against cooler central highland districts such as Nuwara Eliya (17.08 &deg;C).
+              </figcaption>
+            </figure>
+
+          </div>
+
+<h3 class="cs-artifact-subhead cs-artifact-subhead--spaced">Model Evaluation &amp; Diagnostics</h3>
+          <p>Random Forest regression diagnostics generated in Apache Zeppelin notebooks evaluating May evapotranspiration drivers and prediction residuals.</p>
+
+          <div class="dashboard-gallery-vertical">
+
+            <!-- Plot 01: Feature Importance -->
+            <figure class="artifact-card" style="margin: 0;">
+              <div class="artifact-card-header">
+                <span class="artifact-label">Plot 01 &middot; RF Model Feature Importance</span>
+                <span class="artifact-badge">Apache Zeppelin</span>
+              </div>
+              <div class="artifact-media">
+                <img src="assets/climate_analytics/RF_feature_importance.png" alt="Feature Importance — Random Forest Model" loading="lazy">
+              </div>
+              <figcaption class="artifact-caption">
+                <strong>Primary Evapotranspiration Drivers:</strong> Precipitation hours (44.6%) and sunshine duration (43.2%) account for nearly 88% of predictive importance in May, while maximum wind speed contributes 12.3%.
+              </figcaption>
+            </figure>
+
+            <!-- Plot 02: Feature Pairplot -->
+            <figure class="artifact-card" style="margin: 0;">
+              <div class="artifact-card-header">
+                <span class="artifact-label">Plot 02 &middot; Feature Relationships &amp; Predicted ET₀</span>
+                <span class="artifact-badge">Apache Zeppelin</span>
+              </div>
+              <div class="artifact-media">
+                <img src="assets/climate_analytics/pairplot_features_ET0.png" alt="Relationships Between Features and Predicted ET0" loading="lazy">
+              </div>
+              <figcaption class="artifact-caption">
+                <strong>Multivariate Driver Interactions:</strong> Pairwise distributions showing how extended precipitation hours paired with lower sunshine duration drive low reference evapotranspiration windows (1.6–2.0 mm).
+              </figcaption>
+            </figure>
+
+            <!-- Plot 03: Predicted vs Actual -->
+            <figure class="artifact-card" style="margin: 0;">
+              <div class="artifact-card-header">
+                <span class="artifact-label">Plot 03 &middot; Predicted vs. Actual ET₀</span>
+                <span class="artifact-badge">Apache Zeppelin</span>
+              </div>
+              <div class="artifact-media">
+                <img src="assets/climate_analytics/predicted_vs_actual_ET0.png" alt="Predicted vs Actual ET0 — RF Model" loading="lazy">
+              </div>
+              <figcaption class="artifact-caption">
+                <strong>Regression Fit &amp; Calibration:</strong> Compares tuned Random Forest predictions (<code>R&sup2; &approx; 0.84</code>, <code>RMSE &approx; 0.48</code>, <code>MAE &approx; 0.37</code>) against observed reference evapotranspiration values along the ideal 1:1 diagonal across the primary operating range.
+              </figcaption>
+            </figure>
+
+            <!-- Plot 04: Residual Error Distribution -->
+            <figure class="artifact-card" style="margin: 0;">
+              <div class="artifact-card-header">
+                <span class="artifact-label">Plot 04 &middot; Residual Error Distribution</span>
+                <span class="artifact-badge">Apache Zeppelin</span>
+              </div>
+              <div class="artifact-media">
+                <img src="assets/climate_analytics/residual_error_distribution.png" alt="Residual Error Distribution — RF Model" loading="lazy">
+              </div>
+              <figcaption class="artifact-caption">
+                <strong>Normality &amp; Zero-Bias Check:</strong> Prediction residuals follow an approximately symmetric, bell-shaped distribution centered around 0.0, confirming no systematic over- or under-prediction bias.
+              </figcaption>
+            </figure>
+
+            <!-- Plot 05: Residual Scatter Plot -->
+            <figure class="artifact-card" style="margin: 0;">
+              <div class="artifact-card-header">
+                <span class="artifact-label">Plot 05 &middot; Residuals Across Test Observations</span>
+                <span class="artifact-badge">Apache Zeppelin</span>
+              </div>
+              <div class="artifact-media">
+                <img src="assets/climate_analytics/residuals_errors_plot.png" alt="Residual Errors — RF Model Predictions" loading="lazy">
+              </div>
+              <figcaption class="artifact-caption">
+                <strong>Homoscedasticity Verification:</strong> Residuals remain randomly dispersed within a stable &plusmn;0.8 band around zero across all test records without structural drift.
+              </figcaption>
+            </figure>
+
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Full-page horizontal separator line -->
+    <div class="home-divider"></div>
+
+    <!-- Right-aligned text links row -->
+    <div class="social-row">
+      <a href="https://www.linkedin.com/in/chooladevapiyasiri/" target="_blank" rel="noopener">LINKEDIN</a>
+      <a href="mailto:chooladeva.lp@gmail.com">EMAIL</a>
+      <a href="https://github.com/chooladevapiyasiri" target="_blank" rel="noopener">GITHUB</a>
+      <a href="../contact.html">CONTACT</a>
+    </div> 
+
+    <!-- Content-width horizontal line below social row -->
+    <div class="home-content-divider"></div>
+
+    <!-- Copyright notice -->
+    <p class="copyright-text">&copy; 2026 Chooladeva Piyasiri. All rights reserved.</p>
+  </div>
+</div> 
+
+<!-- Scroll-Spy Script for "ON THIS PAGE" Sidebar -->
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const sections = document.querySelectorAll('.cs-editorial-section');
+    const navLinks = document.querySelectorAll('.cs-toc-link');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = entry.target.getAttribute('id');
+          navLinks.forEach(link => {
+            link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
+          });
+        }
+      });
+    }, {
+      rootMargin: '-20% 0px -65% 0px',
+      threshold: 0
+    });
+
+    sections.forEach(sec => observer.observe(sec));
+  });
+</script>
+
+</body>
+</html>

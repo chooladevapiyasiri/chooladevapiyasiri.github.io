@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IBM HR Analytics &amp; Employee Attrition Intelligence — Chooladeva Piyasiri</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="ibm_hr_attrition case-study-page">
+
+<nav class="topnav">
+  <a href="../index.html" class="brand">Chooladeva Piyasiri</a>
+  <ul class="topnav-links">
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="../about.html">About</a></li>
+    <li><a href="../portfolio.html" class="active">Portfolio</a></li>
+    <li><a href="../articles.html">Articles</a></li>
+    <li><a href="../contact.html">Contact</a></li>
+    <li>   
+      <a href="../assets/Chooladeva Piyasiri Resume.pdf" download="Chooladeva Piyasiri Resume.pdf" class="nav-cv-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3v12"></path>
+          <polyline points="8 11 12 15 16 11"></polyline>
+          <line x1="5" y1="20" x2="19" y2="20"></line>
+        </svg>
+        <span>DOWNLOAD CV</span>
+      </a>
+    </li>
+  </ul>
+</nav>
+
+<div class="content">
+  <div class="wrap">
+
+    <!-- Header Section -->
+    <header class="cs-header">
+      <a href="../portfolio.html" class="breadcrumb">&larr; Back to Portfolio</a>
+      <h1>IBM HR Analytics &amp; Employee Attrition Intelligence</h1>
+      <p class="lede">An end-to-end T-SQL people analytics pipeline and Power BI reporting suite evaluating employee attrition risk across tenure bands, peer-group compensation equity, gender pay gaps, and departmental promotion velocity.</p>
+      
+      <div class="meta-row">
+              <span class="tag">SQL</span>
+              <span class="tag">POWER BI</span>
+              <span class="tag">FIGMA</span>
+              <span class="tag">VEGA</span>
+              <span class="tag">DATA WAREHOUSING & SCHEMA DESIGN</span>
+              <span class="tag">ETL & DATA PIPELINES</span>
+              <span class="tag">DATA VISUALIZATION</span>
+              <span class="tag">DATA STORYTELLING</span>
+      </div>
+
+      <div class="link-row">
+        <a href="https://github.com/chooladevapiyasiri/SQL_Project_Portfolio/tree/main/IBM%20HR%20Analytics%2C%20Employee%20Attrition%20%26%20Performance" class="btn" target="_blank" rel="noopener">View GitHub Repository</a>
+        <a href="https://app.powerbi.com/view?r=eyJrIjoiZjRjNDM4YjItYjc2ZS00Y2Q4LTg3ZjUtYTZiZGU2M2Q4ZmRhIiwidCI6IjZlMGNkZWVjLWQ4NWItNGQyOC04NWQwLTkxODBhMzBmNmI5MCIsImMiOjEwfQ%3D%3D" class="btn btn-outline" target="_blank" rel="noopener">Launch Live Power BI Dashboard</a>
+      </div>
+    </header>
+
+    <!-- Two-Column Case Study Layout (Sticky TOC + Main Narrative) -->
+    <div class="cs-layout">
+
+      <!-- Left Sidebar: ON THIS PAGE -->
+      <aside class="cs-sidebar" aria-label="On this page">
+        <span class="cs-toc-label">ON THIS PAGE</span>
+        <nav class="cs-toc-nav">
+          <a href="#the-problem" class="cs-toc-link active">The Problem</a>
+          <a href="#the-approach" class="cs-toc-link">The Approach</a>
+          <a href="#key-decisions" class="cs-toc-link">Key Decisions</a>
+          <a href="#the-outcome" class="cs-toc-link">The Outcome</a>
+          <a href="#visual-artifacts" class="cs-toc-link">Visual Artifacts</a>
+        </nav>
+      </aside>
+
+      <!-- Right Main Column -->
+      <main class="cs-main">
+
+        <!-- 1. The Problem -->
+        <section id="the-problem" class="cs-editorial-section">
+          <h2>The Problem</h2>
+          <p>Human Resources and leadership teams often rely on high-level headcount summaries that mask where and why talent is leaving. Without segmenting attrition across career stages, comparing salaries against internal peer bands, or tracking promotion stagnation, organizations struggle to intervene before high-performing or underpaid employees resign.</p>
+          <p>Using the IBM HR Analytics Employee Attrition &amp; Performance dataset (1,470 employee records across 35 attributes), the goal was to build a reproducible SQL Server analytics layer and interactive Power BI dashboard capable of isolating attrition hotspots by department and tenure, auditing compensation equity, and measuring promotion velocity.</p>
+
+          <!-- 3-Column KPI Stat Grid -->
+          <div class="cs-stat-grid">
+            <div class="cs-stat-box">
+              <span class="cs-stat-num">1,470</span>
+              <span class="cs-stat-label">EMPLOYEE RECORDS</span>
+            </div>
+            <div class="cs-stat-box">
+              <span class="cs-stat-num">4</span>
+              <span class="cs-stat-label">TENURE COHORTS</span>
+            </div>
+            <div class="cs-stat-box">
+              <span class="cs-stat-num">5</span>
+              <span class="cs-stat-label">ANALYTICAL SQL VIEWS</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. The Approach -->
+        <section id="the-approach" class="cs-editorial-section">
+          <h2>The Approach</h2>
+          <p>Raw employee records were validated, staged, and transformed inside Microsoft SQL Server across four structured analytical stages:</p>
+
+          <ul class="cs-bullet-list">
+            <li><strong>Schema Design &amp; Data Validation:</strong> Created the <code>HR_Analytics</code> database with strict data-type constraints (<code>TINYINT</code>, <code>INT</code>, <code>VARCHAR</code>) and ran baseline null checks across critical fields (<code>Department</code>, <code>MonthlyIncome</code>, <code>YearsAtCompany</code>).</li>
+            <li><strong>Tenure Cohort Staging &amp; Pivot Aggregation:</strong> Segmented employees into four career cohorts—<code>0-2 yrs (New Hire)</code>, <code>3-5 yrs (Early Career)</code>, <code>6-10 yrs (Established)</code>, and <code>11+ yrs (Veteran)</code>—using CTEs and pivot-style conditional aggregation (<code>CASE</code> inside <code>SUM</code>) to compare attrition across departments.</li>
+            <li><strong>Window-Function Compensation Equity:</strong> Evaluated each employee's monthly income against peers in the same department, job role, and job level using <code>AVG() OVER</code>, <code>PERCENTILE_CONT(0.5)</code>, and <code>PERCENT_RANK()</code>, flagging outliers outside a &plusmn;15% pay band alongside role-level gender pay gaps.</li>
+            <li><strong>Promotion Velocity &amp; BI Reporting Views:</strong> Combined CTEs with <code>RANK() OVER</code> to benchmark individual promotion pace (<code>YearsPerJobLevel</code>) and stagnation against departmental averages, publishing five modular SQL views directly to Power BI.</li>
+          </ul>
+
+          <!-- Pipeline Diagram -->
+          <div class="pipeline-wrapper" style="margin-top: 32px;">
+            <div class="pipeline-container">
+              <div class="pipeline-step">
+                <div class="step-badge">01</div>
+                <div class="step-card">
+                  <div class="step-title">Raw HR Dataset Ingestion</div>
+                  <p class="step-desc">1,470 IBM HR records covering demographics, tenure, compensation, satisfaction, and attrition</p>
+                </div>
+              </div>
+              <div class="pipeline-arrow">&darr;</div>
+              <div class="pipeline-step">
+                <div class="step-badge">02</div>
+                <div class="step-card">
+                  <div class="step-title">Validation &amp; Tenure Staging</div>
+                  <p class="step-desc">Null audits, primary key enforcement, and CTE-driven career cohort classification</p>
+                  <span class="step-tag">T-SQL Staging</span>
+                </div>
+              </div>
+              <div class="pipeline-arrow">&darr;</div>
+              <div class="pipeline-step">
+                <div class="step-badge">03</div>
+                <div class="step-card">
+                  <div class="step-title">People Analytics Engine</div>
+                  <p class="step-desc">Window functions for peer pay bands, conditional pivots, and CTE stagnation benchmarks</p>
+                  <span class="step-tag">Window Functions &amp; CTEs</span>
+                </div>
+              </div>
+              <div class="pipeline-arrow">&darr;</div>
+              <div class="pipeline-step">
+                <div class="step-badge">04</div>
+                <div class="step-card">
+                  <div class="step-title">BI Views &amp; Executive Dashboard</div>
+                  <p class="step-desc">Five reusable SQL Server views feeding interactive Power BI people analytics reports</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="figcaption">Figure 1: End-to-end T-SQL people analytics pipeline from raw HR records to Power BI views.</p>
+
+          <p><strong>Core Analytical Formulas:</strong> Peer-group compensation bands and departmental promotion stagnation metrics are computed natively in T-SQL using partitioned window functions and CTE joins:</p>
+          <pre><code>-- Peer-Group Pay Band &amp; Percentile Ranking
+PeerAvgIncome  = AVG(MonthlyIncome) OVER (PARTITION BY Department, JobRole, JobLevel)
+PeerMedian     = PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY MonthlyIncome) OVER (...)
+PayBandFlag    = CASE WHEN MonthlyIncome &lt; 0.85 * PeerAvgIncome THEN 'Below Peer Band (&lt;85%)' ... END
+
+-- Promotion Velocity &amp; Departmental Stagnation Benchmark
+YearsPerLevel  = CAST(YearsAtCompany AS DECIMAL(5,2)) / NULLIF(JobLevel, 0)
+VsDeptBench    = YearsSinceLastPromotion - AVG(YearsSinceLastPromotion) OVER (PARTITION BY Department)</code></pre>
+        </section>
+
+        <!-- 3. Key Decisions -->
+        <section id="key-decisions" class="cs-editorial-section">
+          <h2>Key Decisions</h2>
+
+          <div class="cs-accordion">
+            <details class="cs-accordion-item">
+              <summary>
+                <span class="acc-num">01</span>
+                <span class="acc-title">Partitioning Pay Equity by Department, Job Role, and Job Level</span>
+                <span class="acc-icon">+</span>
+              </summary>
+              <div class="acc-body">
+                <p>Comparing salaries across an entire department skews results due to seniority differences. Partitioning window functions by <code>(Department, JobRole, JobLevel)</code> alongside both mean and median (<code>PERCENTILE_CONT</code>) isolated true internal pay disparities and &plusmn;15% pay-band outliers.</p>
+              </div>
+            </details>
+
+            <details class="cs-accordion-item">
+              <summary>
+                <span class="acc-num">02</span>
+                <span class="acc-title">Defensive Division &amp; Floating-Point Precision in T-SQL</span>
+                <span class="acc-icon">+</span>
+              </summary>
+              <div class="acc-body">
+                <p>Used <code>100.0</code> decimal multipliers when computing attrition rates to prevent T-SQL integer truncation, and wrapped denominators in <code>NULLIF(..., 0)</code> across gender pay-gap and promotion velocity ratios to safeguard against divide-by-zero errors.</p>
+              </div>
+            </details>
+
+            <details class="cs-accordion-item">
+              <summary>
+                <span class="acc-num">03</span>
+                <span class="acc-title">Idempotent Script Execution &amp; Modular BI Views</span>
+                <span class="acc-icon">+</span>
+              </summary>
+              <div class="acc-body">
+                <p>Structured the SQL pipeline with dependency-ordered <code>DROP VIEW/TABLE IF EXISTS</code> statements and <code>CREATE OR ALTER VIEW</code> definitions, allowing clean re-execution and keeping complex window logic decoupled from Power BI DAX measures.</p>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <!-- 4. The Outcome -->
+        <section id="the-outcome" class="cs-editorial-section">
+          <h2>The Outcome</h2>
+          <p>The SQL analytics layer and Power BI dashboard translate raw employee records into targeted retention diagnostics across four core people-analytics dimensions. The Attrition &amp; Tenure overview highlights an overall attrition rate of 16.1% (237 departures out of 1,470 employees), pinpointing elevated turnover among <code>0–2 yr</code> new hires and Sales / Laboratory roles—particularly where overtime intersects with lower job satisfaction.</p>
+          <p>The Compensation Equity &amp; Pay Gap views benchmark every employee against their exact role-and-level peer group, flagging employees falling below the 85% peer salary threshold and quantifying role-level male-vs.-female pay variances. Meanwhile, the Promotion Velocity view ranks departmental stagnation (<code>StagnationRankInDept</code>), surfacing long-tenured employees whose years since last promotion significantly exceed their department average.</p>
+
+          <!-- Analytical Engine View Summary Table -->
+          <div class="summary-box" style="padding: 0; overflow: hidden; margin: 28px 0;">
+            <table style="width: 100%; border-collapse: collapse; font-size: 0.92rem; text-align: left;">
+              <thead>
+                <tr style="border-bottom: 1px solid var(--line); background: rgba(255,255,255,0.03);">
+                  <th style="padding: 14px 18px; font-family: var(--font-mono); color: var(--text-muted);">SQL Server View</th>
+                  <th style="padding: 14px 18px; font-family: var(--font-mono); color: var(--text-muted);">SQL Techniques Used</th>
+                  <th style="padding: 14px 18px; font-family: var(--font-mono); color: var(--text-muted);">Analytical Output</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr style="border-bottom: 1px solid var(--line);">
+                  <td style="padding: 14px 18px; font-weight: 600; color: #38BDF8;">vw_AttritionByTenure</td>
+                  <td style="padding: 14px 18px;"><code>CASE</code> bucketing &amp; sort keys</td>
+                  <td style="padding: 14px 18px;">Employee-level career cohort segmentation</td>
+                </tr>
+                <tr style="border-bottom: 1px solid var(--line);">
+                  <td style="padding: 14px 18px; font-weight: 600; color: #38BDF8;">vw_AttritionDepartmentTenure</td>
+                  <td style="padding: 14px 18px;">Conditional aggregation &amp; decimal casting</td>
+                  <td style="padding: 14px 18px;">Department &times; tenure attrition rates (%)</td>
+                </tr>
+                <tr style="border-bottom: 1px solid var(--line);">
+                  <td style="padding: 14px 18px; font-weight: 600; color: #38BDF8;">vw_CompensationEquity</td>
+                  <td style="padding: 14px 18px;"><code>AVG OVER</code>, <code>PERCENTILE_CONT</code>, <code>PERCENT_RANK</code></td>
+                  <td style="padding: 14px 18px;">Peer salary benchmarks &amp; &plusmn;15% pay-band flags</td>
+                </tr>
+                <tr style="border-bottom: 1px solid var(--line);">
+                  <td style="padding: 14px 18px; font-weight: 600; color: #38BDF8;">vw_GenderPayGap</td>
+                  <td style="padding: 14px 18px;">Pivoted conditional averages &amp; <code>NULLIF</code></td>
+                  <td style="padding: 14px 18px;">Role-level male vs. female pay gap (%)</td>
+                </tr>
+                <tr>
+                  <td style="padding: 14px 18px; font-weight: 600; color: #38BDF8;">vw_PromotionVelocity</td>
+                  <td style="padding: 14px 18px;">CTEs, <code>RANK() OVER</code> &amp; benchmark joins</td>
+                  <td style="padding: 14px 18px;">Years per job level &amp; department stagnation rank</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>For future extensions, these SQL views can be paired with a logistic regression or gradient-boosted attrition risk model in Python to generate individual flight-risk scores, alongside automated quarterly HR equity audits triggered via SQL Server Agent.</p>
+
+        </section>
+
+        <!-- 5. Visual Artifacts -->
+        <section id="visual-artifacts" class="cs-editorial-section">
+          <h2>Visual Artifacts</h2>
+          <p>Click any dashboard view below to launch the interactive Power BI report.</p>
+
+<div class="dashboard-gallery-vertical">
+
+            <!-- View 01: Executive Overview & Attrition Risk -->
+            <figure class="artifact-card" style="margin: 0;">
+              <div class="artifact-card-header">
+                <span class="artifact-label">View 01 &middot; Executive Overview &amp; Attrition Risk</span>
+                <span class="artifact-badge">Power BI</span>
+              </div>
+              <a href="https://app.powerbi.com/view?r=eyJrIjoiZjRjNDM4YjItYjc2ZS00Y2Q4LTg3ZjUtYTZiZGU2M2Q4ZmRhIiwidCI6IjZlMGNkZWVjLWQ4NWItNGQyOC04NWQwLTkxODBhMzBmNmI5MCIsImMiOjEwfQ%3D%3D" target="_blank" rel="noopener" class="dash-card-large artifact-media--dark" style="border: none; border-radius: 0;">
+                <img src="assets/ibm_hr_attrition/1.png" alt="IBM HR Workforce Analytics — Executive Overview and Attrition Risk" class="dash-card-large-img" loading="lazy">
+              </a>
+              <figcaption class="artifact-caption">
+                <strong>Executive Overview &amp; Attrition Risk:</strong> Tracks 1,470 total headcount, 237 departures (16.1% overall attrition), 7.0 yrs average tenure, and 2.2 yrs since promotion alongside tenure attrition curves, department &times; tenure risk heatmaps (peaking at 46.2% for HR new hires), and overtime impact across work-life balance tiers.
+              </figcaption>
+            </figure>
+
+            <!-- View 02: Compensation Equity & Pay Band Alignment -->
+            <figure class="artifact-card" style="margin: 0;">
+              <div class="artifact-card-header">
+                <span class="artifact-label">View 02 &middot; Compensation Equity &amp; Pay Band Alignment</span>
+                <span class="artifact-badge">Power BI</span>
+              </div>
+              <a href="https://app.powerbi.com/view?r=eyJrIjoiZjRjNDM4YjItYjc2ZS00Y2Q4LTg3ZjUtYTZiZGU2M2Q4ZmRhIiwidCI6IjZlMGNkZWVjLWQ4NWItNGQyOC04NWQwLTkxODBhMzBmNmI5MCIsImMiOjEwfQ%3D%3D" target="_blank" rel="noopener" class="dash-card-large artifact-media--dark" style="border: none; border-radius: 0;">
+                <img src="assets/ibm_hr_attrition/2.png" alt="IBM HR Workforce Analytics — Compensation Equity and Pay Band Alignment" class="dash-card-large-img" loading="lazy">
+              </a>
+              <figcaption class="artifact-caption">
+                <strong>Compensation Equity &amp; Pay Band Alignment:</strong> Evaluates the $6,503 average monthly income across role-and-level peer boxplots, identifying 56.5% within peer band, 24.4% (359 employees) below the 85% threshold, and 19.1% (281 employees) above 115%, paired with a searchable employee peer-gap audit table.
+              </figcaption>
+            </figure>
+
+            <!-- View 03: Gender Pay Parity & Role Representation -->
+            <figure class="artifact-card" style="margin: 0;">
+              <div class="artifact-card-header">
+                <span class="artifact-label">View 03 &middot; Gender Pay Parity &amp; Role Representation</span>
+                <span class="artifact-badge">Power BI</span>
+              </div>
+              <a href="https://app.powerbi.com/view?r=eyJrIjoiZjRjNDM4YjItYjc2ZS00Y2Q4LTg3ZjUtYTZiZGU2M2Q4ZmRhIiwidCI6IjZlMGNkZWVjLWQ4NWItNGQyOC04NWQwLTkxODBhMzBmNmI5MCIsImMiOjEwfQ%3D%3D" target="_blank" rel="noopener" class="dash-card-large artifact-media--dark" style="border: none; border-radius: 0;">
+                <img src="assets/ibm_hr_attrition/3.png" alt="IBM HR Workforce Analytics — Gender Pay Parity and Role Representation" class="dash-card-large-img" loading="lazy">
+              </a>
+              <figcaption class="artifact-caption">
+                <strong>Gender Pay Parity &amp; Role Representation:</strong> Contrasts male ($7,662, 60.0% share) vs. female ($7,496, 40.0% share) average salaries (-4.8% net variance), breaking down departmental gender ratios and ranking role-level pay gap severity across parity (&plusmn;5%) and &gt;10% disparity thresholds.
+              </figcaption>
+            </figure>
+
+            <!-- View 04: Promotion Velocity & Career Stagnation Risk -->
+            <figure class="artifact-card" style="margin: 0;">
+              <div class="artifact-card-header">
+                <span class="artifact-label">View 04 &middot; Promotion Velocity &amp; Career Stagnation Risk</span>
+                <span class="artifact-badge">Power BI</span>
+              </div>
+              <a href="https://app.powerbi.com/view?r=eyJrIjoiZjRjNDM4YjItYjc2ZS00Y2Q4LTg3ZjUtYTZiZGU2M2Q4ZmRhIiwidCI6IjZlMGNkZWVjLWQ4NWItNGQyOC04NWQwLTkxODBhMzBmNmI5MCIsImMiOjEwfQ%3D%3D" target="_blank" rel="noopener" class="dash-card-large artifact-media--dark" style="border: none; border-radius: 0;">
+                <img src="assets/ibm_hr_attrition/4.png" alt="IBM HR Workforce Analytics — Promotion Velocity and Career Stagnation Risk" class="dash-card-large-img" loading="lazy">
+              </a>
+              <figcaption class="artifact-caption">
+                <strong>Promotion Velocity &amp; Career Stagnation Risk:</strong> Measures 2.2 average stagnant years, 3.5 years per job level, and 263 stagnant employees (&gt;2 yrs, 17.9% of workforce) via departmental velocity benchmarks, a tenure-vs.-lag scatter matrix, and a searchable retention flight-risk watchlist.
+              </figcaption>
+            </figure>
+
+          </div>
+
+        </section>
+
+      </main>
+    </div>
+
+    <!-- Full-page horizontal separator line -->
+    <div class="home-divider"></div>
+
+    <!-- Right-aligned text links row -->
+    <div class="social-row">
+      <a href="https://www.linkedin.com/in/chooladevapiyasiri/" target="_blank" rel="noopener">LINKEDIN</a>
+      <a href="mailto:chooladeva.lp@gmail.com">EMAIL</a>
+      <a href="https://github.com/chooladevapiyasiri" target="_blank" rel="noopener">GITHUB</a>
+      <a href="../contact.html">CONTACT</a>
+    </div> 
+
+    <!-- Content-width horizontal line below social row -->
+    <div class="home-content-divider"></div>
+
+    <!-- Copyright notice -->
+    <p class="copyright-text">&copy; 2026 Chooladeva Piyasiri. All rights reserved.</p>
+  </div>
+</div> 
+
+<!-- Scroll-Spy Script for "ON THIS PAGE" Sidebar -->
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const sections = document.querySelectorAll('.cs-editorial-section');
+    const navLinks = document.querySelectorAll('.cs-toc-link');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = entry.target.getAttribute('id');
+          navLinks.forEach(link => {
+            link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
+          });
+        }
+      });
+    }, {
+      rootMargin: '-20% 0px -65% 0px',
+      threshold: 0
+    });
+
+    sections.forEach(sec => observer.observe(sec));
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Healthcare Performance &amp; Operations Analysis Dashboard — Chooladeva Piyasiri</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="healthcare_dashboard case-study-page">
+
+<nav class="topnav">
+  <a href="../index.html" class="brand">Chooladeva Piyasiri</a>
+  <ul class="topnav-links">
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="../about.html">About</a></li>
+    <li><a href="../portfolio.html" class="active">Portfolio</a></li>
+    <li><a href="../articles.html">Articles</a></li>
+    <li><a href="../contact.html">Contact</a></li>
+    <li>   
+      <a href="../assets/Chooladeva Piyasiri Resume.pdf" download="Chooladeva Piyasiri Resume.pdf" class="nav-cv-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3v12"></path>
+          <polyline points="8 11 12 15 16 11"></polyline>
+          <line x1="5" y1="20" x2="19" y2="20"></line>
+        </svg>
+        <span>DOWNLOAD CV</span>
+      </a>
+    </li>
+  </ul>
+</nav>
+
+<div class="content">
+  <div class="wrap">
+
+    <!-- Header Section -->
+    <header class="cs-header">
+      <a href="../portfolio.html" class="breadcrumb">&larr; Back to Portfolio</a>
+      <h1>Healthcare Performance &amp; Operations Analysis</h1>
+      <p class="lede">A multi-page Power BI analytical platform built on 55,500 patient records across 10 major U.S. hospitals—converting clinical, financial, and operational measures into interactive, decision-ready intelligence.</p>
+      
+      <div class="meta-row">
+              <span class="tag">POWER BI</span>
+              <span class="tag">FIGMA</span>
+              <span class="tag">DATA VISUALIZATION</span>
+              <span class="tag">DATA STORYTELLING</span>
+      </div>
+
+      <div class="link-row">
+        <a href="https://app.powerbi.com/view?r=eyJrIjoiMGMwMjRiZGMtZTdjMi00MjYzLTgyZmQtM2ViNjRkNWFmMWI2IiwidCI6IjUxYTBhNjljLTBlNGYtNGIzZC1iNjQyLTEyZTAxMzE5ODYzNSIsImMiOjh9" class="btn" target="_blank" rel="noopener">Launch Live Power BI Dashboard</a>
+      </div>
+    </header>
+
+    <!-- Two-Column Case Study Layout (Sticky TOC + Main Narrative) -->
+    <div class="cs-layout">
+
+      <!-- Left Sidebar: ON THIS PAGE -->
+      <aside class="cs-sidebar" aria-label="On this page">
+        <span class="cs-toc-label">ON THIS PAGE</span>
+        <nav class="cs-toc-nav">
+          <a href="#the-problem" class="cs-toc-link active">The Problem</a>
+          <a href="#the-approach" class="cs-toc-link">The Approach</a>
+          <a href="#key-decisions" class="cs-toc-link">Key Decisions</a>
+          <a href="#the-outcome" class="cs-toc-link">The Outcome</a>
+          <a href="#visual-artifacts" class="cs-toc-link">Visual Artifacts</a>
+        </nav>
+      </aside>
+
+      <!-- Right Main Column -->
+      <main class="cs-main">
+
+        <!-- 1. The Problem -->
+        <section id="the-problem" class="cs-editorial-section">
+          <h2>The Problem</h2>
+          <p>A national healthcare oversight organization needed to analyse 55,500 patient records across 10 major U.S. hospitals to improve care quality, manage costs, and guide strategic decisions. With critical information spread across admissions, diagnoses, prescribed medications, insurance coverage, and billing, stakeholders lacked a clear, unified view of how patient demographics, admission types, and regional hospital differences impact hospital stay lengths, treatment expenses, and overall health outcomes.</p>
+          <p>The goal was to build a unified Power BI analytical platform capable of surfacing bottlenecks in patient Length of Stay (LOS), exposing treatment cost variances across insurers, and comparing facility utilization without losing macro portfolio context.</p>
+
+          <!-- 3-Column KPI Stat Grid -->
+          <div class="cs-stat-grid">
+            <div class="cs-stat-box">
+              <span class="cs-stat-num">55,500</span>
+              <span class="cs-stat-label">PATIENT RECORDS</span>
+            </div>
+            <div class="cs-stat-box">
+              <span class="cs-stat-num">10</span>
+              <span class="cs-stat-label">U.S. HOSPITALS</span>
+            </div>
+            <div class="cs-stat-box">
+              <span class="cs-stat-num">6</span>
+              <span class="cs-stat-label">ANALYTICAL VIEWS</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. The Approach -->
+        <section id="the-approach" class="cs-editorial-section">
+          <h2>The Approach</h2>
+          <p>Patient records were standardized in Power Query and modeled with dynamic DAX measures to track year-over-year trends, average length of stay, total billing, and abnormal test rates. Added dynamic view switches to compare admissions by type, age group, and blood type, as well as hospital stays across different hospitals, medications, and medical conditions. Segmented the dashboard into dedicated pages covering Patient Demographics &amp; Admissions, Medical Conditions &amp; Length of Stay, Treatment Costs &amp; Insurance, Regional Hospital Performance with interactive maps, and a searchable Patient Details directory.</p>
+        </section>
+
+        <!-- 4. The Outcome -->
+        <section id="the-outcome" class="cs-editorial-section">
+          <h2>The Outcome</h2>
+          <p>The six-page Power BI dashboard provides stakeholders with a clear view of patient trends, clinical performance, and financial data, from high-level summaries to individual patient records. The Patient Demographics &amp; Admissions page highlights total billing of $281.98M in 2023, admission volumes, and seasonal trends across age and gender groups. The Medical Conditions, Medications &amp; Length of Stay page identifies Hypertension as the most common condition, Ibuprofen as the most prescribed medication, and Arthritis as having the longest average hospital stay at 15.8 days. The Treatment Costs &amp; Insurance page compares treatment expenses and insurance providers, highlighting an average admission cost of $25,574, with Asthma ($26,107) and Mayo Clinic ($26,468) recording the highest average costs among the analysed categories.</p>
+          <p>The Hospital Performance &amp; Outcomes page combines interactive hospital maps with clinical performance metrics, showing a 55.47% abnormal test rate and enabling comparisons across all 10 hospitals. The Patient Details Report provides a searchable, record-level view, allowing analysts to filter patient information by doctor, medical condition, medication, and billing amount.</p>
+        </section>
+
+        <!-- 5. Visual Artifacts -->
+        <section id="visual-artifacts" class="cs-editorial-section">
+          <h2>Visual Artifacts</h2>
+          <p>Click any report screen below to open the live interactive Power BI dashboard.</p>
+
+          <div class="dashboard-gallery-vertical">
+            
+            <!-- Page 1: Landing -->
+            <figure class="artifact-card" style="margin: 0;">
+              <div class="artifact-card-header">
+                <span class="artifact-label">View 01 &middot; Home Landing Portal</span>
+                <span class="artifact-badge">Power BI</span>
+              </div>
+              <a href="https://app.powerbi.com/view?r=eyJrIjoiMGMwMjRiZGMtZTdjMi00MjYzLTgyZmQtM2ViNjRkNWFmMWI2IiwidCI6IjUxYTBhNjljLTBlNGYtNGIzZC1iNjQyLTEyZTAxMzE5ODYzNSIsImMiOjh9" target="_blank" rel="noopener" class="dash-card-large" style="border: none; border-radius: 0;">
+                <img src="assets/healthcare_dashboard/1.png" alt="Home Landing Portal" class="dash-card-large-img" loading="lazy">
+              </a>
+              <figcaption class="artifact-caption">
+                <strong>Navigation Hub:</strong> Central entry portal connecting clinical, financial, and facility-level analytical modules.
+              </figcaption>
+            </figure>
+
+            <!-- Page 2: Executive Overview -->
+            <figure class="artifact-card" style="margin: 0;">
+              <div class="artifact-card-header">
+                <span class="artifact-label">View 02 &middot; Executive Overview</span>
+                <span class="artifact-badge">Power BI</span>
+              </div>
+              <a href="https://app.powerbi.com/view?r=eyJrIjoiMGMwMjRiZGMtZTdjMi00MjYzLTgyZmQtM2ViNjRkNWFmMWI2IiwidCI6IjUxYTBhNjljLTBlNGYtNGIzZC1iNjQyLTEyZTAxMzE5ODYzNSIsImMiOjh9" target="_blank" rel="noopener" class="dash-card-large" style="border: none; border-radius: 0;">
+                <img src="assets/healthcare_dashboard/2.png" alt="Executive Overview Page" class="dash-card-large-img" loading="lazy">
+              </a>
+              <figcaption class="artifact-caption">
+                <strong>Portfolio Summary:</strong> High-level patient volume, total billing, admission mix, and demographic breakdowns.
+              </figcaption>
+            </figure>
+
+            <!-- Page 3: Conditions & Stay -->
+            <figure class="artifact-card" style="margin: 0;">
+              <div class="artifact-card-header">
+                <span class="artifact-label">View 03 &middot; Conditions &amp; Length of Stay</span>
+                <span class="artifact-badge">Power BI</span>
+              </div>
+              <a href="https://app.powerbi.com/view?r=eyJrIjoiMGMwMjRiZGMtZTdjMi00MjYzLTgyZmQtM2ViNjRkNWFmMWI2IiwidCI6IjUxYTBhNjljLTBlNGYtNGIzZC1iNjQyLTEyZTAxMzE5ODYzNSIsImMiOjh9" target="_blank" rel="noopener" class="dash-card-large" style="border: none; border-radius: 0;">
+                <img src="assets/healthcare_dashboard/3.png" alt="Conditions and Length of Stay Page" class="dash-card-large-img" loading="lazy">
+              </a>
+              <figcaption class="artifact-caption">
+                <strong>Clinical Throughput:</strong> Evaluates medical condition prevalence alongside average Length of Stay (LOS) patterns.
+              </figcaption>
+            </figure>
+
+            <!-- Page 4: Costs & Insurers -->
+            <figure class="artifact-card" style="margin: 0;">
+              <div class="artifact-card-header">
+                <span class="artifact-label">View 04 &middot; Treatment Costs &amp; Insurers</span>
+                <span class="artifact-badge">Power BI</span>
+              </div>
+              <a href="https://app.powerbi.com/view?r=eyJrIjoiMGMwMjRiZGMtZTdjMi00MjYzLTgyZmQtM2ViNjRkNWFmMWI2IiwidCI6IjUxYTBhNjljLTBlNGYtNGIzZC1iNjQyLTEyZTAxMzE5ODYzNSIsImMiOjh9" target="_blank" rel="noopener" class="dash-card-large" style="border: none; border-radius: 0;">
+                <img src="assets/healthcare_dashboard/4.png" alt="Treatment Costs and Insurers Page" class="dash-card-large-img" loading="lazy">
+              </a>
+              <figcaption class="artifact-caption">
+                <strong>Payer &amp; Billing Intelligence:</strong> Compares treatment billing structures and cost variances across major insurance providers.
+              </figcaption>
+            </figure>
+
+            <!-- Page 5: Hospital Performance -->
+            <figure class="artifact-card" style="margin: 0;">
+              <div class="artifact-card-header">
+                <span class="artifact-label">View 05 &middot; Hospital Performance &amp; GIS</span>
+                <span class="artifact-badge">Power BI</span>
+              </div>
+              <a href="https://app.powerbi.com/view?r=eyJrIjoiMGMwMjRiZGMtZTdjMi00MjYzLTgyZmQtM2ViNjRkNWFmMWI2IiwidCI6IjUxYTBhNjljLTBlNGYtNGIzZC1iNjQyLTEyZTAxMzE5ODYzNSIsImMiOjh9" target="_blank" rel="noopener" class="dash-card-large" style="border: none; border-radius: 0;">
+                <img src="assets/healthcare_dashboard/5.png" alt="Hospital Performance and Geographic Analysis" class="dash-card-large-img" loading="lazy">
+              </a>
+              <figcaption class="artifact-caption">
+                <strong>Regional Benchmarking:</strong> Geospatial mapping and facility-level comparisons across all 10 U.S. hospitals.
+              </figcaption>
+            </figure>
+
+            <!-- Page 6: Patient Records -->
+            <figure class="artifact-card" style="margin: 0;">
+              <div class="artifact-card-header">
+                <span class="artifact-label">View 06 &middot; Patient Records Explorer</span>
+                <span class="artifact-badge">Power BI</span>
+              </div>
+              <a href="https://app.powerbi.com/view?r=eyJrIjoiMGMwMjRiZGMtZTdjMi00MjYzLTgyZmQtM2ViNjRkNWFmMWI2IiwidCI6IjUxYTBhNjljLTBlNGYtNGIzZC1iNjQyLTEyZTAxMzE5ODYzNSIsImMiOjh9" target="_blank" rel="noopener" class="dash-card-large" style="border: none; border-radius: 0;">
+                <img src="assets/healthcare_dashboard/6.png" alt="Patient Records Analysis" class="dash-card-large-img" loading="lazy">
+              </a>
+              <figcaption class="artifact-caption">
+                <strong>Granular Audit Table:</strong> Searchable encounter-level view for inspecting individual patient admissions and test results.
+              </figcaption>
+            </figure>
+
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+    <!-- Full-page horizontal separator line -->
+    <div class="home-divider"></div>
+
+    <!-- Right-aligned text links row -->
+    <div class="social-row">
+      <a href="https://www.linkedin.com/in/chooladevapiyasiri/" target="_blank" rel="noopener">LINKEDIN</a>
+      <a href="mailto:chooladeva.lp@gmail.com">EMAIL</a>
+      <a href="https://github.com/chooladevapiyasiri" target="_blank" rel="noopener">GITHUB</a>
+      <a href="../contact.html">CONTACT</a>
+    </div> 
+
+    <!-- Content-width horizontal line below social row -->
+    <div class="home-content-divider"></div>
+
+    <!-- Copyright notice -->
+    <p class="copyright-text">&copy; 2026 Chooladeva Piyasiri. All rights reserved.</p>
+  </div>
+</div> 
+
+<!-- Scroll-Spy Script for "ON THIS PAGE" Sidebar -->
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const sections = document.querySelectorAll('.cs-editorial-section');
+    const navLinks = document.querySelectorAll('.cs-toc-link');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = entry.target.getAttribute('id');
+          navLinks.forEach(link => {
+            link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
+          });
+        }
+      });
+    }, {
+      rootMargin: '-20% 0px -65% 0px',
+      threshold: 0
+    });
+
+    sections.forEach(sec => observer.observe(sec));
+  });
+</script>
+
+</body>
+</html>

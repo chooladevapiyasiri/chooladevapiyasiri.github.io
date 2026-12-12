@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Instacart Market Basket &amp; Customer Retention Analytics — Chooladeva Piyasiri</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="instacart_market_basket case-study-page">
+
+<nav class="topnav">
+  <a href="../index.html" class="brand">Chooladeva Piyasiri</a>
+  <ul class="topnav-links">
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="../about.html">About</a></li>
+    <li><a href="../portfolio.html" class="active">Portfolio</a></li>
+    <li><a href="../articles.html">Articles</a></li>
+    <li><a href="../contact.html">Contact</a></li>
+    <li>   
+      <a href="../assets/Chooladeva Piyasiri Resume.pdf" download="Chooladeva Piyasiri Resume.pdf" class="nav-cv-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3v12"></path>
+          <polyline points="8 11 12 15 16 11"></polyline>
+          <line x1="5" y1="20" x2="19" y2="20"></line>
+        </svg>
+        <span>DOWNLOAD CV</span>
+      </a>
+    </li>
+  </ul>
+</nav>
+
+<div class="content">
+  <div class="wrap">
+
+    <!-- Header Section -->
+    <header class="cs-header">
+      <a href="../portfolio.html" class="breadcrumb">&larr; Back to Portfolio</a>
+      <h1>Instacart Market Basket &amp; Customer Retention Analytics</h1>
+      <p class="lede">An end-to-end SQL Server analytical data warehouse and interactive Power BI suite processing over 3.3 million grocery orders from 206,209 users to uncover product affinity lift, consecutive reorder streaks, replenishment cadences, and RFM customer segments.</p>
+      
+      <div class="meta-row">
+              <span class="tag">SQL</span>
+              <span class="tag">POWER BI</span>
+              <span class="tag">FIGMA</span>
+              <span class="tag">VEGA</span>
+              <span class="tag">DATA WAREHOUSING & SCHEMA DESIGN</span>
+              <span class="tag">ETL & DATA PIPELINES</span>
+              <span class="tag">CLUSTERING & STATISTICAL ANALYSIS</span>
+              <span class="tag">DATA VISUALIZATION</span>
+              <span class="tag">DATA STORYTELLING</span>
+              <span class="tag">SCENARIO MODELING</span>
+      </div>
+
+      <div class="link-row">
+        <a href="https://github.com/chooladevapiyasiri/SQL_Project_Portfolio/tree/main/Instacart%20Market%20Basket%20Analysis" class="btn" target="_blank" rel="noopener">View GitHub Repository</a>
+        <a href="https://app.powerbi.com/view?r=eyJrIjoiZDkyMmEzODMtZTljNC00ODI3LTllZmItYzdiOTRmNTY5NmE4IiwidCI6IjZlMGNkZWVjLWQ4NWItNGQyOC04NWQwLTkxODBhMzBmNmI5MCIsImMiOjEwfQ%3D%3D" class="btn btn-outline" target="_blank" rel="noopener">Launch Live Power BI Dashboard</a>
+      </div>
+    </header>
+
+    <!-- Two-Column Case Study Layout (Sticky TOC + Main Narrative) -->
+    <div class="cs-layout">
+
+      <!-- Left Sidebar: ON THIS PAGE -->
+      <aside class="cs-sidebar" aria-label="On this page">
+        <span class="cs-toc-label">ON THIS PAGE</span>
+        <nav class="cs-toc-nav">
+          <a href="#the-problem" class="cs-toc-link active">The Problem</a>
+          <a href="#the-approach" class="cs-toc-link">The Approach</a>
+          <a href="#key-decisions" class="cs-toc-link">Key Decisions</a>
+          <a href="#the-outcome" class="cs-toc-link">The Outcome</a>
+          <a href="#visual-artifacts" class="cs-toc-link">Visual Artifacts</a>
+        </nav>
+      </aside>
+
+      <!-- Right Main Column -->
+      <main class="cs-main">
+
+        <!-- 1. The Problem -->
+        <section id="the-problem" class="cs-editorial-section">
+          <h2>The Problem</h2>
+          <p>Online grocery platforms generate millions of multi-item transactions, yet raw order logs alone do not tell merchandising or retention teams which items drive habitual repeat orders, which product pairs belong in cross-sell bundles, or which customer cohorts are quietly lapsing. Analyzing over 3 million orders and tens of millions of line items requires structured relational modeling and pre-aggregated analytical tables rather than ad-hoc spreadsheet queries.</p>
+          <p>Using the anonymized Instacart Market Basket Analysis dataset across 6 relational CSV tables (<code>orders</code>, <code>order_products__prior</code>, <code>order_products__train</code>, <code>products</code>, <code>aisles</code>, and <code>departments</code>), the goal was to build a SQL Server warehouse and Power BI decision suite covering basket dynamics, association lift, reorder streaks, replenishment cadences, and RFM customer segmentation.</p>
+
+          <!-- 3-Column KPI Stat Grid -->
+          <div class="cs-stat-grid">
+            <div class="cs-stat-box">
+              <span class="cs-stat-num">3.42M</span>
+              <span class="cs-stat-label">GROCERY ORDERS</span>
+            </div>
+            <div class="cs-stat-box">
+              <span class="cs-stat-num">206,209</span>
+              <span class="cs-stat-label">ACTIVE CUSTOMERS</span>
+            </div>
+            <div class="cs-stat-box">
+              <span class="cs-stat-num">11</span>
+              <span class="cs-stat-label">MATERIALIZED BI TABLES</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. The Approach -->
+        <section id="the-approach" class="cs-editorial-section">
+          <h2>The Approach</h2>
+          <p>Raw Instacart relational tables were modeled, indexed, and transformed inside Microsoft SQL Server (<code>InstacartMarketBasketDW</code>) across four analytical stages:</p>
+
+          <ul class="cs-bullet-list">
+            <li><strong>Relational Schema, Indexing &amp; Order Consolidation:</strong> Built a normalized 6-table schema enforcing primary and foreign key constraints across departments, aisles, products, and orders, added targeted indexes, and combined <code>order_products_prior</code> and <code>order_products_train</code> into a unified <code>order_products_all</code> layer.</li>
+            <li><strong>Basket Size &amp; Temporal Demand Analysis:</strong> Computed exact mean, median (<code>PERCENTILE_CONT(0.5)</code>), standard deviation, and hourly/day-of-week basket size variance using partitioned window functions.</li>
+            <li><strong>Gaps-and-Islands Reorder Streaks &amp; Cadence Tiers:</strong> Applied <code>LAG()</code> and cumulative <code>SUM() OVER</code> window functions to detect consecutive order streaks per user-product pair, classifying SKUs into Habit (&ge;90% reorder), Mixed, and Trial (&le;10% reorder) tiers alongside Weekly, Bi-weekly, Monthly, and Occasional purchase cadences.</li>
+            <li><strong>Market Basket Lift &amp; RFM Segmentation:</strong> Executed non-equi self-joins (<code>a.product_id &lt; b.product_id</code>) to compute pair support and lift across baskets &le;50 items, ranked top-5 intra-department bundles via <code>DENSE_RANK()</code>, and segmented all 206,209 users into <code>NTILE(4)</code> Recency, Frequency, and Basket Size quartiles.</li>
+          </ul>
+
+          <!-- Pipeline Diagram -->
+          <div class="pipeline-wrapper" style="margin-top: 32px;">
+            <div class="pipeline-container">
+              <div class="pipeline-step">
+                <div class="step-badge">01</div>
+                <div class="step-card">
+                  <div class="step-title">6-Table Relational Ingestion</div>
+                  <p class="step-desc">Orders, prior/train line items, products, aisles, and departments loaded with PK/FK constraints</p>
+                </div>
+              </div>
+              <div class="pipeline-arrow">&darr;</div>
+              <div class="pipeline-step">
+                <div class="step-badge">02</div>
+                <div class="step-card">
+                  <div class="step-title">Union &amp; Clustered Indexing</div>
+                  <p class="step-desc">Unified historical + holdout line items materialized with clustered indexes for fast self-joins</p>
+                  <span class="step-tag">T-SQL Warehousing</span>
+                </div>
+              </div>
+              <div class="pipeline-arrow">&darr;</div>
+              <div class="pipeline-step">
+                <div class="step-badge">03</div>
+                <div class="step-card">
+                  <div class="step-title">Behavioral &amp; Affinity Engine</div>
+                  <p class="step-desc">Gaps-and-islands streaks, pair support/lift rules, cadence clustering, and NTILE(4) RFM scoring</p>
+                  <span class="step-tag">Window Functions &amp; Self-Joins</span>
+                </div>
+              </div>
+              <div class="pipeline-arrow">&darr;</div>
+              <div class="pipeline-step">
+                <div class="step-badge">04</div>
+                <div class="step-card">
+                  <div class="step-title">Materialized BI Layer &amp; Simulator</div>
+                  <p class="step-desc">11 indexed summary tables (<code>mv_*</code>) feeding a 5-page interactive Power BI analytics suite</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="figcaption">Figure 1: End-to-end SQL Server market basket warehouse and Power BI analytics pipeline.</p>
+
+          <p><strong>Core Analytical Formulas:</strong> Consecutive reorder streaks and product pair association lift are evaluated natively in T-SQL using window partitioning and support ratios:</p>
+          <pre><code>-- Gaps-and-Islands Consecutive Reorder Streak Detection
+is_new_streak = CASE WHEN order_number - LAG(order_number) OVER (PARTITION BY user_id, product_id ORDER BY order_number) = 1 THEN 0 ELSE 1 END
+streak_id     = SUM(is_new_streak) OVER (PARTITION BY user_id, product_id ORDER BY order_number ROWS UNBOUNDED PRECEDING)
+
+-- Market Basket Support &amp; Lift
+Support(A, B) = Pair_Orders(A, B) / Total_Filtered_Orders
+Lift(A, B)    = Support(A, B) / (Support(A) * Support(B))</code></pre>
+        </section>
+
+        <!-- 3. Key Decisions -->
+        <section id="key-decisions" class="cs-editorial-section">
+          <h2>Key Decisions</h2>
+
+          <div class="cs-accordion">
+            <details class="cs-accordion-item">
+              <summary>
+                <span class="acc-num">01</span>
+                <span class="acc-title">Materializing &amp; Indexing Unified Order-Product Tables for Self-Joins</span>
+                <span class="acc-icon">+</span>
+              </summary>
+              <div class="acc-body">
+                <p>Running self-joins across 33M+ rows directly over a <code>UNION ALL</code> view creates heavy spool overhead. Materializing <code>order_products_all_tbl</code> with a composite clustered index on <code>(order_id, product_id)</code> and enforcing <code>a.product_id &lt; b.product_id</code> eliminated duplicate reverse pairs and accelerated lift calculations.</p>
+              </div>
+            </details>
+
+            <details class="cs-accordion-item">
+              <summary>
+                <span class="acc-num">02</span>
+                <span class="acc-title">Noise Filtering for Association Rules &amp; Reorder Ratios</span>
+                <span class="acc-icon">+</span>
+              </summary>
+              <div class="acc-body">
+                <p>Excluded extreme bulk outlier baskets (&gt;50 items) and low-frequency tail SKUs (&lt;500 orders for lift; &lt;50 purchases for reorder/cadence tiers) so small-sample anomalies would not artificially inflate lift scores or 100% reorder rates.</p>
+              </div>
+            </details>
+
+            <details class="cs-accordion-item">
+              <summary>
+                <span class="acc-num">03</span>
+                <span class="acc-title">Pre-Aggregated Materialized Summary Tables (<code>mv_*</code>) for Power BI</span>
+                <span class="acc-icon">+</span>
+              </summary>
+              <div class="acc-body">
+                <p>Persisted 11 pre-computed, clustered-indexed summary tables (<code>mv_basket_size_stats</code>, <code>mv_product_pair_lift</code>, <code>mv_customer_segmentation</code>, etc.) inside SQL Server so Power BI visuals and what-if strategy sliders render instantaneously without scanning raw line-item fact tables.</p>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <!-- 4. The Outcome -->
+        <section id="the-outcome" class="cs-editorial-section">
+          <h2>The Outcome</h2>
+          <p>The SQL Server warehouse and 5-page Power BI report distill 3.42 million grocery orders (33.39 million total items) into actionable merchandising and retention levers. Basket distribution analysis reveals an average of 10.00 items per order versus a right-skewed median of 8.0 items, with late-evening orders (21:00–23:00) running +0.70 to +0.82 items above daily norms. In the Market Basket Affinity Engine, <em>Bag of Organic Bananas + Organic Hass Avocado</em> leads co-purchase volume (64,331 pairs), while niche specialty pairs reach a peak lift of 751.61x.</p>
+          <p>Product retention and cadence modeling shows an overall reorder rate of 59.37% and a median reorder cycle of 11.6 days, with Habit products (&ge;90% reorder) driving 38.68% of total unit volume despite representing just 10.40% of catalog SKUs. Customer RFM segmentation across 206,209 active buyers identifies 9.55% VIP Champions (8.9 average basket size) alongside 30.64% (63,186 buyers) in the 30-day lapsed tier—directly feeding a 3-lever Growth &amp; Retention Strategy Simulator.</p>
+
+          <!-- Materialized BI Tables Summary -->
+          <div class="summary-box" style="padding: 0; overflow: hidden; margin: 28px 0;">
+            <table style="width: 100%; border-collapse: collapse; font-size: 0.92rem; text-align: left;">
+              <thead>
+                <tr style="border-bottom: 1px solid var(--line); background: rgba(255,255,255,0.03);">
+                  <th style="padding: 14px 18px; font-family: var(--font-mono); color: var(--text-muted);">SQL BI Layer / Table</th>
+                  <th style="padding: 14px 18px; font-family: var(--font-mono); color: var(--text-muted);">T-SQL Techniques</th>
+                  <th style="padding: 14px 18px; font-family: var(--font-mono); color: var(--text-muted);">Analytical Output</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr style="border-bottom: 1px solid var(--line);">
+                  <td style="padding: 14px 18px; font-weight: 600; color: #38BDF8;">mv_basket_size_* &amp; trend</td>
+                  <td style="padding: 14px 18px;"><code>PERCENTILE_CONT</code> &amp; <code>AVG OVER</code></td>
+                  <td style="padding: 14px 18px;">Basket distribution &amp; hourly/DOW variance</td>
+                </tr>
+                <tr style="border-bottom: 1px solid var(--line);">
+                  <td style="padding: 14px 18px; font-weight: 600; color: #38BDF8;">mv_streak_summary_by_product</td>
+                  <td style="padding: 14px 18px;"><code>LAG()</code> &amp; cumulative <code>SUM() OVER</code></td>
+                  <td style="padding: 14px 18px;">Top-200 consecutive reorder streak lengths</td>
+                </tr>
+                <tr style="border-bottom: 1px solid var(--line);">
+                  <td style="padding: 14px 18px; font-weight: 600; color: #38BDF8;">mv_habit_vs_trial &amp; cadence</td>
+                  <td style="padding: 14px 18px;">CTEs &amp; conditional <code>CASE</code> bucketing</td>
+                  <td style="padding: 14px 18px;">Habit/Trial SKU tiers &amp; replenishment cycles</td>
+                </tr>
+                <tr style="border-bottom: 1px solid var(--line);">
+                  <td style="padding: 14px 18px; font-weight: 600; color: #38BDF8;">mv_product_pair_lift &amp; dept</td>
+                  <td style="padding: 14px 18px;">Indexed self-joins &amp; <code>DENSE_RANK()</code></td>
+                  <td style="padding: 14px 18px;">Cross-sell support, lift &amp; top-5 dept bundles</td>
+                </tr>
+                <tr>
+                  <td style="padding: 14px 18px; font-weight: 600; color: #38BDF8;">mv_customer_segmentation</td>
+                  <td style="padding: 14px 18px;"><code>ROW_NUMBER()</code> &amp; <code>NTILE(4)</code> quartiles</td>
+                  <td style="padding: 14px 18px;">206,209-user RFM &amp; basket-size cohorts</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>For future extensions, these materialized RFM and cadence tables can feed an automated next-basket recommendation engine (collaborative filtering or LightGBM reorder propensity) and trigger personalized win-back promotions when a shopper's elapsed days exceed their SKU-specific replenishment cycle.</p>
+
+        </section>
+
+        <!-- 5. Visual Artifacts -->
+        <section id="visual-artifacts" class="cs-editorial-section">
+          <h2>Visual Artifacts</h2>
+          <p>Click any dashboard view below to launch the interactive Power BI report.</p>
+
+          <div class="dashboard-gallery-vertical">
+
+            <!-- View 01: Executive Pulse & Basket Dynamics -->
+            <figure class="artifact-card" style="margin: 0;">
+              <div class="artifact-card-header">
+                <span class="artifact-label">View 01 &middot; Executive Pulse &amp; Basket Dynamics</span>
+                <span class="artifact-badge">Power BI</span>
+              </div>
+              <a href="https://app.powerbi.com/view?r=eyJrIjoiZDkyMmEzODMtZTljNC00ODI3LTllZmItYzdiOTRmNTY5NmE4IiwidCI6IjZlMGNkZWVjLWQ4NWItNGQyOC04NWQwLTkxODBhMzBmNmI5MCIsImMiOjEwfQ%3D%3D" target="_blank" rel="noopener" class="dash-card-large artifact-media--dark" style="border: none; border-radius: 0;">
+                <img src="assets/instacart_market_basket/1.png" alt="Instacart Market Basket Analysis — Executive Pulse and Basket Dynamics" class="dash-card-large-img" loading="lazy">
+              </a>
+              <figcaption class="artifact-caption">
+                <strong>Executive Pulse &amp; Basket Dynamics:</strong> Compares 10.00 average vs. 8.0 median basket size (SD 7.54, max 145 items) alongside a 24-hour &times; day-of-week shopping pulse ring, right-skewed order distribution, and late-night basket size surges (+0.70 to +0.82 items).
+              </figcaption>
+            </figure>
+
+            <!-- View 02: Market Basket & Product Affinity Engine -->
+            <figure class="artifact-card" style="margin: 0;">
+              <div class="artifact-card-header">
+                <span class="artifact-label">View 02 &middot; Market Basket &amp; Product Affinity Engine</span>
+                <span class="artifact-badge">Power BI</span>
+              </div>
+              <a href="https://app.powerbi.com/view?r=eyJrIjoiZDkyMmEzODMtZTljNC00ODI3LTllZmItYzdiOTRmNTY5NmE4IiwidCI6IjZlMGNkZWVjLWQ4NWItNGQyOC04NWQwLTkxODBhMzBmNmI5MCIsImMiOjEwfQ%3D%3D" target="_blank" rel="noopener" class="dash-card-large artifact-media--dark" style="border: none; border-radius: 0;">
+                <img src="assets/instacart_market_basket/2.png" alt="Instacart Market Basket Analysis — Market Basket and Product Affinity Engine" class="dash-card-large-img" loading="lazy">
+              </a>
+              <figcaption class="artifact-caption">
+                <strong>Market Basket &amp; Product Affinity Engine:</strong> Maps support vs. lift across top pairs (751.61x peak lift; 64,331 top volume for <em>Bag of Organic Bananas + Organic Hass Avocado</em>), directional cross-sell rules, a product co-occurrence chord diagram, and top-5 departmental bundles.
+              </figcaption>
+            </figure>
+
+            <!-- View 03: Product Retention, Streaks & Cadence -->
+            <figure class="artifact-card" style="margin: 0;">
+              <div class="artifact-card-header">
+                <span class="artifact-label">View 03 &middot; Product Retention, Streaks &amp; Cadence</span>
+                <span class="artifact-badge">Power BI</span>
+              </div>
+              <a href="https://app.powerbi.com/view?r=eyJrIjoiZDkyMmEzODMtZTljNC00ODI3LTllZmItYzdiOTRmNTY5NmE4IiwidCI6IjZlMGNkZWVjLWQ4NWItNGQyOC04NWQwLTkxODBhMzBmNmI5MCIsImMiOjEwfQ%3D%3D" target="_blank" rel="noopener" class="dash-card-large artifact-media--dark" style="border: none; border-radius: 0;">
+                <img src="assets/instacart_market_basket/3.png" alt="Instacart Market Basket Analysis — Product Retention, Streaks and Cadence" class="dash-card-large-img" loading="lazy">
+              </a>
+              <figcaption class="artifact-caption">
+                <strong>Product Retention, Streaks &amp; Cadence:</strong> Tracks a 59.37% overall reorder rate, 38.68% Habit SKU volume share, 11.6-day median reorder cycle, department-to-aisle reorder sunburst, consecutive order streak dumbbells, and weekly/bi-weekly/monthly replenishment clusters.
+              </figcaption>
+            </figure>
+
+            <!-- View 04: Customer Segmentation (RFM) Matrix -->
+            <figure class="artifact-card" style="margin: 0;">
+              <div class="artifact-card-header">
+                <span class="artifact-label">View 04 &middot; Customer Segmentation (RFM) Matrix</span>
+                <span class="artifact-badge">Power BI</span>
+              </div>
+              <a href="https://app.powerbi.com/view?r=eyJrIjoiZDkyMmEzODMtZTljNC00ODI3LTllZmItYzdiOTRmNTY5NmE4IiwidCI6IjZlMGNkZWVjLWQ4NWItNGQyOC04NWQwLTkxODBhMzBmNmI5MCIsImMiOjEwfQ%3D%3D" target="_blank" rel="noopener" class="dash-card-large artifact-media--dark" style="border: none; border-radius: 0;">
+                <img src="assets/instacart_market_basket/4.png" alt="Instacart Market Basket Analysis — Customer Segmentation RFM Matrix" class="dash-card-large-img" loading="lazy">
+              </a>
+              <figcaption class="artifact-caption">
+                <strong>Customer Segmentation (RFM) Matrix:</strong> Segments 206,209 active buyers across 16 Recency &times; Frequency cohorts, highlighting 9.55% VIP Champions (23,522 in R1-F1), 30.64% 30-day lapsed shoppers (63,186 buyers), parallel coordinate profiles, and retention density quadrants.
+              </figcaption>
+            </figure>
+
+            <!-- View 05: Growth & Retention Strategy Simulator -->
+            <figure class="artifact-card" style="margin: 0;">
+              <div class="artifact-card-header">
+                <span class="artifact-label">View 05 &middot; Growth &amp; Retention Strategy Simulator</span>
+                <span class="artifact-badge">Power BI</span>
+              </div>
+              <a href="https://app.powerbi.com/view?r=eyJrIjoiZDkyMmEzODMtZTljNC00ODI3LTllZmItYzdiOTRmNTY5NmE4IiwidCI6IjZlMGNkZWVjLWQ4NWItNGQyOC04NWQwLTkxODBhMzBmNmI5MCIsImMiOjEwfQ%3D%3D" target="_blank" rel="noopener" class="dash-card-large artifact-media--dark" style="border: none; border-radius: 0;">
+                <img src="assets/instacart_market_basket/5.png" alt="Instacart Market Basket Analysis — Growth and Retention Strategy Simulator" class="dash-card-large-img" loading="lazy">
+              </a>
+              <figcaption class="artifact-caption">
+                <strong>Growth &amp; Retention Strategy Simulator:</strong> Interactive what-if scenario engine modeling cross-sell bundle conversion lift (across 40.48M high-lift co-occurrences), R4 lapsed cohort reactivation (51,552 eligible buyers), and ultra-low-reorder trial SKU rationalization (530 SKUs &le;10% reorder rate).
+              </figcaption>
+            </figure>
+
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+    <!-- Full-page horizontal separator line -->
+    <div class="home-divider"></div>
+
+    <!-- Right-aligned text links row -->
+    <div class="social-row">
+      <a href="https://www.linkedin.com/in/chooladevapiyasiri/" target="_blank" rel="noopener">LINKEDIN</a>
+      <a href="mailto:chooladeva.lp@gmail.com">EMAIL</a>
+      <a href="https://github.com/chooladevapiyasiri" target="_blank" rel="noopener">GITHUB</a>
+      <a href="../contact.html">CONTACT</a>
+    </div> 
+
+    <!-- Content-width horizontal line below social row -->
+    <div class="home-content-divider"></div>
+
+    <!-- Copyright notice -->
+    <p class="copyright-text">&copy; 2026 Chooladeva Piyasiri. All rights reserved.</p>
+  </div>
+</div> 
+
+<!-- Scroll-Spy Script for "ON THIS PAGE" Sidebar -->
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const sections = document.querySelectorAll('.cs-editorial-section');
+    const navLinks = document.querySelectorAll('.cs-toc-link');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = entry.target.getAttribute('id');
+          navLinks.forEach(link => {
+            link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
+          });
+        }
+      });
+    }, {
+      rootMargin: '-20% 0px -65% 0px',
+      threshold: 0
+    });
+
+    sections.forEach(sec => observer.observe(sec));
+  });
+</script>
+
+</body>
+</html>

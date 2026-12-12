@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Urban Air Quality Pattern &amp; Drift Analysis — Chooladeva Piyasiri</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="temporal_drift_air_quality case-study-page">
+
+<nav class="topnav">
+  <a href="../index.html" class="brand">Chooladeva Piyasiri</a>
+  <ul class="topnav-links">
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="../about.html">About</a></li>
+    <li><a href="../portfolio.html" class="active">Portfolio</a></li>
+    <li><a href="../articles.html">Articles</a></li>
+    <li><a href="../contact.html">Contact</a></li>
+    <li>   
+      <a href="../assets/Chooladeva Piyasiri Resume.pdf" download="Chooladeva Piyasiri Resume.pdf" class="nav-cv-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3v12"></path>
+          <polyline points="8 11 12 15 16 11"></polyline>
+          <line x1="5" y1="20" x2="19" y2="20"></line>
+        </svg>
+        <span>DOWNLOAD CV</span>
+      </a>
+    </li>
+  </ul>
+</nav>
+
+<div class="content">
+  <div class="wrap">
+
+    <!-- Header Section -->
+    <header class="cs-header">
+      <a href="../portfolio.html" class="breadcrumb">&larr; Back to Portfolio</a>
+      <h1>Urban Air Quality Pattern &amp; Drift Analysis</h1>
+      <p class="lede">An unsupervised machine learning and statistical drift analysis framework applied to a full year of hourly multisensor air quality data (9,358 readings) from an Italian city to quantify seasonal pollution regime shifts.</p>
+      
+      <div class="meta-row">
+              <span class="tag">PYTHON</span>
+              <span class="tag">SCIKIT-LEARN</span>
+              <span class="tag">MACHINE LEARNING</span>
+              <span class="tag">EDA</span>
+              <span class="tag">DATA CLEANING</span>
+              <span class="tag">DATA VISUALIZATION</span>
+              <span class="tag">CLUSTERING &amp; SEGMENTATION</span>
+              <span class="tag">STATISTICAL ANALYSIS</span>
+      </div>
+
+      <div class="link-row">
+        <a href="https://github.com/chooladevapiyasiri/Clustering-and-Drift-Analysis-of-Air-Quality/tree/main" class="btn" target="_blank" rel="noopener">View GitHub Repository</a>
+      </div>
+    </header>
+
+    <!-- Two-Column Case Study Layout (Sticky TOC + Main Narrative) -->
+    <div class="cs-layout">
+
+      <!-- Left Sidebar: ON THIS PAGE -->
+      <aside class="cs-sidebar" aria-label="On this page">
+        <span class="cs-toc-label">ON THIS PAGE</span>
+        <nav class="cs-toc-nav">
+          <a href="#the-problem" class="cs-toc-link active">The Problem</a>
+          <a href="#the-approach" class="cs-toc-link">The Approach</a>
+          <a href="#key-decisions" class="cs-toc-link">Key Decisions</a>
+          <a href="#the-outcome" class="cs-toc-link">The Outcome</a>
+          <a href="#visual-artifacts" class="cs-toc-link">Visual Artifacts</a>
+        </nav>
+      </aside>
+
+      <!-- Right Main Column -->
+      <main class="cs-main">
+
+        <!-- 1. The Problem -->
+        <section id="the-problem" class="cs-editorial-section">
+          <h2>The Problem</h2>
+          <p>Urban air quality monitoring systems operate in non-stationary atmospheric environments where seasonal boundary-layer shifts dramatically affect pollutant dispersion and feature correlations. A static clustering model trained during warm months fails to generalize to winter seasonal changes, under-predicting the frequency and severity of acute pollution episodes.</p>
+          <p>Applied to 9,358 hourly multisensor telemetry readings spanning a full year in an Italian city, the goal was to segment operational air quality states across warm and cold seasons and calculate distributional drift using centroid shifts, membership migrations, and Kullback–Leibler (KL) divergence.</p>
+
+          <!-- 3-Column KPI Stat Grid -->
+          <div class="cs-stat-grid">
+            <div class="cs-stat-box">
+              <span class="cs-stat-num">9,358</span>
+              <span class="cs-stat-label">HOURLY SENSOR READINGS</span>
+            </div>
+            <div class="cs-stat-box">
+              <span class="cs-stat-num">k = 3</span>
+              <span class="cs-stat-label">POLLUTION REGIME CLUSTERS</span>
+            </div>
+            <div class="cs-stat-box">
+              <span class="cs-stat-num">0.0329</span>
+              <span class="cs-stat-label">KL DIVERGENCE (DRIFT)</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. The Approach -->
+        <section id="the-approach" class="cs-editorial-section">
+          <h2>The Approach</h2>
+          <p>Raw multisensor pollutant readings were cleaned, normalized, and classified into Period 1 (Warm: Mar–Aug 2004) and Period 2 (Cold: Sep 2004–Mar 2005) to evaluate seasonal cluster stability across four stages:</p>
+
+          <ul class="cs-bullet-list">
+            <li><strong>Sensor Data Cleaning &amp; Signal Preservation:</strong> Removed features exceeding 90% missingness, mapped sentinel -200 codes to nulls with iterative multivariate and linear interpolation, bounded genuine traffic spikes via Winsorization, and applied log-transformations with <code>RobustScaler</code>.</li>
+            <li><strong>Seasonal Classification &amp; Independent K-Means Clustering:</strong> Trained independent K-Means (k=3, selected via Elbow Method) models across Warm and Cold periods, converging on Low, Moderate, and High pollution states.</li>
+            <li><strong>Minimum-Distance Centroid Alignment &amp; PCA:</strong> Matched Period 2 clusters to Period 1 counterparts via minimum Euclidean centroid distance and projected regime shifts onto Principal Component Analysis (PCA) axes.</li>
+            <li><strong>Statistical Drift Quantification:</strong> Evaluated centroid displacement, cluster membership migrations, and overall Kullback–Leibler (KL) divergence across seasonal boundaries.</li>
+          </ul>
+
+          <!-- Pipeline Diagram -->
+          <div class="pipeline-wrapper" style="margin-top: 32px;">
+            <div class="pipeline-container">
+              <div class="pipeline-step">
+                <div class="step-badge">01</div>
+                <div class="step-card">
+                  <div class="step-title">Data Cleaning &amp; Quality Assurance</div>
+                  <p class="step-desc">Sentinel null handling (-200 mapping), iterative &amp; linear interpolation, Winsorization, log transformations, and RobustScaling</p>
+                  <span class="step-tag">Data Preprocessing</span>
+                </div>
+              </div>
+              <div class="pipeline-arrow">&darr;</div>
+              <div class="pipeline-step">
+                <div class="step-badge">02</div>
+                <div class="step-card">
+                  <div class="step-title">Seasonal Classification &amp; Clustering</div>
+                  <p class="step-desc">Stratified into Period 1 (Warm: Mar–Aug 2004) and Period 2 (Cold: Sep 2004–Mar 2005) with independent K-Means (k=3)</p>
+                  <span class="step-tag">Seasonal Stratification</span>
+                </div>
+              </div>
+              <div class="pipeline-arrow">&darr;</div>
+              <div class="pipeline-step">
+                <div class="step-badge">03</div>
+                <div class="step-card">
+                  <div class="step-title">Cluster Alignment &amp; PCA Projection</div>
+                  <p class="step-desc">Matched clusters via minimum Euclidean centroid distance and visual projections using Principal Component Analysis (PCA)</p>
+                  <span class="step-tag">Cluster Matching</span>
+                </div>
+              </div>
+              <div class="pipeline-arrow">&darr;</div>
+              <div class="pipeline-step">
+                <div class="step-badge">04</div>
+                <div class="step-card">
+                  <div class="step-title">Drift Quantification Engine</div>
+                  <p class="step-desc">Measured centroid distance shifts, cluster membership migrations, and overall Kullback–Leibler (KL) divergence</p>
+                  <span class="step-tag">Drift Analysis</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="figcaption">Figure 1: End-to-end seasonal clustering, alignment, and statistical drift pipeline.</p>
+        </section>
+
+        <!-- 3. Key Decisions -->
+        <section id="key-decisions" class="cs-editorial-section">
+          <h2>Key Decisions</h2>
+
+          <div class="cs-accordion">
+            <details class="cs-accordion-item">
+              <summary>
+                <span class="acc-num">01</span>
+                <span class="acc-title">Winsorization &amp; Log-Robust Scaling over Outlier Deletion</span>
+                <span class="acc-icon">+</span>
+              </summary>
+              <div class="acc-body">
+                <p>Extreme sensor readings during rush-hour traffic represent critical pollution events rather than noise. Bounding extremes via Winsorization and applying log-transformations with <code>RobustScaler</code> preserved real spike signals while reducing their impact on clustering results.</p>
+              </div>
+            </details>
+
+            <details class="cs-accordion-item">
+              <summary>
+                <span class="acc-num">02</span>
+                <span class="acc-title">Minimum-Euclidean Centroid Matching Before Drift Comparison</span>
+                <span class="acc-icon">+</span>
+              </summary>
+              <div class="acc-body">
+                <p>Because K-Means assigns random cluster indices across independent runs, aligning Period 2 centroids to Period 1 counterparts via minimum Euclidean distance ensured accurate tracking of seasonal migrations.</p>
+              </div>
+            </details>
+
+            <details class="cs-accordion-item">
+              <summary>
+                <span class="acc-num">03</span>
+                <span class="acc-title">Tracking KL Divergence as a Re-Clustering Trigger Signal</span>
+                <span class="acc-icon">+</span>
+              </summary>
+              <div class="acc-body">
+                <p>Global Silhouette (0.2558 vs. 0.2676) and Davies–Bouldin (1.2724 vs. 1.2786) scores appeared superficially stable across seasons, whereas KL divergence (0.0329) and cluster population shifts exposed substantial underlying seasonal polarization.</p>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <!-- 4. The Outcome -->
+        <section id="the-outcome" class="cs-editorial-section">
+          <h2>The Outcome</h2>
+          <p>Comparing seasonal clustering revealed how urban air quality patterns change between warm and cold months while maintaining three main pollution levels: Low, Moderate, and High. K-Means evaluation metrics remained consistent across both periods, with Silhouette scores improving slightly from 0.2558 to 0.2676, Davies–Bouldin remaining around 1.27, and Calinski–Harabasz increasing from 2,420 to 3,296. Seasonal clustering revealed how urban air quality patterns change between warm and cold months while maintaining three main pollution levels: Low, Moderate, and High. However, comparing seasonal clusters, the moderate pollution cluster shrank by 27.1%, while Low (+23.6%) and High (+21.5%) pollution clusters expanded sharply as winter atmospheric inversions trapped elevated NO<sub>x</sub> and NO<sub>2</sub> near ground level.</p>
+          <p>PCA projections showed a shift along PC1 and an expansion of the High-Pollution cluster during Period 2, indicating changes in pollution patterns between seasons. However, the low KL divergence score of 0.0329 suggested that these changes were seasonal rather than a complete breakdown of the underlying data structure. </p>
+
+          <!-- Seasonal Cluster Metrics Table -->
+          <div class="summary-box" style="padding: 0; overflow: hidden; margin: 28px 0;">
+            <table style="width: 100%; border-collapse: collapse; font-size: 0.92rem; text-align: left;">
+              <thead>
+                <tr style="border-bottom: 1px solid var(--line); background: rgba(255,255,255,0.03);">
+                  <th style="padding: 14px 18px; font-family: var(--font-mono); color: var(--text-muted);">Metric / Evaluation</th>
+                  <th style="padding: 14px 18px; font-family: var(--font-mono); color: var(--text-muted);">Period 1 (Warm Season)</th>
+                  <th style="padding: 14px 18px; font-family: var(--font-mono); color: var(--text-muted);">Period 2 (Cold Season)</th>
+                  <th style="padding: 14px 18px; font-family: var(--font-mono); color: var(--text-muted);">Structural Insight</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr style="border-bottom: 1px solid var(--line);">
+                  <td style="padding: 14px 18px; font-weight: 600; color: #38BDF8;">Silhouette Score</td>
+                  <td style="padding: 14px 18px;">0.2558 (Weak-Moderate)</td>
+                  <td style="padding: 14px 18px;">0.2676 (Weak-Moderate)</td>
+                  <td style="padding: 14px 18px;">Expected for continuous pollutant gradients rather than discrete groups.</td>
+                </tr>
+                <tr style="border-bottom: 1px solid var(--line);">
+                  <td style="padding: 14px 18px; font-weight: 600; color: #38BDF8;">Davies–Bouldin Index</td>
+                  <td style="padding: 14px 18px;">1.2724 (Stable)</td>
+                  <td style="padding: 14px 18px;">1.2786 (Stable)</td>
+                  <td style="padding: 14px 18px;">Consistent compactness/separation despite shifting composition.</td>
+                </tr>
+                <tr style="border-bottom: 1px solid var(--line);">
+                  <td style="padding: 14px 18px; font-weight: 600; color: #38BDF8;">Cluster Distribution</td>
+                  <td style="padding: 14px 18px;">Centered in Moderate</td>
+                  <td style="padding: 14px 18px;">Polarized to Low / High</td>
+                  <td style="padding: 14px 18px;">Bimodal polarization driven by winter inversion layers.</td>
+                </tr>
+                <tr>
+                  <td style="padding: 14px 18px; font-weight: 600; color: #38BDF8;">PCA Projection (PC1/PC2)</td>
+                  <td style="padding: 14px 18px;">Concentrated Baseline</td>
+                  <td style="padding: 14px 18px;">Shifted along PC1</td>
+                  <td style="padding: 14px 18px;">Visual expansion of High-Pollution state toward center space.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>In production environmental monitoring pipelines, logging rolling KL divergence against incoming multisensor telemetry provides an automated early-warning signal to trigger model recalibration whenever seasonal atmospheric patterns shift.</p>
+
+        </section>
+<!-- 4. Visual Artifacts -->
+        <section id="visual-artifacts" class="cs-editorial-section">
+          <h2>Visual Artifacts</h2>
+          <p>Multisensor telemetry diagnostics, diurnal and seasonal pollutant distributions, elbow optimization, and PCA drift projections illustrating how winter atmospheric inversions reshape urban air quality regimes.</p>
+
+          <!-- Row 1: Sensor Correlation & Meteorological Sensitivity -->
+          <div class="artifact-grid-2">
+            <figure class="artifact-card">
+              <div class="artifact-card-header">
+                <span class="artifact-label">Feature Collinearity</span>
+                <span class="artifact-badge">12 Variables</span>
+              </div>
+              <div class="artifact-media">
+                <img src="assets/air_quality/1.png" alt="Correlation Heatmap across CO, Benzene, NOx, NO2, Ozone sensors and meteorological variables" loading="lazy">
+              </div>
+              <figcaption class="artifact-caption">
+                Strong positive collinearity among traffic-linked gases (C6H6 vs. NMHC r = 0.98; CO vs. C6H6 r = 0.92), contrasted by inverse resistance behavior on PT08.S3(NOx) (r = &minus;0.70 to &minus;0.80).
+              </figcaption>
+            </figure>
+
+            <figure class="artifact-card">
+              <div class="artifact-card-header">
+                <span class="artifact-label">Meteorological Driver</span>
+                <span class="artifact-badge">PT08.S4(NO2)</span>
+              </div>
+              <div class="artifact-media">
+                <img src="assets/air_quality/3.png" alt="Scatter regression plots of PT08.S4(NO2) Sensor against Temperature and Absolute Humidity" loading="lazy">
+              </div>
+              <figcaption class="artifact-caption">
+                Metal-oxide sensor response PT08.S4(NO2) scales strongly with ambient temperature (r = 0.56) and absolute humidity (r = 0.63), motivating seasonal stratification.
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Wide Panel: Sensor vs Reference Calibration -->
+          <div class="artifact-stack">
+            <figure class="artifact-card">
+              <div class="artifact-card-header">
+                <span class="artifact-label">Sensor Calibration</span>
+                <span class="artifact-badge">Metal-Oxide vs. Reference</span>
+              </div>
+              <div class="artifact-media">
+                <img src="assets/air_quality/2.png" alt="Three scatter regression plots comparing PT08 sensor signals against CO(GT), NOx(GT), and NO2(GT) reference analyzers" loading="lazy">
+              </div>
+              <figcaption class="artifact-caption">
+                PT08.S1 tracks reference CO linearly (r = 0.87), whereas PT08.S3 exhibits an inverse non-linear curve against NOx (r = &minus;0.66) and PT08.S4 shows high dispersion against NO2 (r = 0.17).
+              </figcaption>
+            </figure>
+
+            <!-- Wide Panel: Diurnal & Weekly Pollution Patterns -->
+            <figure class="artifact-card">
+              <div class="artifact-card-header">
+                <span class="artifact-label">Temporal Cycles</span>
+                <span class="artifact-badge">Diurnal &amp; Weekly</span>
+              </div>
+              <div class="artifact-media">
+                <img src="assets/air_quality/4.png" alt="Average Hourly Pollution Pattern showing morning and evening rush hour peaks alongside 7-Day Weekly Pollution Pattern" loading="lazy">
+              </div>
+              <figcaption class="artifact-caption">
+                Bimodal rush-hour surges peak at 08:00–09:00 and 19:00 across NOx, NO2, CO, and Benzene, while weekday commuting elevates concentrations Tuesday–Friday before dropping on Sunday.
+              </figcaption>
+            </figure>
+
+            <!-- Wide Panel: Seasonal Density Shift -->
+            <figure class="artifact-card">
+              <div class="artifact-card-header">
+                <span class="artifact-label">Distributional Shift</span>
+                <span class="artifact-badge">Warm vs. Cold</span>
+              </div>
+              <div class="artifact-media">
+                <img src="assets/air_quality/5.png" alt="Kernel density plots comparing Mar-Aug 2004 and Sep 2004-Mar 2005 distributions for NO2, NOx, CO, and C6H6" loading="lazy">
+              </div>
+              <figcaption class="artifact-caption">
+                Rightward tail expansion during Period 2 (Sep 2004–Mar 2005)—most pronounced in NOx(GT) and NO2(GT)—reflects cold-season thermal inversions trapping ground-level emissions.
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Row 2: Elbow Optimization & Cluster Population Shift -->
+          <div class="artifact-grid-2">
+            <figure class="artifact-card">
+              <div class="artifact-card-header">
+                <span class="artifact-label">Model Selection</span>
+                <span class="artifact-badge">k = 3 Elbow</span>
+              </div>
+              <div class="artifact-media">
+                <img src="assets/air_quality/6.png" alt="Optimal Number of Clusters Period 1 Elbow Method curve marking Optimal k at 3" loading="lazy">
+              </div>
+              <figcaption class="artifact-caption">
+                Within-cluster inertia bends sharply at k = 3, establishing three interpretable operational states (Low, Moderate, and High pollution) prior to cross-season alignment.
+              </figcaption>
+            </figure>
+
+            <figure class="artifact-card">
+              <div class="artifact-card-header">
+                <span class="artifact-label">Regime Migration</span>
+                <span class="artifact-badge">Membership Shift</span>
+              </div>
+              <div class="artifact-media">
+                <img src="assets/air_quality/8.png" alt="Cluster Distribution Across Periods and Cluster Membership Change percentage bar charts" loading="lazy">
+              </div>
+              <figcaption class="artifact-caption">
+                Cold-season polarization shrinks the Moderate state (Cluster 1) by 27.1% while expanding High-Pollution (Cluster 0, +21.5%) and Low-Pollution (Cluster 2, +23.6%) regimes.
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Wide Panels: Centroid Drift & PCA Projection -->
+          <div class="artifact-stack">
+            <figure class="artifact-card">
+              <div class="artifact-card-header">
+                <span class="artifact-label">Feature-Level Drift</span>
+                <span class="artifact-badge">Centroid Shift</span>
+              </div>
+              <div class="artifact-media">
+                <img src="assets/air_quality/7.jpeg" alt="Standardized centroid feature shifts between Period 1 and Period 2 across Cluster 0, Cluster 1, and Cluster 2" loading="lazy">
+              </div>
+              <figcaption class="artifact-caption">
+                Standardized centroid comparisons across all 12 variables reveal sharp cold-weather drops in temperature (T) and humidity alongside elevated NOx/NO2 loadings in high-pollution states.
+              </figcaption>
+            </figure>
+
+            <figure class="artifact-card">
+              <div class="artifact-card-header">
+                <span class="artifact-label">Latent Space Drift</span>
+                <span class="artifact-badge">PCA (PC1 vs. PC2)</span>
+              </div>
+              <div class="artifact-media">
+                <img src="assets/air_quality/9.png" alt="Cluster Structure Comparison Using PCA scatter plots for Period 1 and Period 2" loading="lazy">
+              </div>
+              <figcaption class="artifact-caption">
+                2D Principal Component projections show cluster boundaries shifting downward along PC2 and migrating along PC1 between Warm (Period 1) and Cold (Period 2) atmospheric regimes.
+              </figcaption>
+            </figure>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Full-page horizontal separator line -->
+    <div class="home-divider"></div>
+
+    <!-- Right-aligned text links row -->
+    <div class="social-row">
+      <a href="https://www.linkedin.com/in/chooladevapiyasiri/" target="_blank" rel="noopener">LINKEDIN</a>
+      <a href="mailto:chooladeva.lp@gmail.com">EMAIL</a>
+      <a href="https://github.com/chooladevapiyasiri" target="_blank" rel="noopener">GITHUB</a>
+      <a href="../contact.html">CONTACT</a>
+    </div> 
+
+    <!-- Content-width horizontal line below social row -->
+    <div class="home-content-divider"></div>
+
+    <!-- Copyright notice -->
+    <p class="copyright-text">&copy; 2026 Chooladeva Piyasiri. All rights reserved.</p>
+  </div>
+</div> 
+
+<!-- Scroll-Spy Script for "ON THIS PAGE" Sidebar -->
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const sections = document.querySelectorAll('.cs-editorial-section');
+    const navLinks = document.querySelectorAll('.cs-toc-link');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = entry.target.getAttribute('id');
+          navLinks.forEach(link => {
+            link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
+          });
+        }
+      });
+    }, {
+      rootMargin: '-20% 0px -65% 0px',
+      threshold: 0
+    });
+
+    sections.forEach(sec => observer.observe(sec));
+  });
+</script>
+
+</body>
+</html>
