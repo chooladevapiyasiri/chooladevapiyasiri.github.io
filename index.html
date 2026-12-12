@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="home">
+<canvas id="hero-network" aria-hidden="true"></canvas>
 <nav class="topnav">
   <span></span>
   <ul class="topnav-links">
@@ -17,32 +18,172 @@
     <li><a href="portfolio.html">Portfolio</a></li>
     <li><a href="articles.html">Articles</a></li>
     <li><a href="contact.html">Contact</a></li>
-    <li><a href="resume.html">Resume</a></li>
+    <li>   
+      <a href="assets/Chooladeva Piyasiri Resume.pdf" download="Chooladeva Piyasiri Resume.pdf" class="nav-cv-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3v12"></path>
+          <polyline points="8 11 12 15 16 11"></polyline>
+          <line x1="5" y1="20" x2="19" y2="20"></line>
+        </svg>
+        <span>DOWNLOAD CV</span>
+       </a>
+    </li>
   </ul>
 </nav>
 <div class="content">
   <div class="wrap">
-    <header class="hero">
-      <h1>CHOOLADEVA PIYASIRI</h1>
-      <span class="tagline">DATA ANALYST - BUSINESS INTELLIGENCE & ANALYTICS</span>
-     
-      <!-- Social icons — bottom center -->
-      <div class="social-row">
-        <a href="https://www.linkedin.com/in/chooladevapiyasiri/" target="_blank" aria-label="LinkedIn">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.15 1.45-2.15 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
-      </a>
-      <a href="https://github.com/chooladevapiyasiri" target="_blank" aria-label="GitHub">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.16-.02-2.11-3.2.7-3.88-1.36-3.88-1.36-.52-1.32-1.28-1.67-1.28-1.67-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.64 1.59.24 2.76.12 3.05.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .3.2.66.79.55A10.51 10.51 0 0 0 23.5 12c0-6.27-5.23-11.5-11.5-11.5z"/></svg>
-      </a>
-      <a href="mailto:chooladeva.lp@gmail.com" aria-label="Gmail">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="M3 6l9 7 9-7"/></svg>
-      </a>
-    </div>
- 
-    <!-- Copyright notice as inline hero text -->
-    <p class="copyright-text">&copy; Chooladeva Piyasiri. All rights reserved.</p>
+    <header class="hero home-hero-editorial">
+      <div class="home-kicker">
+        <span class="kicker-dot"></span>
+        <span>COLOMBO, SRI LANKA &bull; OPEN TO GLOBAL OPPORTUNITIES &amp; REMOTE POSITIONS  </span>
+      </div>
 
-  </div>
-</div>
+      <h1 class="home-display-name">
+        <span class="name-line">Chooladeva</span>
+        <span class="name-line accent">Piyasiri.</span>
+      </h1>
+
+      <div class="home-rule"></div>
+
+      <p class="home-intro">
+        Data Analyst - Business Intelligence &amp; Analytics<br>
+        Turning complex data into clear insights, impactful visualisations, and data-driven decisions through analytics and storytelling.
+      </p>
+     
+      <a href="portfolio.html" class="home-cta-btn">
+        <span>View Portfolio</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="7" y1="17" x2="17" y2="7"></line>
+          <polyline points="8 7 17 7 17 16"></polyline>
+        </svg>
+      </a>
+    </header>
+    
+    <!-- Full-page horizontal separator line -->
+    <div class="home-divider"></div>
+
+    <!-- Social icons — bottom center -->
+    <!-- Centered text links row -->
+    <div class="social-row">
+      <a href="https://www.linkedin.com/in/chooladevapiyasiri/" target="_blank" rel="noopener">LINKEDIN</a>
+      <a href="mailto:chooladeva.lp@gmail.com">EMAIL</a>
+      <a href="https://github.com/chooladevapiyasiri" target="_blank" rel="noopener">GITHUB</a>
+      <a href="contact.html">CONTACT</a>
+    </div> 
+
+    <!-- Content-width horizontal line below social row -->
+    <div class="home-content-divider"></div>
+
+    <!-- Copyright notice as inline hero text -->
+    <p class="copyright-text">&copy; 2026 Chooladeva Piyasiri. All rights reserved.</p>
+    </div>
+   </div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const canvas = document.getElementById('hero-network');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+
+    let width, height, particles;
+    const mouse = { x: null, y: null, radius: 150 };
+
+    function resize() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+      initParticles();
+    }
+
+    function initParticles() {
+      const count = width < 720 ? 28 : 55;
+      particles = [];
+      for (let i = 0; i < count; i++) {
+        // Bias 70% of nodes toward the right half to balance the left-aligned hero
+        const x = Math.random() < 0.7
+          ? width * (0.45 + Math.random() * 0.55)
+          : width * Math.random();
+        const y = Math.random() * height;
+        particles.push({
+          x,
+          y,
+          vx: (Math.random() - 0.5) * 0.35,
+          vy: (Math.random() - 0.5) * 0.35,
+          r: Math.random() * 1.8 + 1.2,
+          accent: Math.random() < 0.35
+        });
+      }
+    }
+
+    window.addEventListener('mousemove', (e) => {
+      mouse.x = e.clientX;
+      mouse.y = e.clientY;
+    });
+    window.addEventListener('mouseleave', () => {
+      mouse.x = null;
+      mouse.y = null;
+    });
+    window.addEventListener('resize', resize);
+
+    function animate() {
+      ctx.clearRect(0, 0, width, height);
+
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+
+        if (p.x < 0 || p.x > width) p.vx *= -1;
+        if (p.y < 0 || p.y > height) p.vy *= -1;
+
+        // Draw connecting lines between nearby nodes
+        for (let j = i + 1; j < particles.length; j++) {
+          const p2 = particles[j];
+          const dx = p.x - p2.x;
+          const dy = p.y - p2.y;
+          const dist = Math.hypot(dx, dy);
+
+          if (dist < 165) {
+            const alpha = (1 - dist / 165) * 0.22;
+            ctx.strokeStyle = `rgba(56, 189, 248, ${alpha})`;
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(p2.x, p2.y);
+            ctx.stroke();
+          }
+        }
+
+        // Subtle interactive link to cursor
+        if (mouse.x !== null) {
+          const mdx = p.x - mouse.x;
+          const mdy = p.y - mouse.y;
+          const mdist = Math.hypot(mdx, mdy);
+          if (mdist < mouse.radius) {
+            const alpha = (1 - mdist / mouse.radius) * 0.35;
+            ctx.strokeStyle = `rgba(111, 163, 216, ${alpha})`;
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(mouse.x, mouse.y);
+            ctx.stroke();
+          }
+        }
+
+        // Draw node dot
+        ctx.fillStyle = p.accent
+          ? 'rgba(56, 189, 248, 0.55)'
+          : 'rgba(155, 155, 155, 0.32)';
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      requestAnimationFrame(animate);
+    }
+
+    resize();
+    animate();
+  });
+</script>
 </body>
 </html>
