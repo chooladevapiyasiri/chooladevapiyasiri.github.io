@@ -185,9 +185,10 @@ body.home .content {
 }
 
 body.home .topnav {
-  background: transparent;
+  background: rgba(26, 26, 26, 0.88);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 }
-
 
 body.home {
   min-height: 100vh;
