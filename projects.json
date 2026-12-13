@@ -1,0 +1,22 @@
+[
+  {
+    "title": "Instacart Market Basket & Customer Retention Analytics",
+    "slug": "instacart-market-basket",
+    "url": "projects/instacart-market-basket.html",
+    "tools": ["SQL Server", "T-SQL", "Power BI", "DAX"],
+    "summary": "Star-schema data warehouse for 3.42M grocery orders and 206K users with a 5-page Power BI suite.",
+    "pipeline": "Ingested and modeled 3.42M orders into a SQL Server star schema using T-SQL ETL scripts.",
+    "analysis": "Built DAX measures for product affinity lift, reorder streaks, replenishment cadences, and RFM cohorts.",
+    "outcomes": "Identified high-affinity basket pairs and retention drop-off windows across customer segments."
+  },
+  {
+    "title": "Merchandise Sales & Customer Analysis Dashboard",
+    "slug": "merchandise-sales",
+    "url": "projects/merchandise-sales.html",
+    "tools": ["Power BI", "DAX", "Excel"],
+    "summary": "End-to-end merchandise revenue, margin, and customer segmentation dashboard.",
+    "pipeline": "Cleaned and modeled transactional sales, product catalog, and customer demographic tables.",
+    "analysis": "Created dynamic KPI cards, YoY variance measures, and category profitability breakdowns.",
+    "outcomes": "Highlighted top-performing product lines and regional customer purchasing patterns."
+  }
+]
