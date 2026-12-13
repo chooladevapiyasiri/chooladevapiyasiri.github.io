@@ -100,6 +100,28 @@
     margin: 18px auto 0;
     padding: 0;
   }
+
+.bot-message strong {
+    color: #38BDF8;
+    font-weight: 600;
+  }
+  .bot-message a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    word-break: break-all;
+    transition: color 0.2s ease;
+  }
+  .bot-message a:hover {
+    color: #38BDF8;
+  }
+  .bot-message .chat-bullet {
+    display: block;
+    padding-left: 14px;
+    text-indent: -14px;
+    margin: 4px 0;
+  }
+
   .chat-card {
     background: var(--bg-panel);
     border: 1px solid var(--line);
@@ -272,10 +294,31 @@
   // Keeps conversation history for follow-up questions
   let conversationHistory = [];
 
+  function formatBotText(text) {
+    const escaped = text
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;");
+
+    return escaped
+      .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+      .replace(
+        /(https?:\/\/[^\s<]+?)([.,;:!?)]*(?=\s|$|<))/g,
+        '<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>$2'
+      )
+      .replace(/^- (.+)$/gm, '<span class="chat-bullet">• $1</span>')
+      .replace(/\n/g, "<br>")
+      .replace(/<\/span><br>/g, "</span>");
+  }
+
   function appendMessage(text, isUser) {
     const msgDiv = document.createElement("div");
     msgDiv.className = `message ${isUser ? "user-message" : "bot-message"}`;
-    msgDiv.textContent = text;
+    if (isUser) {
+      msgDiv.textContent = text;
+    } else {
+      msgDiv.innerHTML = formatBotText(text);
+    }
     chatMessages.appendChild(msgDiv);
     chatMessages.scrollTop = chatMessages.scrollHeight;
     return msgDiv;
@@ -300,8 +343,9 @@
 
       const data = await response.json();
       const reply = data.reply || "Sorry, something went wrong.";
-      loadingDiv.textContent = reply;
+      loadingDiv.innerHTML = formatBotText(reply);
       conversationHistory.push({ role: "assistant", content: reply });
+      chatMessages.scrollTop = chatMessages.scrollHeight;
     } catch (err) {
       loadingDiv.textContent = "Network error. Please verify the Cloudflare Worker URL.";
     } finally {
@@ -319,6 +363,5 @@
     sendMessage(userInput.value);
   });
 </script>
-
 </body>
 </html>
