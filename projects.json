@@ -1,0 +1,122 @@
+[
+  {
+    "title": "Instacart Market Basket & Customer Retention Analytics",
+    "slug": "instacart-market-basket",
+    "url": "projects/instacart-market-basket.html",
+    "tools": ["SQL", "T-SQL", "SQL Server", "Power BI", "DAX", "Figma", "Vega"],
+    "summary": "End-to-end SQL Server analytical data warehouse and 5-page interactive Power BI suite processing 3.42M grocery orders across 206,209 users to uncover product affinity lift, consecutive reorder streaks, replenishment cadences, and RFM customer segments.",
+    "pipeline": "Built a normalized 6-table relational schema (InstacartMarketBasketDW) enforcing PK/FK constraints, unified historical and holdout line items into an indexed order_products_all_tbl table, computed window-based reorder streaks and NTILE(4) RFM cohorts, and materialized 11 indexed summary tables (mv_*) for Power BI.",
+    "analysis": "Evaluated hourly and day-of-week basket size variance, executed non-equi self-joins to quantify cross-sell support and lift across baskets <=50 items, classified SKUs into Habit (>=90% reorder) and Trial (<=10% reorder) tiers, and modeled what-if growth levers in an interactive simulator.",
+    "outcomes": "Distilled 3.42M orders (33.39M items) into a 59.37% overall reorder rate and 11.6-day median reorder cycle; identified Habit SKUs driving 38.68% of unit volume from just 10.40% of catalog items, peak pair lift of 751.61x (64,331 pairs for Bag of Organic Bananas + Organic Hass Avocado), and 9.55% VIP Champions alongside 30.64% (63,186) 30-day lapsed buyers."
+  },
+  {
+    "title": "IBM HR Analytics & Employee Attrition Intelligence",
+    "slug": "ibm-hr-attrition",
+    "url": "projects/ibm-hr-attrition.html",
+    "tools": ["SQL", "T-SQL", "SQL Server", "Power BI", "DAX", "Figma", "Vega"],
+    "summary": "End-to-end T-SQL people analytics pipeline and 4-view Power BI reporting suite evaluating employee attrition risk across 1,470 employee records, tenure bands, compensation equity, gender pay gaps, and promotion velocity.",
+    "pipeline": "Created the HR_Analytics SQL Server database with strict data types and null validation across 1,470 records; built CTE tenure cohorts (0-2, 3-5, 6-10, 11+ yrs), conditional pivot aggregations, window functions (AVG OVER, PERCENTILE_CONT, PERCENT_RANK, RANK OVER), and 5 modular SQL views feeding Power BI.",
+    "analysis": "Segmented attrition rates across departments and career stages, benchmarked individual salaries against +/-15% role-and-level peer bands, quantified role-level gender pay gaps, and measured promotion stagnation (YearsPerJobLevel vs. departmental benchmarks).",
+    "outcomes": "Uncovered a 16.1% overall attrition rate (237 departures) peaking at 46.2% among HR new hires; identified 24.4% (359 employees) paid below the 85% peer threshold, a -4.8% net gender pay variance ($7,662 male vs. $7,496 female avg), and 263 stagnant employees (17.9%) exceeding 2 years without promotion."
+  },
+  {
+    "title": "Pizza Sales & Revenue Intelligence",
+    "slug": "pizza-sales",
+    "url": "projects/pizza-sales.html",
+    "tools": ["SQL", "T-SQL", "SQL Server", "SSIS", "Power BI", "DAX", "Figma"],
+    "summary": "Foundational SQL Server data warehouse and SSIS ETL pipeline tracking operational performance and calculating granular order-level recipe food costs (COGS) and shift labor margins for a multi-location restaurant business.",
+    "pipeline": "Built an automated Microsoft SSIS workflow ingesting raw sales, warehouse stock, recipe, and staff shift Excel files into a strict 3NF SQL Server warehouse with 10 normalized tables, implementing 4 database-layer analytical views using minute-level DATEDIFF shift logic and gram-weight recipe formulas for Power BI.",
+    "analysis": "Evaluated order-level unit economics, delivery vs. pickup channel splits, hourly demand peaks, standardized ingredient depletion, role-based shift labor expenses, and borough-level repeat customer revenue.",
+    "outcomes": "Tracked $152,427 in total revenue across 1,135 orders and $129,333 in net profit (60% delivery vs. 40% pickup); itemized $6,292 in recipe costs across 42 ingredients while flagging 6 low-stock items (including Shrimps at 2.40% remaining), and tracked $16,802 in labor across 992 hours ($16.94/hr avg, with delivery riders accounting for 50% of hours and $7,192 in wages)."
+  },
+  {
+    "title": "Hotel Customer Feedback & Sentiment Intelligence",
+    "slug": "hotel-sentiment",
+    "url": "projects/hotel-sentiment.html",
+    "tools": ["Python", "PyTorch", "Scikit-learn", "BERT", "BERTopic", "XGBoost"],
+    "summary": "End-to-end NLP and aspect-based sentiment pipeline analyzing 5,960 TripAdvisor reviews across 116 Sri Lankan hotels to detect rare negative complaints in a >97%-positive dataset.",
+    "pipeline": "Scraped 5,960 TripAdvisor reviews across 116 hotels, standardized text via tokenization and lemmatization into 5,320 core reviews, applied ensemble sentiment labeling, and addressed the 97:3 class skew using SMOTE and dynamic class-weighting.",
+    "analysis": "Benchmarked classical ML models (Logistic Regression, SVM, XGBoost with static BERT embeddings) against end-to-end Fine-Tuned BERT optimizing for Minority Class F1-Score, and extracted operational service aspects (room quality, dining, breakfast, staff, service) using BERTopic clustering.",
+    "outcomes": "Fine-Tuned BERT achieved 98.87% overall accuracy and a 78.57% Minority F1-Score (+27.9 percentage points over the best SVM baseline at 50.70%), discovering that 1-star and 2-star reviews average ~210-215 words (nearly 3x longer than 5-star reviews) and isolating specific facility and service friction points."
+  },
+  {
+    "title": "Healthcare Performance & Operations Analysis",
+    "slug": "healthcare-analytics",
+    "url": "projects/healthcare-analytics.html",
+    "tools": ["Power BI", "Power Query", "DAX", "Figma"],
+    "summary": "Six-page Power BI analytical platform built on 55,500 patient records across 10 major U.S. hospitals converting clinical, financial, and operational metrics into interactive intelligence.",
+    "pipeline": "Standardized 55,500 patient admission, diagnosis, medication, insurance, and billing records across 10 U.S. hospitals in Power Query and built dynamic DAX measures and parameter switches across 6 analytical report views.",
+    "analysis": "Evaluated year-over-year admissions, seasonal demographic patterns, condition prevalence, average Length of Stay (LOS), insurer billing variances, geospatial hospital benchmarking, and encounter-level patient records.",
+    "outcomes": "Surfaced $281.98M in 2023 total billing, an average admission cost of $25,574 (highest for Asthma at $26,107 and Mayo Clinic at $26,468), Hypertension as the top condition, Ibuprofen as the top medication, Arthritis with the longest average stay (15.8 days), and a 55.47% abnormal test rate."
+  },
+  {
+    "title": "Sri Lanka Climate Analytics & Agricultural Risk Insights",
+    "slug": "climate-analytics",
+    "url": "projects/climate-analytics.html",
+    "tools": ["Python", "PySpark", "SQL", "HiveQL", "Apache Spark", "Hadoop", "Tableau"],
+    "summary": "Distributed Big Data climate analytics and Spark MLlib predictive modeling framework processing 14+ years (2010-2024) of daily weather observations across all 25 Sri Lankan districts.",
+    "pipeline": "Stored 2010-2024 daily district temperature, rainfall, wind, solar radiation, and evapotranspiration records in HDFS; executed Hadoop MapReduce batch aggregations, partitioned Apache Hive SQL seasonal queries (Maha and Yala), and PySpark in-memory feature pipelines.",
+    "analysis": "Mapped cumulative rainfall extremes and regional thermal profiles in interactive Tableau dashboards and trained a Spark MLlib regression pipeline (Linear Regression, Random Forest, GBDT with 5-fold cross-validation) to forecast May low-evapotranspiration (ET0) events.",
+    "outcomes": "Random Forest achieved R2 = 0.84, RMSE = 0.48, MAE = 0.37, and ~93% recall for low-ET0 events, revealing that precipitation hours (44.6%) and sunshine duration (43.2%) drive nearly 88% of May evapotranspiration, while identifying Ratnapura (351.9 mm/mo) as the wettest district and Polonnaruwa (31.91 C max) as a key heat hotspot."
+  },
+  {
+    "title": "Merchandise Sales & Customer Analysis Dashboard",
+    "slug": "merchandise-sales",
+    "url": "projects/merchandise-sales.html",
+    "tools": ["Power BI", "Power Query", "DAX", "Figma", "Vega"],
+    "summary": "End-to-end e-commerce Power BI analytics platform evaluating product revenue, international shipping cost drag, post-purchase review ratings, and buyer demographics across 3 analytical views.",
+    "pipeline": "Cleaned and standardized e-commerce order logs, SKU categories, geographic shipping regions, customer profiles, and post-purchase review ratings in Power Query, modeling commercial, logistics, and sentiment DAX KPIs across 3 Power BI views.",
+    "analysis": "Cross-filtered top-selling SKUs against customer star ratings to flag quality issues early, evaluated international shipping expenses alongside regional order volume, and segmented buyer age, gender, and regional cohorts.",
+    "outcomes": "Delivered a 3-view commercial feedback loop (Sales Performance Hub, Ratings & Sentiment, and Customer Demographics) enabling operators to isolate high-volume SKUs with declining review scores, pinpoint markets experiencing fulfillment margin compression, and align paid social targeting with high-converting buyer demographics."
+  },
+  {
+    "title": "Supermarket Demand Forecasting & Inventory Planning",
+    "slug": "demand-forecasting",
+    "url": "projects/demand-forecasting.html",
+    "tools": ["Python", "Scikit-learn", "pandas", "NumPy", "Matplotlib", "Seaborn"],
+    "summary": "Modular machine learning forecasting pipeline predicting next-week (t+1) unit sales volume at the [Outlet | Category | Week] level across 5 supermarket outlets and 3 FMCG departments.",
+    "pipeline": "Engineered a sequential single-purpose notebook pipeline under src/ with shared utilities, aligning transactional records to composite [Outlet ID | Item Category | Week] keys and building rolling demand statistics, historical lags, calendar signals, and store indicators.",
+    "analysis": "Conducted exploratory temporal and store-footprint diagnostics and trained a GradientBoostingRegressor pipeline using time-aware train/test splitting evaluated via R2, Total MAPE, Key-Level MAPE, MAE, and feature importance.",
+    "outcomes": "Achieved R2 = 0.926 (Adjusted R2 = 0.922), 12.72% Total MAPE (24.39% key-level MAPE), and 84.71 units MAE; uncovered pay-cycle peaks in Week 4 (143,012 units) and Week 1 (139,840 units), weekend surges on Saturday (98,054 units), and ~80% revenue concentration across Stores D, A, and C."
+  },
+  {
+    "title": "Diabetic Retinopathy Severity Grading: Custom CNN vs. Transfer Learning",
+    "slug": "diabetic-retinopathy",
+    "url": "projects/diabetic-retinopathy.html",
+    "tools": ["Python", "PyTorch", "Scikit-learn"],
+    "summary": "Clinical computer vision benchmarking framework grading Diabetic Retinopathy severity across 5 stages using ~35,000 labeled retinal fundus images and auditing out-of-distribution bias on 53,000+ unlabeled scans.",
+    "pipeline": "Enforced strict patient-level train/test splitting to prevent cross-eye leakage across ~35,000 fundus images, followed by 5-stage spatial normalization (auto-cropping, radius scaling, 384x384 square padding, circular masking), Ben Graham contrast enhancement, focal loss, weighted sampling, and Mixup augmentation.",
+    "analysis": "Benchmarked ImageNet-pretrained EfficientNet-B4 against a custom Squeeze-and-Excitation ResNet (RetinalNet) using Quadratic Weighted Kappa (QWK), Grade 4 recall, ROC/PR curves, Grad-CAM lesion localization heatmaps, reliability calibration diagrams, and 53,000-image prevalence bias audits.",
+    "outcomes": "RetinalNet achieved higher QWK (0.6399 vs. 0.6111), accuracy (76.5% vs. 73.7%), Grade 2 precision (0.71 vs. 0.58), and superior probability calibration, whereas EfficientNet-B4 achieved higher urgent Grade 4 Proliferative recall (74.0% vs. 60.0%) and ROC AUC (0.7877 vs. 0.7719)."
+  },
+  {
+    "title": "Regional Energy Demand Forecasting & Planning",
+    "slug": "energy-forecasting",
+    "url": "projects/energy-forecasting.html",
+    "tools": ["Python", "Scikit-learn", "XGBoost", "LightGBM", "CatBoost", "AWS SageMaker"],
+    "summary": "Cloud-native ML forecasting framework on AWS SageMaker predicting half-hourly regional electricity demand across 5 Australian states (NSW, VIC, QLD, SA, TAS) using two decades of weather and grid load data.",
+    "pipeline": "Synchronized unaligned half-hourly meteorological logs and grid load records on AWS SageMaker via backward-looking merge_asof joins, hourly resampling, time interpolation, per-region IQR Winsorization, and engineered Wet Bulb Temperature and dew-point spread features.",
+    "analysis": "Trained 7 localized regression pipelines per state (CatBoost, LightGBM, XGBoost, Extra Trees, GBDT, AdaBoost) to capture opposing summer vs. winter climate peaks, applying two-stage hyperparameter tuning (RandomizedSearchCV + GridSearchCV) and deploying a Random Forest Stacked Meta-Model.",
+    "outcomes": "Identified Wet Bulb Temperature as the strongest weather predictor (r = 0.394); CatBoost led single-model Queensland performance (R2 = 0.840, 337.8 MW RMSE), while the Stacked Meta-Model (XGBoost + LightGBM base learners with Random Forest meta-learner) achieved R2 = 0.823 (355.4 MW RMSE) with improved cross-region stability."
+  },
+  {
+    "title": "Urban Air Quality Pattern & Drift Analysis",
+    "slug": "air-quality",
+    "url": "projects/air-quality.html",
+    "tools": ["Python", "Scikit-learn"],
+    "summary": "Unsupervised K-Means clustering and statistical drift analysis framework evaluating 9,358 hourly multisensor air quality readings across warm and cold seasons in an Italian city.",
+    "pipeline": "Cleaned 9,358 hourly sensor readings by removing >90%-missing features, mapping sentinel -200 values to nulls with iterative/linear interpolation, applying Winsorization and log-RobustScaler transformations, and stratifying data into Period 1 (Warm: Mar-Aug 2004) and Period 2 (Cold: Sep 2004-Mar 2005).",
+    "analysis": "Trained independent K-Means (k = 3 via Elbow Method) models for Low, Moderate, and High pollution states, aligned seasonal centroids via minimum Euclidean distance, projected shifts onto PCA axes, and quantified drift using Kullback-Leibler (KL) divergence.",
+    "outcomes": "Demonstrated that while Silhouette (0.2558 to 0.2676) and Davies-Bouldin (1.2724 to 1.2786) appeared stable, KL divergence (0.0329) and cluster migrations revealed sharp winter polarization: the Moderate cluster shrank by 27.1% while High-Pollution (+21.5%) and Low-Pollution (+23.6%) regimes expanded."
+  },
+  {
+    "title": "Cloud-Based Business Operations & Analytics Platform",
+    "slug": "cloud-business-platform",
+    "url": "projects/cloud-business-platform.html",
+    "tools": ["Python", "SQL", "PostgreSQL", "FastAPI", "ClickHouse", "Docker", "Kubernetes", "Git/GitHub", "AWS S3", "Power BI"],
+    "summary": "Cloud-native microservices e-commerce platform (Lugx Gaming) deployed on Google Kubernetes Engine (GKE) with zero-downtime Blue-Green CI/CD and a real-time ClickHouse + AWS S3 + Power BI telemetry pipeline.",
+    "pipeline": "Containerized decoupled Game and Order microservices (FastAPI + PostgreSQL) and an Analytics Service behind NGINX Ingress on GKE, automated via GitHub Actions Blue-Green deployments with Docker vulnerability scanning, RBAC, and secrets management.",
+    "analysis": "Streamed real-time frontend clickstream events, scroll depth, page views, and session durations into ClickHouse for high-throughput OLAP querying, staged logs to Amazon S3, and connected Power BI for operational and engagement reporting.",
+    "outcomes": "Delivered zero-downtime automated staging-to-production cutovers with instant rollback alongside real-time executive visibility into page views, scroll-depth distributions, event counts by type, and average session duration without degrading transactional API latency."
+  }
+]
