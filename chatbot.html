@@ -57,15 +57,14 @@
           </div>
 
           <!-- Quick Prompt Pills -->
-	<div class="prompt-pills" id="promptPills">
-         <button type="button" class="pill" onclick="sendPreset('What are your best BI and analytics projects? Summarize them.')">Summarize your BI &amp; analytics projects</button>
-         <button type="button" class="pill" onclick="sendPreset('What tools and skills do you have, and where did you use them?')">What tools are in your tech stack?</button>
-         <button type="button" class="pill" onclick="sendPreset('Are you open to remote roles, and how can I contact you?')">Are you open to remote roles?</button>
-         <button type="button" class="pill" onclick="sendPreset('Summarize your background and the kind of role you\'re looking for.')">Summarize your background &amp; target roles</button>
-        </div>
+          <div class="prompt-pills" id="promptPills">
+            <button type="button" class="pill" onclick="sendPreset('What BI and analytics projects have you built? Summarize them.')">Summarize your BI &amp; analytics projects</button>
+            <button type="button" class="pill" onclick="sendPreset('What tools and skills do you have, and where did you use them?')">What tools are in your tech stack?</button>
+            <button type="button" class="pill" onclick="sendPreset('Are you open to remote roles, and how can I contact you?')">Are you open to remote roles?</button>
+            <button type="button" class="pill" onclick="sendPreset('Summarize your background and the kind of role you\'re looking for.')">Summarize your background &amp; target roles</button>
+          </div>
 
-
-  <!-- Input Box -->
+          <!-- Input Box -->
           <form class="chat-input-form" id="chatForm">
             <input type="text" id="userInput" placeholder="Ask a question about my experience..." autocomplete="off" required />
             <button type="submit" id="sendBtn">Send</button>
@@ -94,32 +93,11 @@
 </div>
 
 <style>
- .ai-chat-wrapper {
+  .ai-chat-wrapper {
     max-width: 820px;
     width: 100%;
     margin: 18px auto 0;
     padding: 0;
-  }
-
-.bot-message strong {
-    color: #38BDF8;
-    font-weight: 600;
-  }
-  .bot-message a {
-    color: var(--accent);
-    text-decoration: underline;
-    text-underline-offset: 3px;
-    word-break: break-all;
-    transition: color 0.2s ease;
-  }
-  .bot-message a:hover {
-    color: #38BDF8;
-  }
-  .bot-message .chat-bullet {
-    display: block;
-    padding-left: 14px;
-    text-indent: -14px;
-    margin: 4px 0;
   }
 
   .chat-card {
@@ -131,6 +109,7 @@
     flex-direction: column;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
   }
+
   .chat-header {
     display: flex;
     align-items: center;
@@ -139,6 +118,7 @@
     background: rgba(255, 255, 255, 0.02);
     border-bottom: 1px solid var(--line);
   }
+
   .avatar-initials {
     width: 40px;
     height: 40px;
@@ -154,6 +134,7 @@
     font-size: 0.85rem;
     flex-shrink: 0;
   }
+
   .header-info h2 {
     margin: 0;
     font-family: var(--font-body);
@@ -161,6 +142,7 @@
     font-weight: 600;
     color: #F8FAFC;
   }
+
   .status-badge {
     font-family: var(--font-mono);
     font-size: 0.72rem;
@@ -171,6 +153,7 @@
     gap: 6px;
     margin-top: 3px;
   }
+
   .status-dot {
     width: 7px;
     height: 7px;
@@ -178,6 +161,7 @@
     border-radius: 50%;
     display: inline-block;
   }
+
   .chat-messages {
     height: 380px;
     overflow-y: auto;
@@ -188,15 +172,14 @@
     background: var(--bg);
   }
 
-.message {
+  .message {
     max-width: 82%;
     padding: 10px 14px;
     border-radius: 8px;
     font-family: var(--font-body);
-    line-height: 1.5;
+    line-height: 1.55;
     font-size: 0.85rem;
     text-align: left;
-    white-space: pre-wrap;
   }
 
   .bot-message {
@@ -204,13 +187,57 @@
     color: #E5E7EB;
     align-self: flex-start;
     border: 1px solid var(--line);
+    white-space: normal;
   }
+
   .user-message {
     background: rgba(56, 189, 248, 0.14);
     border: 1px solid rgba(56, 189, 248, 0.4);
     color: #F8FAFC;
     align-self: flex-end;
+    white-space: pre-wrap;
   }
+
+  .bot-message strong {
+    color: #38BDF8;
+    font-weight: 600;
+  }
+
+  .bot-message a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    word-break: break-all;
+    transition: color 0.2s ease;
+  }
+
+  .bot-message a:hover {
+    color: #38BDF8;
+  }
+
+  .bot-message .chat-subhead {
+    display: block;
+    font-family: var(--font-body);
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: #F8FAFC;
+    letter-spacing: 0.2px;
+    margin: 14px 0 6px 0;
+    padding-bottom: 4px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .bot-message .chat-subhead:first-child {
+    margin-top: 0;
+  }
+
+  .bot-message .chat-bullet {
+    display: block;
+    padding-left: 14px;
+    text-indent: -14px;
+    margin: 4px 0;
+  }
+
   .prompt-pills {
     display: flex;
     flex-wrap: wrap;
@@ -219,6 +246,7 @@
     border-top: 1px solid var(--line);
     background: var(--bg-panel);
   }
+
   .pill {
     font-family: var(--font-mono);
     background: rgba(255, 255, 255, 0.03);
@@ -231,11 +259,13 @@
     cursor: pointer;
     transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
   }
+
   .pill:hover {
     background: rgba(56, 189, 248, 0.12);
     color: #38BDF8;
     border-color: #38BDF8;
   }
+
   .chat-input-form {
     display: flex;
     padding: 14px 20px;
@@ -243,6 +273,7 @@
     background: var(--bg-panel);
     border-top: 1px solid var(--line);
   }
+
   .chat-input-form input {
     flex: 1;
     background: var(--bg);
@@ -255,12 +286,15 @@
     outline: none;
     transition: border-color 0.2s ease;
   }
+
   .chat-input-form input::placeholder {
     color: var(--text-muted);
   }
+
   .chat-input-form input:focus {
     border-color: #38BDF8;
   }
+
   .chat-input-form button {
     background: #38BDF8;
     color: #1A1A1A;
@@ -275,10 +309,12 @@
     cursor: pointer;
     transition: background-color 0.2s ease, border-color 0.2s ease;
   }
+
   .chat-input-form button:hover:not(:disabled) {
     background: var(--accent);
     border-color: var(--accent);
   }
+
   .chat-input-form button:disabled {
     opacity: 0.6;
     cursor: not-allowed;
@@ -298,19 +334,32 @@
 
   function formatBotText(text) {
     const escaped = text
+      .trim()
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;");
 
     return escaped
+      // Convert ### or ## Markdown headings into styled subheaders
+      .replace(/^#{2,3}\s+(.+)$/gm, '<div class="chat-subhead">$1</div>')
+      // Convert standalone **Bold Heading** lines into styled subheaders
+      .replace(/^\*\*(.+?)\*\*:?\s*$/gm, '<div class="chat-subhead">$1</div>')
+      // Inline bold
       .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+      // Auto-link URLs without capturing trailing punctuation
       .replace(
         /(https?:\/\/[^\s<]+?)([.,;:!?)]*(?=\s|$|<))/g,
         '<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>$2'
       )
-      .replace(/^- (.+)$/gm, '<span class="chat-bullet">• $1</span>')
+      // Bullet points
+      .replace(/^[-*]\s+(.+)$/gm, '<span class="chat-bullet">• $1</span>')
+      // Collapse 3+ newlines into a clean paragraph break, then convert newlines
+      .replace(/\n{3,}/g, "\n\n")
       .replace(/\n/g, "<br>")
-      .replace(/<\/span><br>/g, "</span>");
+      // Remove <br> immediately before or after block elements to prevent double spacing
+      .replace(/(<br>)+(<div class="chat-subhead">)/g, "$2")
+      .replace(/(<\/div>)(<br>)+/g, "$1")
+      .replace(/(<\/span>)(<br>)+/g, "$1");
   }
 
   function appendMessage(text, isUser) {
