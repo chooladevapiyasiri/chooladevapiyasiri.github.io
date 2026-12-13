@@ -100,6 +100,46 @@
     padding: 0;
   }
 
+  .bot-message strong {
+    color: #38BDF8;
+    font-weight: 600;
+  }
+
+  .bot-message a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    word-break: break-all;
+    transition: color 0.2s ease;
+  }
+
+  .bot-message a:hover {
+    color: #38BDF8;
+  }
+
+  .bot-message .chat-subhead {
+    display: block;
+    font-family: var(--font-body);
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: #F8FAFC;
+    letter-spacing: 0.2px;
+    margin: 14px 0 6px 0;
+    padding-bottom: 4px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .bot-message .chat-subhead:first-child {
+    margin-top: 0;
+  }
+
+  .bot-message .chat-bullet {
+    display: block;
+    padding-left: 14px;
+    text-indent: -14px;
+    margin: 4px 0;
+  }
+
   .chat-card {
     background: var(--bg-panel);
     border: 1px solid var(--line);
@@ -177,7 +217,7 @@
     padding: 10px 14px;
     border-radius: 8px;
     font-family: var(--font-body);
-    line-height: 1.55;
+    line-height: 1.5;
     font-size: 0.85rem;
     text-align: left;
   }
@@ -196,46 +236,6 @@
     color: #F8FAFC;
     align-self: flex-end;
     white-space: pre-wrap;
-  }
-
-  .bot-message strong {
-    color: #38BDF8;
-    font-weight: 600;
-  }
-
-  .bot-message a {
-    color: var(--accent);
-    text-decoration: underline;
-    text-underline-offset: 3px;
-    word-break: break-all;
-    transition: color 0.2s ease;
-  }
-
-  .bot-message a:hover {
-    color: #38BDF8;
-  }
-
-  .bot-message .chat-subhead {
-    display: block;
-    font-family: var(--font-body);
-    font-size: 0.92rem;
-    font-weight: 600;
-    color: #F8FAFC;
-    letter-spacing: 0.2px;
-    margin: 14px 0 6px 0;
-    padding-bottom: 4px;
-    border-bottom: 1px solid var(--line);
-  }
-
-  .bot-message .chat-subhead:first-child {
-    margin-top: 0;
-  }
-
-  .bot-message .chat-bullet {
-    display: block;
-    padding-left: 14px;
-    text-indent: -14px;
-    margin: 4px 0;
   }
 
   .prompt-pills {
@@ -328,6 +328,7 @@
   const chatForm = document.getElementById("chatForm");
   const userInput = document.getElementById("userInput");
   const sendBtn = document.getElementById("sendBtn");
+  const promptPills = document.getElementById("promptPills");
 
   // Keeps conversation history for follow-up questions
   let conversationHistory = [];
@@ -406,11 +407,17 @@
   }
 
   function sendPreset(question) {
+    if (promptPills) {
+      promptPills.style.display = "none";
+    }
     sendMessage(question);
   }
 
   chatForm.addEventListener("submit", (e) => {
     e.preventDefault();
+    if (promptPills) {
+      promptPills.style.display = "none";
+    }
     sendMessage(userInput.value);
   });
 </script>
