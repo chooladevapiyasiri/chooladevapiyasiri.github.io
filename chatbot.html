@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Assistant — Chooladeva Piyasiri</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="contact">
+
+<nav class="topnav">
+  <a href="index.html" class="brand">Chooladeva Piyasiri</a>
+  <ul class="topnav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="portfolio.html">Portfolio</a></li>
+    <li><a href="articles.html">Articles</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li>   
+      <a href="assets/Chooladeva Piyasiri Resume.pdf" download="Chooladeva Piyasiri Resume.pdf" class="nav-cv-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3v12"></path>
+          <polyline points="8 11 12 15 16 11"></polyline>
+          <line x1="5" y1="20" x2="19" y2="20"></line>
+        </svg>
+        <span>DOWNLOAD CV</span>
+      </a>
+    </li>
+  </ul>
+</nav>
+
+<div class="content">
+  <div class="wrap">
+
+    <header class="hero">
+      <h1>AI ASSISTANT</h1>
+      <p class="lede">Ask questions about my Business Intelligence case studies, technical stack, or availability through an interactive assistant trained on my work.</p>
+    </header>
+
+    <main>
+      <section class="ai-chat-wrapper" style="border-bottom: none;">
+        <div class="chat-card">
+          <!-- Header -->
+          <div class="chat-header">
+            <div class="avatar-initials">CP</div>
+            <div class="header-info">
+              <h2>Chooladeva Piyasiri — AI Assistant</h2>
+              <span class="status-badge"><span class="status-dot"></span> Online • Synced with GitHub</span>
+            </div>
+          </div>
+
+          <!-- Messages Area -->
+          <div class="chat-messages" id="chatMessages">
+            <div class="message bot-message">Hi! I'm Chooladeva's AI assistant. Ask me anything about his Business Intelligence projects, tech stack, or availability for remote roles.</div>
+          </div>
+
+          <!-- Quick Prompt Pills -->
+	<div class="prompt-pills" id="promptPills">
+         <button type="button" class="pill" onclick="sendPreset('What are your best BI and analytics projects? Summarize them.')">Summarize your BI &amp; analytics projects</button>
+         <button type="button" class="pill" onclick="sendPreset('What tools and skills do you have, and where did you use them?')">What tools are in your tech stack?</button>
+         <button type="button" class="pill" onclick="sendPreset('Are you open to remote roles, and how can I contact you?')">Are you open to remote roles?</button>
+         <button type="button" class="pill" onclick="sendPreset('Summarize your background and the kind of role you\'re looking for.')">Summarize your background &amp; target roles</button>
+        </div>
+
+
+  <!-- Input Box -->
+          <form class="chat-input-form" id="chatForm">
+            <input type="text" id="userInput" placeholder="Ask a question about my experience..." autocomplete="off" required />
+            <button type="submit" id="sendBtn">Send</button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <!-- Full-page horizontal separator line -->
+    <div class="home-divider"></div>
+
+    <!-- Centered text links row -->
+    <div class="social-row">
+      <a href="https://www.linkedin.com/in/chooladevapiyasiri/" target="_blank" rel="noopener">LINKEDIN</a>
+      <a href="mailto:chooladeva.lp@gmail.com">EMAIL</a>
+      <a href="https://github.com/chooladevapiyasiri" target="_blank" rel="noopener">GITHUB</a>
+      <a href="contact.html">CONTACT</a>
+    </div>
+
+    <!-- Content-width horizontal line below social row -->
+    <div class="home-content-divider"></div>
+
+    <!-- Copyright notice -->
+    <p class="copyright-text">&copy; 2026 Chooladeva Piyasiri. All rights reserved.</p>
+  </div>
+</div>
+
+<style>
+ .ai-chat-wrapper {
+    max-width: 820px;
+    width: 100%;
+    margin: 18px auto 0;
+    padding: 0;
+  }
+  .chat-card {
+    background: var(--bg-panel);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  }
+  .chat-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 22px;
+    background: rgba(255, 255, 255, 0.02);
+    border-bottom: 1px solid var(--line);
+  }
+  .avatar-initials {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(56, 189, 248, 0.14);
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    color: #38BDF8;
+    font-family: var(--font-mono);
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+  }
+  .header-info h2 {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 600;
+    color: #F8FAFC;
+  }
+  .status-badge {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.5px;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 3px;
+  }
+  .status-dot {
+    width: 7px;
+    height: 7px;
+    background: #10b981;
+    border-radius: 50%;
+    display: inline-block;
+  }
+  .chat-messages {
+    height: 380px;
+    overflow-y: auto;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    background: var(--bg);
+  }
+  .message {
+    max-width: 82%;
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-family: var(--font-body);
+    line-height: 1.55;
+    font-size: 0.94rem;
+    text-align: left;
+    white-space: pre-wrap;
+  }
+  .bot-message {
+    background: var(--bg-panel);
+    color: #E5E7EB;
+    align-self: flex-start;
+    border: 1px solid var(--line);
+  }
+  .user-message {
+    background: rgba(56, 189, 248, 0.14);
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    color: #F8FAFC;
+    align-self: flex-end;
+  }
+  .prompt-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 12px 20px;
+    border-top: 1px solid var(--line);
+    background: var(--bg-panel);
+  }
+  .pill {
+    font-family: var(--font-mono);
+    background: rgba(255, 255, 255, 0.03);
+    color: #C7C7C7;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 6px 13px;
+    font-size: 0.74rem;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+  }
+  .pill:hover {
+    background: rgba(56, 189, 248, 0.12);
+    color: #38BDF8;
+    border-color: #38BDF8;
+  }
+  .chat-input-form {
+    display: flex;
+    padding: 14px 20px;
+    gap: 10px;
+    background: var(--bg-panel);
+    border-top: 1px solid var(--line);
+  }
+  .chat-input-form input {
+    flex: 1;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 10px 14px;
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 0.94rem;
+    outline: none;
+    transition: border-color 0.2s ease;
+  }
+  .chat-input-form input::placeholder {
+    color: var(--text-muted);
+  }
+  .chat-input-form input:focus {
+    border-color: #38BDF8;
+  }
+  .chat-input-form button {
+    background: #38BDF8;
+    color: #1A1A1A;
+    border: 1px solid #38BDF8;
+    border-radius: 6px;
+    padding: 0 20px;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+  }
+  .chat-input-form button:hover:not(:disabled) {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+  .chat-input-form button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+</style>
+
+<script>
+  const WORKER_URL = "https://portfolio-ai.chooladevapiyasiri.workers.dev";
+
+  const chatMessages = document.getElementById("chatMessages");
+  const chatForm = document.getElementById("chatForm");
+  const userInput = document.getElementById("userInput");
+  const sendBtn = document.getElementById("sendBtn");
+
+  // Keeps conversation history for follow-up questions
+  let conversationHistory = [];
+
+  function appendMessage(text, isUser) {
+    const msgDiv = document.createElement("div");
+    msgDiv.className = `message ${isUser ? "user-message" : "bot-message"}`;
+    msgDiv.textContent = text;
+    chatMessages.appendChild(msgDiv);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+    return msgDiv;
+  }
+
+  async function sendMessage(text) {
+    if (!text.trim()) return;
+
+    appendMessage(text, true);
+    conversationHistory.push({ role: "user", content: text });
+    userInput.value = "";
+    sendBtn.disabled = true;
+
+    const loadingDiv = appendMessage("Thinking...", false);
+
+    try {
+      const response = await fetch(WORKER_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ messages: conversationHistory }),
+      });
+
+      const data = await response.json();
+      const reply = data.reply || "Sorry, something went wrong.";
+      loadingDiv.textContent = reply;
+      conversationHistory.push({ role: "assistant", content: reply });
+    } catch (err) {
+      loadingDiv.textContent = "Network error. Please verify the Cloudflare Worker URL.";
+    } finally {
+      sendBtn.disabled = false;
+      userInput.focus();
+    }
+  }
+
+  function sendPreset(question) {
+    sendMessage(question);
+  }
+
+  chatForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    sendMessage(userInput.value);
+  });
+</script>
+
+</body>
+</html>
