@@ -167,21 +167,6 @@ p{ margin: 0 0 1em 0; max-width: 100%; color: #C7C7C7; font-size: 1.1rem;}
 .kpi .label{ font-size: .82rem; color: var(--text-muted); }
 
 /* =========================================================
-   Chatbot Page   
-   ========================================================= */
-
-.message {
-  max-width: 82%;
-  padding: 12px 16px;
-  border-radius: 8px;
-  font-family: var(--font-body);
-  line-height: 1.55;
-  font-size: 0.94rem;
-  text-align: left;
-  white-space: pre-wrap;
-}
-
-/* =========================================================
    Home Page — Left-Aligned Editorial Hero (Aligned with site)
    ========================================================= */
 /* Ambient data-network canvas on Home page */
