@@ -23,9 +23,9 @@
     "title": "Pizza Sales & Revenue Intelligence",
     "slug": "pizza-sales",
     "url": "projects/pizza-sales.html",
-    "tools": ["SQL", "T-SQL", "SQL Server", "SSIS", "Power BI", "DAX", "Figma"],
-    "summary": "Foundational SQL Server data warehouse and SSIS ETL pipeline tracking operational performance and calculating granular order-level recipe food costs (COGS) and shift labor margins for a multi-location restaurant business.",
-    "pipeline": "Built an automated Microsoft SSIS workflow ingesting raw sales, warehouse stock, recipe, and staff shift Excel files into a strict 3NF SQL Server warehouse with 10 normalized tables, implementing 4 database-layer analytical views using minute-level DATEDIFF shift logic and gram-weight recipe formulas for Power BI.",
+    "tools": ["SQL", "T-SQL", "SQL Server", "Power BI", "DAX", "Figma"],
+    "summary": "Foundational SQL Server data warehouse and ETL pipeline tracking operational performance and calculating granular order-level recipe food costs (COGS) and shift labor margins for a multi-location restaurant business.",
+    "pipeline": "Built an automated workflow ingesting raw sales, warehouse stock, recipe, and staff shift Excel files into a strict 3NF SQL Server warehouse with 10 normalized tables, implementing 4 database-layer analytical views using minute-level DATEDIFF shift logic and gram-weight recipe formulas for Power BI.",
     "analysis": "Evaluated order-level unit economics, delivery vs. pickup channel splits, hourly demand peaks, standardized ingredient depletion, role-based shift labor expenses, and borough-level repeat customer revenue.",
     "outcomes": "Tracked $152,427 in total revenue across 1,135 orders and $129,333 in net profit (60% delivery vs. 40% pickup); itemized $6,292 in recipe costs across 42 ingredients while flagging 6 low-stock items (including Shrimps at 2.40% remaining), and tracked $16,802 in labor across 992 hours ($16.94/hr avg, with delivery riders accounting for 50% of hours and $7,192 in wages)."
   },
