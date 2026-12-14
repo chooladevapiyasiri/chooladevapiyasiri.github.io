@@ -58,7 +58,101 @@
         </svg>
       </a>
     </header>
-    
+
+<!-- Full-page horizontal separator line -->
+    <div class="home-section-divider"></div>
+
+<!-- Impact & Core Stack Bar (3 Cards) -->
+    <section class="home-impact-section" aria-label="Core stack, education, and location">
+      <div class="home-impact-grid">
+        <div class="home-impact-card">
+          <span class="impact-label">CORE STACK</span>
+          <div class="impact-value">SQL &middot; Power BI &middot; Python &middot; Tableau</div>
+          <span class="impact-sub">End-to-end BI, warehousing &amp; analytics</span>
+        </div>
+
+        <div class="home-impact-card">
+          <span class="impact-label">EDUCATION</span>
+          <div class="impact-value">BSc Data Science + MSc Big Data Analytics</div>
+          <span class="impact-sub">Coventry University, UK &middot; Robert Gordon University, UK</span>
+        </div>
+
+        <div class="home-impact-card">
+          <span class="impact-label">BASED IN</span>
+          <div class="impact-value">Colombo, Sri Lanka</div>
+          <span class="impact-sub">Open to global &amp; remote opportunities</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Selected Work Section (3 Cards) -->
+    <section class="home-selected-section" aria-labelledby="selected-work-heading">
+      <div class="selected-work-header">
+        <div class="selected-work-title-group">
+          <h2 id="selected-work-heading">SELECTED WORK</h2>
+        </div>
+        <a href="portfolio.html" class="all-projects-link">
+          <span>ALL PROJECTS</span>
+          <span aria-hidden="true">&#8599;</span>
+        </a>
+      </div>
+
+      <div class="portfolio-grid">
+        <!-- Project 1: Instacart -->
+        <article class="proj-card" onclick="window.location.href='projects/instacart-market-basket.html'">
+          <div class="proj-card-img">
+            <img src="projects/assets/instacart_market_basket/1.png" alt="Instacart Market Basket & Customer Retention Analytics" loading="lazy">
+          </div>
+          <div class="proj-card-content">
+            <div class="proj-tags">
+              <span class="tag">SQL</span>
+              <span class="tag">POWER BI</span>
+              <span class="tag">FIGMA</span>
+              <span class="tag">VEGA</span>
+            </div>
+            <h3>Instacart Market Basket &amp; Customer Retention Analytics</h3>
+            <p>End-to-end SQL Server data warehouse and 5-page Power BI suite analyzing 3.42M grocery orders across 206,209 users for product affinity lift, reorder streaks, and RFM segmentation.</p>
+            <a href="projects/instacart-market-basket.html" class="view">View case study &rarr;</a>
+          </div>
+        </article>
+
+        <!-- Project 2: Pizza Sales -->
+        <article class="proj-card" onclick="window.location.href='projects/pizza-sales.html'">
+          <div class="proj-card-img">
+            <img src="projects/assets/pizza_sales/pizza_sales.jpeg" alt="Pizza Sales & Revenue Intelligence" loading="lazy">
+          </div>
+          <div class="proj-card-content">
+            <div class="proj-tags">
+              <span class="tag">SQL</span>
+              <span class="tag">POWER BI</span>
+              <span class="tag">FIGMA</span>
+            </div>
+            <h3>Pizza Sales &amp; Revenue Intelligence</h3>
+            <p>Normalized 3NF SQL Server warehouse and automated ETL pipeline tracking multi-location revenue, granular recipe COGS, real-time stock depletion, and shift labor margins.</p>
+            <a href="projects/pizza-sales.html" class="view">View case study &rarr;</a>
+          </div>
+        </article>
+
+        <!-- Project 3: Sri Lanka Climate Analytics -->
+        <article class="proj-card" onclick="window.location.href='projects/climate-analytics.html'">
+          <div class="proj-card-img">
+            <img src="projects/assets/climate_analytics/bdp weather.jpeg" alt="Sri Lanka Climate Analytics & Agricultural Risk Insights" loading="lazy">
+          </div>
+          <div class="proj-card-content">
+            <div class="proj-tags">
+              <span class="tag">PYTHON (PYSPARK)</span>
+              <span class="tag">SQL (HIVEQL)</span>
+              <span class="tag">TABLEAU</span>
+              <span class="tag">APACHE SPARK</span>
+            </div>
+            <h3>Sri Lanka Climate Analytics &amp; Agricultural Risk Insights</h3>
+            <p>Distributed Hadoop, Hive, and Apache Spark MLlib pipeline processing 14+ years of daily weather records across 25 districts to forecast low-evapotranspiration agricultural windows.</p>
+            <a href="projects/climate-analytics.html" class="view">View case study &rarr;</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
     <!-- Full-page horizontal separator line -->
     <div class="home-divider"></div>
 
