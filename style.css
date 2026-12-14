@@ -476,6 +476,162 @@ body:not(.home) a.brand:hover {
 }
 
 /* =========================================================
+   Home Page — Impact & Core Stack Bar + Selected Work
+   ========================================================= */
+
+/* Space between View Portfolio CTA button and the 3-card Impact bar */
+.home-hero-editorial {
+  margin-bottom: 96px !important;
+}
+
+/* Space between the 3-card Impact bar and SELECTED WORK */
+.home-impact-section {
+  padding: 0 0 96px 0;
+  border-bottom: none;
+  margin-bottom: 0;
+}
+
+.home-impact-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background-color: var(--bg-panel);
+  overflow: hidden;
+}
+
+.home-impact-card {
+  padding: 24px 28px;
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  transition: background-color 0.2s ease;
+}
+
+.home-impact-card:last-child {
+  border-right: none;
+}
+
+.home-impact-card:hover {
+  background-color: rgba(255, 255, 255, 0.02);
+}
+
+.impact-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.impact-value {
+  font-family: var(--font-body);
+  font-size: 1.08rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: #F8FAFC;
+}
+
+.impact-sub {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+/* Selected Work Section on Home Page */
+.home-selected-section {
+  padding: 0 0 56px 0;
+  border-bottom: none;
+}
+
+.selected-work-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 44px;
+  flex-wrap: wrap;
+}
+
+.selected-work-title-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.selected-work-title-group h2 {
+  font-family: var(--font-body);
+  font-size: clamp(1.15rem, 1.6vw, 1.35rem);
+  font-weight: 600;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: #F8FAFC;
+  margin: 0;
+}
+
+.all-projects-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  padding-bottom: 5px;
+  border-bottom: 1px solid var(--line);
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.all-projects-link:hover {
+  color: #38BDF8;
+  border-bottom-color: #38BDF8;
+}
+
+.home-selected-section .portfolio-grid {
+  margin-top: 0;
+}
+
+.home .home-divider {
+  margin-top: 24px;
+}
+
+/* Keep exact 80px space above the full-page divider below the hero CTA */
+.home-hero-editorial {
+  margin-bottom: 0 !important;
+}
+
+.home-section-divider {
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100vw;
+  height: 1px;
+  background-color: var(--line);
+  margin-top: 80px;
+  margin-bottom: 56px;
+}
+
+/* Responsive stacking for Impact Bar on smaller screens */
+@media (max-width: 900px) {
+  .home-impact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .home-impact-card {
+    border-right: none;
+    border-bottom: 1px solid var(--line);
+    padding: 20px 22px;
+  }
+
+  .home-impact-card:last-child {
+    border-bottom: none;
+  }
+}
+
+/* =========================================================
    Section rhythm
    ========================================================= */
 
