@@ -49,7 +49,7 @@
       </div>
 
       <div class="link-row">
-        <a href="https://app.powerbi.com/view?r=eyJrIjoiYjJhMmU5YTktZjUyMS00MmI5LTg2MDktMDcyNGM2OTA0ZDlkIiwidCI6IjUxYTBhNjljLTBlNGYtNGIzZC1iNjQyLTEyZTAxMzE5ODYzNSIsImMiOjh9" class="btn" target="_blank" rel="noopener">Launch Live Power BI Dashboard</a>
+        <a href="https://app.powerbi.com/view?r=eyJrIjoiYmJiMzQ1Y2UtNTI3Ny00NWUxLWE2MzktYzdmYzMwODlkODJkIiwidCI6IjZlMGNkZWVjLWQ4NWItNGQyOC04NWQwLTkxODBhMzBmNmI5MCIsImMiOjEwfQ%3D%3D" class="btn" target="_blank" rel="noopener">Launch Live Power BI Dashboard</a>
       </div>
     </header>
 
@@ -74,8 +74,8 @@
         <!-- 1. The Problem -->
         <section id="the-problem" class="cs-editorial-section">
           <h2>The Problem</h2>
-          <p>Creator-led merchandise launches generate rapid, multi-channel order volume across global markets, yet top-line sales summaries often mask margin erosion from international shipping drag and product-level quality issues.</p>
-          <p>The goal was to build a cohesive Power BI analytics workspace uniting product revenue, regional fulfillment costs, post-purchase review ratings, and buyer demographics—giving operators clear visibility into what drives profitable growth versus customer churn.</p>
+          <p>Creator-led merchandise launches generate high order volumes across global markets, but overall sales figures can hide problems with profit margins, international shipping costs, and product quality. This makes it difficult to identify top-selling products, understand regional shipping costs, spot poorly rated items, and understand customer demographics.</p>
+          <p>The goal was to build a Power BI analytics workspace combining product revenue, shipping costs, customer ratings, and buyer demographics, providing a clearer view of what drives profitable sales and where customer satisfaction may be at risk.</p>
 
           <!-- 3-Column KPI Stat Grid -->
           <div class="cs-stat-grid">
@@ -84,12 +84,12 @@
               <span class="cs-stat-label">ANALYTICAL VIEWS</span>
             </div>
             <div class="cs-stat-box">
-              <span class="cs-stat-num">360&deg;</span>
-              <span class="cs-stat-label">ORDER &amp; REVIEW SCOPE</span>
+              <span class="cs-stat-num">$856.5K</span>
+              <span class="cs-stat-label">TOTAL REVENUE ANALYZED</span>
             </div>
             <div class="cs-stat-box">
-              <span class="cs-stat-num">DAX</span>
-              <span class="cs-stat-label">DYNAMIC KPI MODELING</span>
+              <span class="cs-stat-num">7,394</span>
+              <span class="cs-stat-label">ORDERS & BUYERS MODELED</span>
             </div>
           </div>
         </section>
@@ -97,188 +97,69 @@
         <!-- 2. The Approach -->
         <section id="the-approach" class="cs-editorial-section">
           <h2>The Approach</h2>
-          <p>E-commerce order logs, shipping records, customer profiles, and post-purchase reviews were transformed in Power Query and modeled into three focused Power BI reporting views:</p>
+          <p>E-commerce order records, shipping data, customer profiles, and post-purchase reviews were cleaned and transformed using Power Query, then organized into three Power BI reporting views. Key DAX measures were developed to track gross sales, international shipping costs, average order value, and product ratings. Product revenue rankings were combined with customer review ratings to identify high-selling products with declining customer satisfaction. To measure revenue at risk, 1- and 2-star reviews were linked to their associated sales value, with SKUs exceeding a 25% low-rating threshold flagged for further investigation. This helps product teams identify where quality or fulfillment issues could affect revenue. Buyer demographics, including age groups, gender, and regional demand, were also analyzed to identify key customer segments and support more targeted marketing decisions.</p>
 
-          <ul class="cs-bullet-list">
-            <li><strong>Power Query Data Preparation</strong> — standardized SKU categories, parsed order timestamps, normalized geographic shipping regions, and aligned customer review ratings with order transactions.</li>
-            <li><strong>Commercial &amp; Logistics DAX Measures</strong> — engineered KPIs tracking gross sales, international shipping cost drag, average order value, and category-level rating distributions.</li>
-            <li><strong>Sentiment &amp; Quality Isolation</strong> — paired product revenue rankings with customer review sentiment so high-volume items with declining ratings are flagged early.</li>
-            <li><strong>Audience Demographic Profiling</strong> — segmented buyer age brackets, gender splits, and regional demand to align paid social targeting with proven buyer cohorts.</li>
-          </ul>
-
-          <!-- Pipeline Diagram -->
-          <div class="pipeline-wrapper" style="margin-top: 32px;">
-            <div class="pipeline-container">
-              <div class="pipeline-step">
-                <div class="step-badge">01</div>
-                <div class="step-card">
-                  <div class="step-title">E-Commerce Store Logs</div>
-                  <p class="step-desc">Merchandise orders, shipping charges, customer profiles, and product reviews</p>
-                </div>
-              </div>
-              <div class="pipeline-arrow">&darr;</div>
-              <div class="pipeline-step">
-                <div class="step-badge">02</div>
-                <div class="step-card">
-                  <div class="step-title">Power Query Cleaning</div>
-                  <p class="step-desc">SKU normalization, regional grouping, and review-to-product relational alignment</p>
-                  <span class="step-tag">ETL &amp; Data Hygiene</span>
-                </div>
-              </div>
-              <div class="pipeline-arrow">&darr;</div>
-              <div class="pipeline-step">
-                <div class="step-badge">03</div>
-                <div class="step-card">
-                  <div class="step-title">Semantic Model &amp; DAX</div>
-                  <p class="step-desc">Revenue, shipping cost ratio, review sentiment, and demographic segmentation logic</p>
-                  <span class="step-tag">Analytical Modeling</span>
-                </div>
-              </div>
-              <div class="pipeline-arrow">&darr;</div>
-              <div class="pipeline-step">
-                <div class="step-badge">04</div>
-                <div class="step-card">
-                  <div class="step-title">3-View Executive Dashboard</div>
-                  <p class="step-desc">Interactive Power BI views covering Sales Overview, Sentiment, and Demographics</p>
-                </div>
-              </div>
-            </div>
-          </div>
-          <p class="figcaption">Figure 1: End-to-end e-commerce data preparation, DAX modeling, and Power BI architecture.</p>
-        </section>
-
-        <!-- 3. Key Decisions -->
-        <section id="key-decisions" class="cs-editorial-section">
-          <h2>Key Decisions</h2>
-
-          <div class="cs-accordion">
-            <details class="cs-accordion-item" open>
-              <summary>
-                <span class="acc-num">01</span>
-                <span class="acc-title">Separating Commercial Operations from Sentiment &amp; Audience Views</span>
-                <span class="acc-icon">+</span>
-              </summary>
-              <div class="acc-body">
-                <p>Organizing the report into Sales Performance, Ratings &amp; Sentiment, and Customer Demographics allows merchandising, customer experience, and marketing stakeholders to inspect their core metrics without visual clutter.</p>
-              </div>
-            </details>
-
-            <details class="cs-accordion-item">
-              <summary>
-                <span class="acc-num">02</span>
-                <span class="acc-title">Evaluating Shipping Cost Drag Alongside Regional Revenue</span>
-                <span class="acc-icon">+</span>
-              </summary>
-              <div class="acc-body">
-                <p>Displaying international shipping expenses directly alongside country-level order volume highlights markets where high delivery fees compress net margin and justify localized fulfillment hubs.</p>
-              </div>
-            </details>
-
-            <details class="cs-accordion-item">
-              <summary>
-                <span class="acc-num">03</span>
-                <span class="acc-title">Cross-Filtering Product Revenue with Review Sentiment</span>
-                <span class="acc-icon">+</span>
-              </summary>
-              <div class="acc-body">
-                <p>Linking SKU sales performance to customer star ratings prevents top-selling items from masking sizing or material defects that could trigger refunds or brand erosion.</p>
-              </div>
-            </details>
-          </div>
-        </section>
+               </section>
 
         <!-- 4. The Outcome -->
         <section id="the-outcome" class="cs-editorial-section">
           <h2>The Outcome</h2>
-          <p>The finished Power BI workspace gives e-commerce operators an actionable view of product profitability, international fulfillment economics, post-purchase sentiment, and buyer demographics across three interconnected analytical views.</p>
-
-          <!-- Report Architecture Summary Table -->
-          <div class="summary-box" style="padding: 0; overflow: hidden; margin: 28px 0;">
-            <table style="width: 100%; border-collapse: collapse; font-size: 0.92rem; text-align: left;">
-              <thead>
-                <tr style="border-bottom: 1px solid var(--line); background: rgba(255,255,255,0.03);">
-                  <th style="padding: 14px 18px; font-family: var(--font-mono); color: var(--text-muted);">Dashboard View</th>
-                  <th style="padding: 14px 18px; font-family: var(--font-mono); color: var(--text-muted);">Analytical Focus</th>
-                  <th style="padding: 14px 18px; font-family: var(--font-mono); color: var(--text-muted);">Business Impact</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr style="border-bottom: 1px solid var(--line);">
-                  <td style="padding: 14px 18px; font-weight: 600; color: #38BDF8;">Sales Performance Hub</td>
-                  <td style="padding: 14px 18px;">Category Revenue, Geography &amp; Shipping Costs</td>
-                  <td style="padding: 14px 18px;">Identifies Top SKUs &amp; Fulfillment Cost Drag</td>
-                </tr>
-                <tr style="border-bottom: 1px solid var(--line);">
-                  <td style="padding: 14px 18px; font-weight: 600; color: #38BDF8;">Ratings &amp; Sentiment</td>
-                  <td style="padding: 14px 18px;">Product Star Ratings &amp; Review Breakdowns</td>
-                  <td style="padding: 14px 18px;">Isolates Low-Rated Items for Quality Control</td>
-                </tr>
-                <tr>
-                  <td style="padding: 14px 18px; font-weight: 600; color: #38BDF8;">Customer Demographics</td>
-                  <td style="padding: 14px 18px;">Buyer Age, Gender &amp; Regional Distribution</td>
-                  <td style="padding: 14px 18px;">Guides Targeted Social Ad Campaigns</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          <!-- Bottom Editorial Takeaway Callout -->
-          <blockquote class="cs-takeaway-quote">
-            Connecting top-line merchandise sales with shipping economics, customer ratings, and buyer demographics turns raw store logs into a complete commercial feedback loop.
-          </blockquote>
-        </section>
-
+          <p>The three-page Power BI dashboard provides a clear view of overall business performance, product quality, and customer buying behaviour. The Overview page allows management to monitor $856,462 in total revenue across 7,394 orders, with 12,334 units sold, a $115.83 average order value (AOV), and an average shipping cost of $14.63. It also tracks monthly sales trends and compares domestic and international demand. The Reviews & Ratings page examines customer satisfaction, showing an overall rating of 3.50/5.00, below the 4.0 target. The NPS sentiment breakdown shows 59.9% Promoters (4–5★), 15.1% Passives (3★), and 25.0% Detractors (1–2★). By linking low ratings to sales value, the dashboard identifies $214,176 in Revenue at Risk and flags five SKUs exceeding the 25% low-rating threshold. Review phrase analysis also highlights positive feedback on product design and fast delivery, alongside complaints about unmet service expectations.</p>
+          <p>The Customer Analysis page provides marketing and merchandising teams with demographic and purchasing insights across 7,394 customers. The population pyramid shows a predominantly male customer base, with an average buyer age of 26.5 years and an average basket size of 1.67 units. Revenue analysis identifies the 20–25 age group as the strongest customer segment, while gender-based spending comparisons highlight differences in purchasing patterns across product categories.</p>
+</section>
+   
         <!-- 5. Visual Artifacts -->
-        <section id="visual-artifacts" class="cs-editorial-section">
-          <h2>Visual Artifacts</h2>
-          <p>Click any page image below to launch the live interactive Power BI dashboard.</p>
 
-          <div class="dashboard-gallery-vertical">
-            
-            <!-- Page 1: Overview Hub -->
-            <figure class="artifact-card" style="margin: 0;">
-              <div class="artifact-card-header">
-                <span class="artifact-label">View 01 &middot; Sales Performance Overview Hub</span>
-                <span class="artifact-badge">Power BI</span>
-              </div>
-              <a href="https://app.powerbi.com/view?r=eyJrIjoiMGUwNmU5NDktYmZmMC00NWFmLTgyMDktNmUzMzRiMWQ5ZDBiIiwidCI6IjUxYTBhNjljLTBlNGYtNGIzZC1iNjQyLTEyZTAxMzE5ODYzNSIsImMiOjh9" target="_blank" rel="noopener" class="dash-card-large" style="border: none; border-radius: 0;">
-                <img src="assets/merchandise_sales dashboard/1.png" alt="Sales Performance Overview Hub - Interactive Power BI Dashboard" class="dash-card-large-img" loading="lazy">
-              </a>
-              <figcaption class="artifact-caption">
-                <strong>Commercial Overview:</strong> Tracks category revenue, geographic order distribution, and international shipping cost drag.
-              </figcaption>
-            </figure>
+<section id="visual-artifacts" class="cs-editorial-section">
+  <h2>Visual Artifacts</h2>
+  <p>Click any page image below to launch the live interactive Power BI dashboard.</p>
 
-            <!-- Page 2: Ratings & Review Sentiment -->
-            <figure class="artifact-card" style="margin: 0;">
-              <div class="artifact-card-header">
-                <span class="artifact-label">View 02 &middot; Ratings &amp; Review Sentiment</span>
-                <span class="artifact-badge">Power BI</span>
-              </div>
-              <a href="https://app.powerbi.com/view?r=eyJrIjoiMGUwNmU5NDktYmZmMC00NWFmLTgyMDktNmUzMzRiMWQ5ZDBiIiwidCI6IjUxYTBhNjljLTBlNGYtNGIzZC1iNjQyLTEyZTAxMzE5ODYzNSIsImMiOjh9" target="_blank" rel="noopener" class="dash-card-large" style="border: none; border-radius: 0;">
-                <img src="assets/merchandise_sales dashboard/2.png" alt="Ratings and Sentiment Analysis - Interactive Power BI Dashboard" class="dash-card-large-img" loading="lazy">
-              </a>
-              <figcaption class="artifact-caption">
-                <strong>Product Quality Intelligence:</strong> Evaluates customer review ratings across SKUs to pinpoint items requiring quality control.
-              </figcaption>
-            </figure>
+  <div class="dashboard-gallery-vertical">
+    
+    <!-- Page 1: Overview -->
+    <figure class="artifact-card" style="margin: 0;">
+      <div class="artifact-card-header">
+        <span class="artifact-label">View 01 &middot; Overview</span>
+        <span class="artifact-badge">Power BI</span>
+      </div>
+      <a href="https://app.powerbi.com/view?r=eyJrIjoiYmJiMzQ1Y2UtNTI3Ny00NWUxLWE2MzktYzdmYzMwODlkODJkIiwidCI6IjZlMGNkZWVjLWQ4NWItNGQyOC04NWQwLTkxODBhMzBmNmI5MCIsImMiOjEwfQ%3D%3D" target="_blank" rel="noopener" class="dash-card-large" style="border: none; border-radius: 0;">
+        <img src="assets/merchandise_sales dashboard/1.png" alt="Merchandise Sales Analysis Overview - Interactive Power BI Dashboard" class="dash-card-large-img" loading="lazy">
+      </a>
+      <figcaption class="artifact-caption">
+        <strong>Overview:</strong> Tracks total revenue across orders, monthly rolling trends against the IQR normal range, global shipping footprint, SKU performance, and domestic vs. international unit price distributions.
+      </figcaption>
+    </figure>
 
-            <!-- Page 3: Customer Demographics -->
-            <figure class="artifact-card" style="margin: 0;">
-              <div class="artifact-card-header">
-                <span class="artifact-label">View 03 &middot; Customer Demographics Profile</span>
-                <span class="artifact-badge">Power BI</span>
-              </div>
-              <a href="https://app.powerbi.com/view?r=eyJrIjoiMGUwNmU5NDktYmZmMC00NWFmLTgyMDktNmUzMzRiMWQ5ZDBiIiwidCI6IjUxYTBhNjljLTBlNGYtNGIzZC1iNjQyLTEyZTAxMzE5ODYzNSIsImMiOjh9" target="_blank" rel="noopener" class="dash-card-large" style="border: none; border-radius: 0;">
-                <img src="assets/merchandise_sales dashboard/3.png" alt="Customer Demographics Profile - Interactive Power BI Dashboard" class="dash-card-large-img" loading="lazy">
-              </a>
-              <figcaption class="artifact-caption">
-                <strong>Audience Segmentation:</strong> Maps buyer age, gender, and regional concentration to inform targeted marketing campaigns.
-              </figcaption>
-            </figure>
+    <!-- Page 2: Reviews & Ratings -->
+    <figure class="artifact-card" style="margin: 0;">
+      <div class="artifact-card-header">
+        <span class="artifact-label">View 02 &middot; Reviews &amp; Ratings</span>
+        <span class="artifact-badge">Power BI</span>
+      </div>
+      <a href="https://app.powerbi.com/view?r=eyJrIjoiYmJiMzQ1Y2UtNTI3Ny00NWUxLWE2MzktYzdmYzMwODlkODJkIiwidCI6IjZlMGNkZWVjLWQ4NWItNGQyOC04NWQwLTkxODBhMzBmNmI5MCIsImMiOjEwfQ%3D%3D" target="_blank" rel="noopener" class="dash-card-large" style="border: none; border-radius: 0;">
+        <img src="assets/merchandise_sales dashboard/2.png" alt="Merchandise Sales Analysis Reviews and Ratings - Interactive Power BI Dashboard" class="dash-card-large-img" loading="lazy">
+      </a>
+      <figcaption class="artifact-caption">
+        <strong>Reviews &amp; Ratings:</strong> Evaluates the 3.50 / 5.00 overall rating against a 4.0 target, NPS sentiment mix 1&#9733;&ndash;5&#9733; divergence, SKU low-rating alerts (&gt;25% threshold), and a thematic review phrase frequency matrix across Quality, Delivery, Service, and Price.
+      </figcaption>
+    </figure>
 
-          </div>
-        </section>
+    <!-- Page 3: Customer Analysis -->
+    <figure class="artifact-card" style="margin: 0;">
+      <div class="artifact-card-header">
+        <span class="artifact-label">View 03 &middot; Customer Analysis</span>
+        <span class="artifact-badge">Power BI</span>
+      </div>
+      <a href="https://app.powerbi.com/view?r=eyJrIjoiYmJiMzQ1Y2UtNTI3Ny00NWUxLWE2MzktYzdmYzMwODlkODJkIiwidCI6IjZlMGNkZWVjLWQ4NWItNGQyOC04NWQwLTkxODBhMzBmNmI5MCIsImMiOjEwfQ%3D%3D" target="_blank" rel="noopener" class="dash-card-large" style="border: none; border-radius: 0;">
+        <img src="assets/merchandise_sales dashboard/3.png" alt="Merchandise Sales Analysis Customer Analysis - Interactive Power BI Dashboard" class="dash-card-large-img" loading="lazy">
+      </a>
+      <figcaption class="artifact-caption">
+        <strong>Customer Analysis:</strong> Profiles buyers via an Age &times; Gender population pyramid, SKU-level gender AOV gap dumbbell plots, and a Product &times; Age Group revenue affinity heatmap highlighting peak spend in the 20&ndash;25 cohort.
+      </figcaption>
+    </figure>
+
+  </div>
+</section>
 
       </main>
     </div>
@@ -292,7 +173,6 @@
       <a href="mailto:chooladeva.lp@gmail.com">EMAIL</a>
       <a href="https://github.com/chooladevapiyasiri" target="_blank" rel="noopener">GITHUB</a>
       <a href="../contact.html">CONTACT</a>
-      <a href="../chatbot.html">ASK PORTFOLIO</a>
     </div> 
 
     <!-- Content-width horizontal line below social row -->
