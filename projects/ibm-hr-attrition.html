@@ -44,10 +44,8 @@
               <span class="tag">SQL</span>
               <span class="tag">POWER BI</span>
               <span class="tag">FIGMA</span>
-              <span class="tag">VEGA</span>
               <span class="tag">DATA WAREHOUSING & SCHEMA DESIGN</span>
               <span class="tag">ETL & DATA PIPELINES</span>
-              <span class="tag">DATA VISUALIZATION</span>
               <span class="tag">DATA STORYTELLING</span>
       </div>
 
@@ -78,7 +76,7 @@
         <!-- 1. The Problem -->
         <section id="the-problem" class="cs-editorial-section">
           <h2>The Problem</h2>
-          <p>Human Resources and leadership teams often rely on high-level headcount summaries that mask where and why talent is leaving. Without segmenting attrition across career stages, comparing salaries against internal peer bands, or tracking promotion stagnation, organizations struggle to intervene before high-performing or underpaid employees resign.</p>
+          <p>High employee turnover is expensive and disruptive, yet HR teams often struggle to pinpoint why people leave, whether pay is fair across roles, and who is getting stuck without career progression. Without segmenting attrition across career stages, comparing salaries against internal peer bands, or tracking promotion stagnation, organizations struggle to intervene before high-performing or underpaid employees resign.</p>
           <p>Using the IBM HR Analytics Employee Attrition &amp; Performance dataset (1,470 employee records across 35 attributes), the goal was to build a reproducible SQL Server analytics layer and interactive Power BI dashboard capable of isolating attrition hotspots by department and tenure, auditing compensation equity, and measuring promotion velocity.</p>
 
           <!-- 3-Column KPI Stat Grid -->
@@ -105,7 +103,7 @@
 
           <ul class="cs-bullet-list">
             <li><strong>Schema Design &amp; Data Validation:</strong> Created the <code>HR_Analytics</code> database with strict data-type constraints (<code>TINYINT</code>, <code>INT</code>, <code>VARCHAR</code>) and ran baseline null checks across critical fields (<code>Department</code>, <code>MonthlyIncome</code>, <code>YearsAtCompany</code>).</li>
-            <li><strong>Tenure Cohort Staging &amp; Pivot Aggregation:</strong> Segmented employees into four career cohorts—<code>0-2 yrs (New Hire)</code>, <code>3-5 yrs (Early Career)</code>, <code>6-10 yrs (Established)</code>, and <code>11+ yrs (Veteran)</code>—using CTEs and pivot-style conditional aggregation (<code>CASE</code> inside <code>SUM</code>) to compare attrition across departments.</li>
+            <li><strong>Tenure Cohort Staging &amp; Pivot Aggregation:</strong> Segmented employees into four career cohorts: <code>0-2 yrs (New Hire)</code>, <code>3-5 yrs (Early Career)</code>, <code>6-10 yrs (Established)</code>, and <code>11+ yrs (Veteran)</code> using CTEs and pivot-style conditional aggregation (<code>CASE</code> inside <code>SUM</code>) to compare attrition across departments.</li>
             <li><strong>Window-Function Compensation Equity:</strong> Evaluated each employee's monthly income against peers in the same department, job role, and job level using <code>AVG() OVER</code>, <code>PERCENTILE_CONT(0.5)</code>, and <code>PERCENT_RANK()</code>, flagging outliers outside a &plusmn;15% pay band alongside role-level gender pay gaps.</li>
             <li><strong>Promotion Velocity &amp; BI Reporting Views:</strong> Combined CTEs with <code>RANK() OVER</code> to benchmark individual promotion pace (<code>YearsPerJobLevel</code>) and stagnation against departmental averages, publishing five modular SQL views directly to Power BI.</li>
           </ul>
@@ -204,8 +202,8 @@ VsDeptBench    = YearsSinceLastPromotion - AVG(YearsSinceLastPromotion) OVER (PA
         <!-- 4. The Outcome -->
         <section id="the-outcome" class="cs-editorial-section">
           <h2>The Outcome</h2>
-          <p>The SQL analytics layer and Power BI dashboard translate raw employee records into targeted retention diagnostics across four core people-analytics dimensions. The Attrition &amp; Tenure overview highlights an overall attrition rate of 16.1% (237 departures out of 1,470 employees), pinpointing elevated turnover among <code>0–2 yr</code> new hires and Sales / Laboratory roles—particularly where overtime intersects with lower job satisfaction.</p>
-          <p>The Compensation Equity &amp; Pay Gap views benchmark every employee against their exact role-and-level peer group, flagging employees falling below the 85% peer salary threshold and quantifying role-level male-vs.-female pay variances. Meanwhile, the Promotion Velocity view ranks departmental stagnation (<code>StagnationRankInDept</code>), surfacing long-tenured employees whose years since last promotion significantly exceed their department average.</p>
+          <p>The SQL analytics layer and Power BI dashboard translate raw employee records into targeted retention diagnostics across four core people-analytics dimensions. The Attrition & Tenure overview highlights an overall attrition rate of 16.1% (237 departures out of 1,470 employees), pinpointing elevated turnover among 0–2 yr new hires and Sales/Laboratory roles, particularly where overtime intersects with lower job satisfaction. The Compensation Equity view reveals a $6,503 average monthly income, where 56.5% of staff fall within the ±15% pay band, 24.4% (359 employees) are underpaid below peer thresholds, and 19.1% (281 employees) sit above the band.</p>
+          <p>The Gender Pay Parity & Role Representation page compares 882 male (60.0%) and 588 female (40.0%) employees, showing a modest overall variance ($7,662 male vs. $7,496 female average, -4.8% net) while isolating Human Resources as the sole role exceeding a 10% disparity (-10.7%) alongside Research Director (+9.1%). Meanwhile, the Promotion Velocity highlights 263 stagnant employees (17.9% of the workforce) who have gone more than two years without advancement (averaging 2.2 years stagnant, peaking at 15.0 years), with Sales (2.4 yrs) and Research & Development (2.1 yrs) lagging departmental benchmarks.</p>
 
           <!-- Analytical Engine View Summary Table -->
           <div class="summary-box" style="padding: 0; overflow: hidden; margin: 28px 0;">
@@ -268,7 +266,7 @@ VsDeptBench    = YearsSinceLastPromotion - AVG(YearsSinceLastPromotion) OVER (PA
                 <img src="assets/ibm_hr_attrition/1.png" alt="IBM HR Workforce Analytics — Executive Overview and Attrition Risk" class="dash-card-large-img" loading="lazy">
               </a>
               <figcaption class="artifact-caption">
-                <strong>Executive Overview &amp; Attrition Risk:</strong> Tracks 1,470 total headcount, 237 departures (16.1% overall attrition), 7.0 yrs average tenure, and 2.2 yrs since promotion alongside tenure attrition curves, department &times; tenure risk heatmaps (peaking at 46.2% for HR new hires), and overtime impact across work-life balance tiers.
+                <strong>Executive Overview &amp; Attrition Risk:</strong> Tracks total headcount, departures, average tenure, and years since promotion alongside tenure attrition curves, department &times; tenure risk heatmaps, and overtime impact across work-life balance tiers.
               </figcaption>
             </figure>
 
@@ -282,7 +280,7 @@ VsDeptBench    = YearsSinceLastPromotion - AVG(YearsSinceLastPromotion) OVER (PA
                 <img src="assets/ibm_hr_attrition/2.png" alt="IBM HR Workforce Analytics — Compensation Equity and Pay Band Alignment" class="dash-card-large-img" loading="lazy">
               </a>
               <figcaption class="artifact-caption">
-                <strong>Compensation Equity &amp; Pay Band Alignment:</strong> Evaluates the $6,503 average monthly income across role-and-level peer boxplots, identifying 56.5% within peer band, 24.4% (359 employees) below the 85% threshold, and 19.1% (281 employees) above 115%, paired with a searchable employee peer-gap audit table.
+                <strong>Compensation Equity &amp; Pay Band Alignment:</strong> Evaluates the  average monthly income across role-and-level peer boxplots, identifying within peer band, below the 85% threshold, and above 115%, paired with a searchable employee peer-gap audit table.
               </figcaption>
             </figure>
 
@@ -296,7 +294,7 @@ VsDeptBench    = YearsSinceLastPromotion - AVG(YearsSinceLastPromotion) OVER (PA
                 <img src="assets/ibm_hr_attrition/3.png" alt="IBM HR Workforce Analytics — Gender Pay Parity and Role Representation" class="dash-card-large-img" loading="lazy">
               </a>
               <figcaption class="artifact-caption">
-                <strong>Gender Pay Parity &amp; Role Representation:</strong> Contrasts male ($7,662, 60.0% share) vs. female ($7,496, 40.0% share) average salaries (-4.8% net variance), breaking down departmental gender ratios and ranking role-level pay gap severity across parity (&plusmn;5%) and &gt;10% disparity thresholds.
+                <strong>Gender Pay Parity &amp; Role Representation:</strong> Compares male vs. female average salaries, breaking down departmental gender ratios and ranking role-level pay gap severity across parity and &gt;10% disparity thresholds.
               </figcaption>
             </figure>
 
@@ -310,7 +308,7 @@ VsDeptBench    = YearsSinceLastPromotion - AVG(YearsSinceLastPromotion) OVER (PA
                 <img src="assets/ibm_hr_attrition/4.png" alt="IBM HR Workforce Analytics — Promotion Velocity and Career Stagnation Risk" class="dash-card-large-img" loading="lazy">
               </a>
               <figcaption class="artifact-caption">
-                <strong>Promotion Velocity &amp; Career Stagnation Risk:</strong> Measures 2.2 average stagnant years, 3.5 years per job level, and 263 stagnant employees (&gt;2 yrs, 17.9% of workforce) via departmental velocity benchmarks, a tenure-vs.-lag scatter matrix, and a searchable retention flight-risk watchlist.
+                <strong>Promotion Velocity &amp; Career Stagnation Risk:</strong> Measures average stagnant years, years per job level, and stagnant employees via departmental velocity benchmarks, a tenure-vs.-lag scatter matrix, and a searchable retention flight-risk watchlist.
               </figcaption>
             </figure>
 
@@ -330,7 +328,6 @@ VsDeptBench    = YearsSinceLastPromotion - AVG(YearsSinceLastPromotion) OVER (PA
       <a href="mailto:chooladeva.lp@gmail.com">EMAIL</a>
       <a href="https://github.com/chooladevapiyasiri" target="_blank" rel="noopener">GITHUB</a>
       <a href="../contact.html">CONTACT</a>
-      <a href="../chatbot.html">ASK PORTFOLIO</a>
     </div> 
 
     <!-- Content-width horizontal line below social row -->
