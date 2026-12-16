@@ -78,7 +78,7 @@
         <!-- 1. The Problem -->
         <section id="the-problem" class="cs-editorial-section">
           <h2>Project Overview</h2>
-          <p>The project combines DevOps/MLOps infrastructure with business intelligence through a cloud-native microservices platform for a video game e-commerce store (Lugx Gaming). It integrates rolling KL divergence monitoring for environmental data with containerized services, automated zero-downtime Blue-Green deployments on Google Kubernetes Engine (GKE) using GitHub Actions, and real-time user telemetry tracking (clicks, scrolls, and session duration). User activity data is processed through ClickHouse and AWS S3 and connected to Power BI for executive reporting. This architecture combines automated deployments with high-performance analytics, enabling real-time customer engagement monitoring without affecting microservice response times.</p>
+          <p>The project combines DevOps/MLOps infrastructure with business intelligence through a cloud-native microservices platform for a video game e-commerce store (Lugx Gaming). It integrates rolling KL divergence monitoring for environmental data with containerized services, automated zero-downtime Blue-Green deployments on Google Kubernetes Engine (GKE) using GitHub Actions, and real-time user telemetry tracking (clicks, scrolls, and session duration). User activity data is ingested into ClickHouse for real-time OLAP querying and archived to AWS S3 as a decoupled data lake for downstream analytical consumption. This architecture combines automated deployments with high-performance analytics, enabling real-time customer engagement monitoring without affecting microservice response times.</p>
      
           <!-- 3-Column KPI Stat Grid -->
           <div class="cs-stat-grid">
@@ -135,9 +135,9 @@
               <div class="pipeline-step">
                 <div class="step-badge">04</div>
                 <div class="step-card">
-                  <div class="step-title">Data Lake &amp; BI Dashboards</div>
-                  <p class="step-desc">Exports event logs to Amazon S3 for long-term storage and connects Power BI for visual reporting</p>
-                  <span class="step-tag">AWS S3 + Power BI</span>
+                  <div class="step-title">Cloud Data Lake Storage</div>
+                  <p class="step-desc">Exports event logs to Amazon S3 for durable, decoupled storage and downstream querying</p>
+                  <span class="step-tag">AWS S3</span>
                 </div>
               </div>
             </div>
@@ -152,12 +152,12 @@
             <li><strong>Automated Cutover:</strong> Deploys new builds to an inactive staging color, runs automated health check integration tests against live endpoints, and updates NGINX routing rules for seamless traffic cutover with instant rollback capability.</li>
           </ul>
 
-          <h3 style="margin-top: 32px;">Analytics Pipeline &amp; Business Intelligence</h3>
+          <h3 style="margin-top: 32px;">Real-Time Telemetry &amp; Data Lake Pipeline</h3>
           <p>Captures dynamic user interactions across the storefront to enable real-time operational visibility:</p>
           <ul class="cs-bullet-list">
             <li><strong>Event Ingestion:</strong> Ingests frontend clickstream events, scroll depth, page views, and session durations directly into ClickHouse for high-throughput OLAP querying.</li>
             <li><strong>Data Lake Export:</strong> Stages telemetry logs to Amazon S3 using an AWS SDK integration for decoupled storage.</li>
-            <li><strong>Power BI Integration:</strong> Connects to the exported data layer to visualize event counts by type, page views by page, scroll depth distribution, and average session duration per page.</li>
+            <li><strong>Behavioral Metrics &amp; OLAP Aggregation:</strong> Queries ClickHouse and staged S3 datasets to track event counts by type, page views, scroll depth distribution, and average session duration per page.</li>
           </ul>
         </section>
 
@@ -187,9 +187,9 @@
           </ul>
         </section>
 
-        <!-- 4. Real-Time Telemetry & BI Stack -->
+        <!-- 4. Real-Time Telemetry & Storage Stack -->
         <section id="the-outcome" class="cs-editorial-section">
-          <h2>Real-Time Telemetry & BI Stack</h2>
+          <h2>Real-Time Telemetry &amp; Storage Stack</h2>
           <p>A functional breakdown of the analytical processing layers supporting operational and business visibility:</p>
 
           <!-- Telemetry & BI Architecture Breakdown Table -->
@@ -214,9 +214,9 @@
                   <td style="padding: 14px 18px;">Exports event logs to AWS S3 for long-term storage and decoupled analytical access.</td>
                 </tr>
                 <tr>
-                  <td style="padding: 14px 18px; font-weight: 600; color: #38BDF8;">Executive BI Reporting</td>
-                  <td style="padding: 14px 18px;">Microsoft Power BI</td>
-                  <td style="padding: 14px 18px;">Visualizes event counts by type, page views, scroll depth distribution, and average session duration.</td>
+                  <td style="padding: 14px 18px; font-weight: 600; color: #38BDF8;">OLAP Behavioral Analytics</td>
+                  <td style="padding: 14px 18px;">ClickHouse SQL</td>
+                  <td style="padding: 14px 18px;">Aggregates clickstream counts, scroll depth distributions, and average session duration across storefronts.</td>
                 </tr>
               </tbody>
             </table>
@@ -248,7 +248,7 @@
             <li>
               <span class="n">04</span>
               <div>
-                <strong>Cloud &amp; Business Intelligence:</strong> Amazon S3, Google Cloud Platform (GCP), Microsoft Power BI.
+                <strong>Cloud Infrastructure &amp; Storage:</strong> Amazon S3, Google Cloud Platform (GCP), Google Cloud Operations Suite (Stackdriver).
               </div>
             </li>
           </ul>
@@ -265,7 +265,6 @@
       <a href="mailto:chooladeva.lp@gmail.com">EMAIL</a>
       <a href="https://github.com/chooladevapiyasiri" target="_blank" rel="noopener">GITHUB</a>
       <a href="../contact.html">CONTACT</a>
-      <a href="../chatbot.html">ASK PORTFOLIO</a>
     </div> 
 
     <!-- Content-width horizontal line below social row -->
