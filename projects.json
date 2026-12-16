@@ -1,25 +1,40 @@
 [
-  {
-    "title": "Instacart Market Basket & Customer Retention Analytics",
-    "slug": "instacart-market-basket",
-    "url": "projects/instacart-market-basket.html",
-    "tools": ["SQL", "T-SQL", "SQL Server", "Power BI", "DAX", "Figma", "Vega"],
-    "summary": "End-to-end SQL Server analytical data warehouse and 5-page interactive Power BI suite processing 3.42M grocery orders across 206,209 users to uncover product affinity lift, consecutive reorder streaks, replenishment cadences, and RFM customer segments.",
-    "pipeline": "Built a normalized 6-table relational schema (InstacartMarketBasketDW) enforcing PK/FK constraints, unified historical and holdout line items into an indexed order_products_all_tbl table, computed window-based reorder streaks and NTILE(4) RFM cohorts, and materialized 11 indexed summary tables (mv_*) for Power BI.",
-    "analysis": "Evaluated hourly and day-of-week basket size variance, executed non-equi self-joins to quantify cross-sell support and lift across baskets <=50 items, classified SKUs into Habit (>=90% reorder) and Trial (<=10% reorder) tiers, and modeled what-if growth levers in an interactive simulator.",
-    "outcomes": "Distilled 3.42M orders (33.39M items) into a 59.37% overall reorder rate and 11.6-day median reorder cycle; identified Habit SKUs driving 38.68% of unit volume from just 10.40% of catalog items, peak pair lift of 751.61x (64,331 pairs for Bag of Organic Bananas + Organic Hass Avocado), and 9.55% VIP Champions alongside 30.64% (63,186) 30-day lapsed buyers."
-  },
-  {
-    "title": "IBM HR Analytics & Employee Attrition Intelligence",
-    "slug": "ibm-hr-attrition",
-    "url": "projects/ibm-hr-attrition.html",
-    "tools": ["SQL", "T-SQL", "SQL Server", "Power BI", "DAX", "Figma", "Vega"],
-    "summary": "End-to-end T-SQL people analytics pipeline and 4-view Power BI reporting suite evaluating employee attrition risk across 1,470 employee records, tenure bands, compensation equity, gender pay gaps, and promotion velocity.",
-    "pipeline": "Created the HR_Analytics SQL Server database with strict data types and null validation across 1,470 records; built CTE tenure cohorts (0-2, 3-5, 6-10, 11+ yrs), conditional pivot aggregations, window functions (AVG OVER, PERCENTILE_CONT, PERCENT_RANK, RANK OVER), and 5 modular SQL views feeding Power BI.",
-    "analysis": "Segmented attrition rates across departments and career stages, benchmarked individual salaries against +/-15% role-and-level peer bands, quantified role-level gender pay gaps, and measured promotion stagnation (YearsPerJobLevel vs. departmental benchmarks).",
-    "outcomes": "Uncovered a 16.1% overall attrition rate (237 departures) peaking at 46.2% among HR new hires; identified 24.4% (359 employees) paid below the 85% peer threshold, a -4.8% net gender pay variance ($7,662 male vs. $7,496 female avg), and 263 stagnant employees (17.9%) exceeding 2 years without promotion."
-  },
-  {
+{
+  "title": "Instacart Market Basket & Customer Retention Analytics",
+  "slug": "instacart-market-basket",
+  "url": "projects/instacart-market-basket.html",
+  "tools": [
+    "SQL",
+    "T-SQL",
+    "SQL Server",
+    "Power BI",
+    "DAX",
+    "Figma",
+    "Vega"
+  ],
+  "summary": "End-to-end SQL Server analytical data warehouse and 5-page interactive Power BI suite processing 3.42M grocery orders across 206,209 users to uncover product affinity lift, consecutive reorder streaks, replenishment cadences, and RFM customer segments.",
+  "pipeline": "Built a normalized 6-table relational schema (InstacartMarketBasketDW) enforcing PK/FK constraints, unified order_products_prior and order_products_train into a clustered-indexed order_products_all_tbl table, computed window-based reorder streaks and NTILE(4) RFM cohorts, and materialized 11 indexed summary tables (mv_*) for Power BI.",
+  "analysis": "Computed mean, median (PERCENTILE_CONT(0.5)), and hourly/day-of-week basket size variance, executed non-equi self-joins (a.product_id < b.product_id) across baskets <=50 items to quantify support and lift (filtering tail SKUs <500 orders for lift and <50 purchases for reorder/cadence tiers), classified SKUs into Habit (>=90% reorder), Mixed, and Trial (<=10% reorder) tiers, and modeled what-if growth levers in a 3-lever simulator.",
+  "outcomes": "Distilled 3.42M orders (33.39M product records) into an average basket size of 10 (median 8, +0.70–0.82 items during 21:00–23:00), a 59.37% overall reorder rate, and an 11.6-day median reorder cycle; identified Habit SKUs driving 38.68% of unit volume from 10.40% of catalog items, Bag of Organic Bananas + Organic Hass Avocado as the top pair (64,331 co-purchases) with niche combinations reaching 751.61x max lift, and 9.55% VIP Champions (8.9 avg basket size) alongside 30.64% (63,186) 30-day lapsed buyers."
+},
+{
+  "title": "IBM HR Analytics & Employee Attrition Intelligence",
+  "slug": "ibm-hr-attrition",
+  "url": "projects/ibm-hr-attrition.html",
+  "tools": [
+    "SQL",
+    "T-SQL",
+    "SQL Server",
+    "Power BI",
+    "DAX",
+    "Figma"
+  ],
+  "summary": "End-to-end T-SQL people analytics pipeline and 4-view Power BI reporting suite evaluating employee attrition risk across 1,470 employee records, 4 tenure cohorts, compensation equity, gender pay gaps, and promotion velocity.",
+  "pipeline": "Created the HR_Analytics SQL Server database with strict data types and null validation across 1,470 records (35 attributes); built CTE tenure cohorts (0-2, 3-5, 6-10, 11+ yrs), conditional pivot aggregations, window functions (AVG OVER, PERCENTILE_CONT, PERCENT_RANK, RANK OVER), and 5 modular SQL views feeding Power BI.",
+  "analysis": "Segmented attrition rates across departments and career stages, benchmarked individual salaries against +/-15% role-and-level peer bands, quantified role-level gender pay gaps across 882 male (60.0%) and 588 female (40.0%) staff, and measured promotion stagnation (YearsPerJobLevel vs. departmental benchmarks).",
+  "outcomes": "Uncovered a 16.1% overall attrition rate (237 departures) with elevated turnover among 0–2 yr new hires and Sales/Laboratory roles; identified a $6,503 avg monthly income (56.5% within band, 24.4% / 359 below 85% peer threshold, 19.1% / 281 above 115%), a -4.8% net gender pay variance ($7,662 male vs. $7,496 female avg) with HR at -10.7% and Research Director at +9.1%, and 263 stagnant employees (17.9%) exceeding 2 years without promotion (2.2 yrs avg, peaking at 15.0 yrs)."
+},
+{
     "title": "Pizza Sales & Revenue Intelligence",
     "slug": "pizza-sales",
     "url": "projects/pizza-sales.html",
@@ -59,16 +74,22 @@
     "analysis": "Mapped cumulative rainfall extremes and regional thermal profiles in interactive Tableau dashboards and trained a Spark MLlib regression pipeline (Linear Regression, Random Forest, GBDT with 5-fold cross-validation) to forecast May low-evapotranspiration (ET0) events.",
     "outcomes": "Random Forest achieved R2 = 0.84, RMSE = 0.48, MAE = 0.37, and ~93% recall for low-ET0 events, revealing that precipitation hours (44.6%) and sunshine duration (43.2%) drive nearly 88% of May evapotranspiration, while identifying Ratnapura (351.9 mm/mo) as the wettest district and Polonnaruwa (31.91 C max) as a key heat hotspot."
   },
-  {
-    "title": "Merchandise Sales & Customer Analysis Dashboard",
-    "slug": "merchandise-sales",
-    "url": "projects/merchandise-sales.html",
-    "tools": ["Power BI", "Power Query", "DAX", "Figma", "Vega"],
-    "summary": "End-to-end e-commerce Power BI analytics platform evaluating product revenue, international shipping cost drag, post-purchase review ratings, and buyer demographics across 3 analytical views.",
-    "pipeline": "Cleaned and standardized e-commerce order logs, SKU categories, geographic shipping regions, customer profiles, and post-purchase review ratings in Power Query, modeling commercial, logistics, and sentiment DAX KPIs across 3 Power BI views.",
-    "analysis": "Cross-filtered top-selling SKUs against customer star ratings to flag quality issues early, evaluated international shipping expenses alongside regional order volume, and segmented buyer age, gender, and regional cohorts.",
-    "outcomes": "Delivered a 3-view commercial feedback loop (Sales Performance Hub, Ratings & Sentiment, and Customer Demographics) enabling operators to isolate high-volume SKUs with declining review scores, pinpoint markets experiencing fulfillment margin compression, and align paid social targeting with high-converting buyer demographics."
-  },
+{
+  "title": "Merchandise Sales & Customer Analysis Dashboard",
+  "slug": "merchandise-sales",
+  "url": "projects/merchandise-sales.html",
+  "tools": [
+    "Power BI",
+    "Power Query",
+    "DAX",
+    "Figma",
+    "Vega"
+  ],
+  "summary": "End-to-end e-commerce Power BI analytics platform analyzing $856,462 in total revenue across 7,394 orders, evaluating shipping costs, post-purchase review sentiment, and buyer demographics across 3 analytical views.",
+  "pipeline": "Cleaned and transformed e-commerce order records, shipping data, customer profiles, and post-purchase reviews in Power Query, modeling DAX KPIs for gross sales, international shipping costs, AOV, and product ratings across 3 Power BI views (Overview, Reviews & Ratings, and Customer Analysis).",
+  "analysis": "Combined product revenue rankings with customer review ratings to link 1- and 2-star reviews to sales value (flagging SKUs exceeding a 25% low-rating threshold), analyzed NPS sentiment and review phrase themes, and profiled buyers by age, gender, and region using population pyramids, AOV gap dumbbell plots, and revenue affinity heatmaps.",
+  "outcomes": "Delivered visibility into $856,462 in revenue, 12,334 units sold, $115.83 AOV, and $14.63 average shipping cost, while flagging a 3.50/5.00 rating (vs. 4.0 target), 59.9% Promoters / 15.1% Passives / 25.0% Detractors, $214,176 in Revenue at Risk across 5 flagged SKUs, and a predominantly male buyer base (avg age 26.5, 1.67 units/basket) led by the 20–25 cohort."
+},
   {
     "title": "Supermarket Demand Forecasting & Inventory Planning",
     "slug": "demand-forecasting",
@@ -109,14 +130,25 @@
     "analysis": "Trained independent K-Means (k = 3 via Elbow Method) models for Low, Moderate, and High pollution states, aligned seasonal centroids via minimum Euclidean distance, projected shifts onto PCA axes, and quantified drift using Kullback-Leibler (KL) divergence.",
     "outcomes": "Demonstrated that while Silhouette (0.2558 to 0.2676) and Davies-Bouldin (1.2724 to 1.2786) appeared stable, KL divergence (0.0329) and cluster migrations revealed sharp winter polarization: the Moderate cluster shrank by 27.1% while High-Pollution (+21.5%) and Low-Pollution (+23.6%) regimes expanded."
   },
-  {
-    "title": "Cloud-Based Business Operations & Analytics Platform",
-    "slug": "cloud-business-platform",
-    "url": "projects/cloud-business-platform.html",
-    "tools": ["Python", "SQL", "PostgreSQL", "FastAPI", "ClickHouse", "Docker", "Kubernetes", "Git/GitHub", "AWS S3", "Power BI"],
-    "summary": "Cloud-native microservices e-commerce platform (Lugx Gaming) deployed on Google Kubernetes Engine (GKE) with zero-downtime Blue-Green CI/CD and a real-time ClickHouse + AWS S3 + Power BI telemetry pipeline.",
-    "pipeline": "Containerized decoupled Game and Order microservices (FastAPI + PostgreSQL) and an Analytics Service behind NGINX Ingress on GKE, automated via GitHub Actions Blue-Green deployments with Docker vulnerability scanning, RBAC, and secrets management.",
-    "analysis": "Streamed real-time frontend clickstream events, scroll depth, page views, and session durations into ClickHouse for high-throughput OLAP querying, staged logs to Amazon S3, and connected Power BI for operational and engagement reporting.",
-    "outcomes": "Delivered zero-downtime automated staging-to-production cutovers with instant rollback alongside real-time executive visibility into page views, scroll-depth distributions, event counts by type, and average session duration without degrading transactional API latency."
-  }
+{
+  "title": "Cloud-Based Business Operations & Analytics Platform",
+  "slug": "cloud-business-platform",
+  "url": "projects/cloud-business-platform.html",
+  "tools": [
+    "Python",
+    "SQL",
+    "PostgreSQL",
+    "FastAPI",
+    "ClickHouse",
+    "Docker",
+    "Kubernetes",
+    "Git/GitHub",
+    "AWS S3",
+    "GCP"
+  ],
+  "summary": "Cloud-native microservices e-commerce platform (Lugx Gaming) deployed on Google Kubernetes Engine (GKE) with zero-downtime Blue-Green CI/CD, real-time ClickHouse telemetry, and an AWS S3 data lake.",
+  "pipeline": "Containerized decoupled Game and Order microservices (FastAPI + PostgreSQL) and an Analytics Service behind NGINX Ingress on GKE (tested locally with Minikube), automated via GitHub Actions Blue-Green deployments with Docker vulnerability scanning, Kubernetes RBAC, GitHub Secrets, and GCP Stackdriver observability.",
+  "analysis": "Streamed real-time frontend clickstream events, scroll depth, page views, and session durations into ClickHouse for high-throughput OLAP SQL querying, while archiving event logs to Amazon S3 as a decoupled data lake for downstream analytical consumption.",
+  "outcomes": "Delivered zero-downtime automated staging-to-production cutovers with instant rollback alongside real-time behavioral visibility into event counts by type, page views, scroll-depth distributions, and average session duration without degrading microservice response times."
+}
 ]
