@@ -155,7 +155,7 @@
               <span class="tag">DATA STORYTELLING</span>
             </div>
             <h3>Pizza Sales &amp; Revenue Intelligence</h3>
-            <p>Built a SQL Server data warehouse for a pizza business, bringing together pizza sales, inventory, recipe, and staff data, with SQL analysis feeding Power BI dashboards for business reporting.</p>
+            <p>Engineered a 10-table (3NF) SQL Server data warehouse, automated ETL pipeline, and four-view Power BI suite to unify multi-location sales, recipe inventory, and labor data. The solution tracked $152,427 in revenue and $129,333 in net profit across 1,135 orders, flagging six low-stock ingredients and revealing that delivery riders drive 50% of labor hours.</p>
             <a class="view" href="projects/pizza-sales.html">View case study &rarr;</a>
           </div>
         </div>
@@ -176,7 +176,7 @@
               <span class="tag">NLP &amp; SENTIMENT ANALYSIS</span>
             </div>
             <h3>Hotel Customer Feedback &amp; Sentiment Intelligence</h3>
-            <p>Scraped and analyzed 5,960 TripAdvisor reviews across 116 Sri Lankan hotels, fine-tuning BERT to detect dissatisfaction hidden in a 97%-positive dataset and uncovering aspect-level service insights that could help hotels improve the guest experience.</p>
+            <p>Built an NLP pipeline using Fine-Tuned BERT, SMOTE/class-weighting, and BERTopic clustering across 5,960 TripAdvisor reviews covering 116 hotels. Overcoming a 97:3 class imbalance, the model achieved 78.57% Minority F1-Score (+27.9% over baselines) to isolate key guest complaints across service, rooms, and dining.</p>
             <a class="view" href="projects/hotel-sentiment.html">View case study &rarr;</a>
           </div>
         </div>
@@ -195,7 +195,7 @@
               <span class="tag">DATA STORYTELLING</span>
             </div>
             <h3>Healthcare Performance &amp; Operations Analysis</h3>
-            <p>Built a multi-page Power BI dashboard analyzing 55,500 patient records across 10 U.S. hospitals, covering demographics, medical conditions, length of stay, treatment costs, and hospital performance.</p>
+            <p>Developed a six-page Power BI platform integrating 55,500 patient records across 10 U.S. hospitals to unify clinical, operational, and payer metrics. The dashboard surfaced $281.98M in 2023 billing ($25,574 average admission cost), identified Arthritis as the longest stay (15.8 days), and flagged a 55.47% abnormal test rate.</p>
             <a class="view" href="projects/healthcare-analytics.html">View case study &rarr;</a>
           </div>
         </div>
@@ -218,7 +218,7 @@
               <span class="tag">BIG DATA ANALYTICS</span>
             </div>
             <h3>Sri Lanka Climate Analytics &amp; Agricultural Risk Insights</h3>
-            <p>Analyzed 14+ years of district-level weather data across Sri Lanka using Hadoop, Hive, and Spark, combining climate trends with evapotranspiration prediction and Tableau visualizations to support agricultural and water-resource planning.</p>
+            <p>Engineered a three-tier Big Data pipeline (Hadoop, Hive, and Spark MLlib) with Tableau dashboards to analyze 14+ years of daily climate data across all 25 Sri Lankan districts. The Random Forest model achieved an R² of 0.84 (0.48 RMSE) and ~93% recall for low-evapotranspiration events in May, identifying precipitation hours (44.6%) and sunshine (43.2%) as the primary agricultural water drivers.</p>
             <a class="view" href="projects/climate-analytics.html">View case study &rarr;</a>
           </div>
         </div>
@@ -226,7 +226,7 @@
         <!-- Card 4 -->
          <div class="proj-card" data-tools="Power BI,Figma,Vega" data-skills="Data Visualization,Data Storytelling">          
           <div class="proj-card-img">
-            <img src="projects/assets/merchandise_sales dashboard/merchandise.png" alt="Project 4 screenshot">
+            <img src="projects/assets/merchandise_sales dashboard/merchandise.jpeg" alt="Project 4 screenshot">
           </div>
           <div class="proj-card-content">
             <div class="proj-tags">
@@ -237,7 +237,7 @@
               <span class="tag">DATA STORYTELLING</span>
             </div>
             <h3>Merchandise Sales &amp; Customer Analysis</h3>
-            <p>Built a multi-page Power BI dashboard analyzing merchandise sales performance for a product line covering sales trends, product performance, geographic reach, buyer demographics, and review/rating impact.</p>
+            <p>Built a three-view Power BI e-commerce analytics platform modeling 7,394 orders and buyer profiles to unify product revenue, shipping costs, and customer ratings. The dashboard tracked $856,462 in revenue ($115.83 AOV), flagged $214,176 in revenue at risk across five poorly rated SKUs, and identified the 20–25 age cohort as the highest-spending segment.</p>
             <a class="view" href="projects/merchandise-sales.html">View case study &rarr;</a>
           </div>
         </div>
@@ -257,7 +257,7 @@
               <span class="tag">STATISTICAL ANALYSIS</span>
             </div>
             <h3>Supermarket Demand Forecasting &amp; Inventory Planning</h3>
-            <p>Built a modular machine learning pipeline to forecast next-week sales for top fast-moving product categories (Grocery, Beverages, Chilled) across five supermarket outlets, using historical transactional data.</p>
+            <p>Built a modular Gradient Boosting pipeline with rolling demand windows and [Outlet | Category | Week] keys to forecast next-week sales across five supermarket outlets. Explaining 92.6% of demand variance (R² = 0.926, 12.72% total MAPE), the model uncovered sharp pay-cycle and weekend sales surges while showing three stores drive nearly 80% of volume.</p>
             <a class="view" href="projects/demand-forecasting.html">View case study &rarr;</a>
           </div>
         </div>
@@ -278,7 +278,7 @@
               <span class="tag">COMPUTER VISION</span>
             </div>
             <h3>Diabetic Retinopathy Severity Grading: Custom CNN vs. Transfer Learning</h3>
-            <p>Built and compared two deep learning models to classify diabetic retinopathy severity across five grades using around 35,000 retinal images. Tested EfficientNet-B4 and a custom CNN with SE-attention, then used Grad-CAM, probability calibration, and bias testing to assess how reliable the models were beyond basic accuracy.</p>
+            <p>Designed a computer vision pipeline with patient-level splitting and Ben Graham enhancement to benchmark EfficientNet-B4 against a custom SE-ResNet (RetinalNet) across ~35,000 labeled and 53,000 unlabeled retinal scans. Results revealed a key clinical trade-off: RetinalNet achieved superior QWK (0.6399), accuracy (76.5%), and calibration, while EfficientNet-B4 delivered higher recall (74.0%) for severe Proliferative DR.</p>
             <a class="view" href="projects/diabetic-retinopathy.html">View case study &rarr;</a>
           </div>
         </div>
@@ -298,7 +298,7 @@
               <span class="tag">STATISTICAL ANALYSIS</span>
             </div>
             <h3>Regional Energy Demand Forecasting &amp; Planning</h3>
-            <p>Built a cloud-based ML forecasting system predicting half-hourly electricity demand across five Australian states, combining two decades of weather and energy data. Trained and compared six ensemble algorithms per region, built a stacked meta-mode, and applied systematic hyperparameter tuning on AWS SageMaker.</p>
+            <p>Architected an AWS SageMaker ML pipeline using time-aware joins, localized per-state models, and a Stacked Meta-Model across 20 years of half-hourly weather and grid data for five Australian states. The ensemble achieved an R² of 0.840 (337.8 MW RMSE) and identified Wet Bulb Temperature (r = 0.394) as the primary driver of opposing regional cooling and heating demand peaks.</p>
             <a class="view" href="projects/energy-forecasting.html">View case study &rarr;</a>
           </div>
         </div>
@@ -319,7 +319,7 @@
               <span class="tag">STATISTICAL ANALYSIS</span>
             </div>
             <h3>Urban Air Quality Pattern &amp; Drift Analysis</h3>
-            <p>Analyzed hourly air quality data using K-Means clustering to identify three pollution states and measure how these clusters changed over time using centroid shifts, membership changes, and KL divergence between warm and cold seasons.</p>
+            <p>Constructed a K-Means clustering (k=3), PCA, and drift-quantification pipeline applied to 9,358 hourly multisensor readings across warm and cold seasons in an Italian city. Tracking centroid shifts and KL divergence (0.0329) revealed that winter inversions shrink the Moderate pollution regime by 27.1% while expanding Low (+23.6%) and High (+21.5%) pollution states.</p>
             <a class="view" href="projects/air-quality.html">View case study &rarr;</a>
           </div>
         </div>
@@ -342,7 +342,7 @@
               <span class="tag">CLOUD &amp; DEVOPS</span>
             </div>
             <h3>Cloud-Based Business Operations &amp; Analytics Platform</h3>
-            <p>Deployed a full microservices e-commerce platform on Google Kubernetes Engine with blue-green CI/CD pipeline via GitHub Actions. Built a real-time analytics pipeline with ClickHouse, exported to AWS S3, then connected the data to Power BI to create a live dashboard of user activity and business insights.</p>
+            <p>Architected a cloud-native microservices platform on Google Kubernetes Engine (GKE) featuring FastAPI/PostgreSQL services, automated zero-downtime Blue-Green CI/CD via GitHub Actions, and a ClickHouse/AWS S3 telemetry pipeline. The architecture enables high-throughput OLAP tracking of user clicks, scroll depth, and session duration while isolating analytical workloads from transactional storefront latency.</p>
             <a class="view" href="projects/cloud-business-platform.html">View case study &rarr;</a>
           </div>
         </div>
