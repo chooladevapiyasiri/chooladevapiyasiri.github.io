@@ -753,8 +753,8 @@ body:has(.portfolio-grid) .wrap {
 }
 
 .proj-card-content p {
-  font-size: 0.88rem;
-  line-height: 1.55;
+  font-size: 0.8rem;
+  line-height: 1.5;
   color: #C7C7C7;
   margin-bottom: 18px;
   flex: 1;
@@ -2006,6 +2006,11 @@ body.about .hero .lede-accent {
   color: var(--text);
 }
 
+.cs-editorial-section .figcaption:not(:last-child),
+.cs-editorial-section figcaption:not(:last-child) {
+  margin-bottom: 24px;
+}
+
 /* Section Labels & Headings */
 .cs-section {
   padding: 40px 0;
@@ -2058,6 +2063,12 @@ code {
   padding: 2px 6px;
   border-radius: 4px;
   color: var(--accent);
+}
+
+pre code {
+  white-space: inherit;
+  background: transparent;
+  padding: 0;
 }
 
 figure {
