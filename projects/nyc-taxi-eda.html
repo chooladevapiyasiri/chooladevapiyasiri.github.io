@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NYC TLC Taxi Trip Data — Large-Scale Cleaning &amp; EDA — Chooladeva Piyasiri</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="nyc_taxi case-study-page">
+
+<nav class="topnav">
+  <a href="../index.html" class="brand">Chooladeva Piyasiri</a>
+  <ul class="topnav-links">
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="../about.html">About</a></li>
+    <li><a href="../portfolio.html" class="active">Portfolio</a></li>
+    <li><a href="../articles.html">Articles</a></li>
+    <li><a href="../contact.html">Contact</a></li>
+    <li>
+      <a href="../assets/Chooladeva Piyasiri Resume.pdf" download="Chooladeva Piyasiri Resume.pdf" class="nav-cv-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3v12"></path>
+          <polyline points="8 11 12 15 16 11"></polyline>
+          <line x1="5" y1="20" x2="19" y2="20"></line>
+        </svg>
+        <span>DOWNLOAD CV</span>
+      </a>
+    </li>
+  </ul>
+</nav>
+
+<div class="content">
+  <div class="wrap">
+
+    <!-- Header Section -->
+    <header class="cs-header">
+      <a href="../portfolio.html" class="breadcrumb">&larr; Back to Portfolio</a>
+      <h1>NYC TLC Taxi Trip Data — Large-Scale Data Cleaning &amp; EDA</h1>
+      <p class="lede">An end-to-end data engineering and exploratory analysis workflow processing 22.8 million New York City Yellow Taxi trips (Jan–Jun 2026) into a validated, analysis-ready dataset.</p>
+
+      <div class="meta-row">
+        <span class="tag">PYTHON</span>
+        <span class="tag">EDA &amp; DATA CLEANING</span>
+        <span class="tag">DATA VISUALIZATION</span>
+        <span class="tag">ETL &amp; DATA PIPELINES</span>
+        <span class="tag">STATISTICAL ANALYSIS</span>
+        <span class="tag">BIG DATA ANALYTICS</span>
+      </div>
+
+      <div class="link-row">
+        <a href="https://github.com/chooladevapiyasiri/Data_Analytics_EDA_Portfolio/tree/main/NYC%20TLC%20Taxi%20Trip%20EDA" class="btn" target="_blank" rel="noopener">View GitHub Repository</a>
+      </div>
+    </header>
+
+    <!-- Two-Column Case Study Layout (Sticky TOC + Main Narrative) -->
+    <div class="cs-layout">
+
+      <!-- Left Sidebar: ON THIS PAGE -->
+      <aside class="cs-sidebar" aria-label="On this page">
+        <span class="cs-toc-label">ON THIS PAGE</span>
+        <nav class="cs-toc-nav">
+          <a href="#the-problem" class="cs-toc-link active">The Problem</a>
+          <a href="#the-approach" class="cs-toc-link">The Approach</a>
+          <a href="#key-decisions" class="cs-toc-link">Key Decisions</a>
+          <a href="#the-outcome" class="cs-toc-link">The Outcome</a>
+          <a href="#visual-artifacts" class="cs-toc-link">Visual Artifacts</a>
+        </nav>
+      </aside>
+
+      <!-- Right Main Column -->
+      <main class="cs-main">
+
+        <!-- 1. The Problem -->
+        <section id="the-problem" class="cs-editorial-section">
+          <h2>The Problem</h2>
+          <p>Urban transport services rely on large volumes of trip data to understand travel patterns, manage fleets, forecast demand, and support pricing decisions. However, raw NYC TLC taxi records contain data quality issues such as negative fares, unrealistic trip distances, missing passenger counts, and incorrect timestamps. These errors can distort analysis and reduce the reliability of machine learning models.</p>
+          <p>The objective was to build a memory-efficient and auditable data pipeline to process six monthly Parquet files containing 22.84 million trip records. The pipeline applies domain-based validation checks for completeness, validity, consistency, and uniqueness; engineers useful trip-level features; and produces a clean dataset ready for business intelligence and machine learning workflows.</p>
+
+          <!-- 3-Column KPI Stat Grid -->
+          <div class="cs-stat-grid">
+            <div class="cs-stat-box">
+              <span class="cs-stat-num">22.84M</span>
+              <span class="cs-stat-label">RAW TRIPS INGESTED</span>
+            </div>
+            <div class="cs-stat-box">
+              <span class="cs-stat-num">21.55M</span>
+              <span class="cs-stat-label">CLEANED TRIPS RETAINED</span>
+            </div>
+            <div class="cs-stat-box">
+              <span class="cs-stat-num">94.35%</span>
+              <span class="cs-stat-label">DATA RETENTION RATE</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. The Approach -->
+        <section id="the-approach" class="cs-editorial-section">
+          <h2>The Approach</h2>
+          <p>A memory-efficient pipeline was developed in Python to audit, clean, and analyze six months of Yellow Taxi Trip Records (January–June 2026) while keeping RAM usage constrained on a single machine.</p>
+
+          <ul class="cs-bullet-list">
+            <li><strong>Memory-Efficient Loading:</strong> Applied column pruning (15 of 20 columns) and explicit downcasting (float32 / int32) via <code>pyarrow.parquet</code> to load 22,836,530 rows into 1,552.9 MB of RAM.</li>
+            <li><strong>Auditable Data Cleaning:</strong> Executed step-by-step validation checks covering exact duplicates, timestamp consistency, trip duration bounds (1–240 min), non-positive fare/distance removal, 99.9th-percentile capping, and passenger count filtering.</li>
+            <li><strong>Categorical Standardization:</strong> Mapped raw numeric codes in <code>payment_type</code> and <code>RatecodeID</code> to human-readable labels using the <code>category</code> dtype, assigning unmapped or missing values to <code>"Unknown"</code>.</li>
+            <li><strong>Feature Engineering:</strong> Derived 7 trip-level and temporal features, including <code>trip_duration_min</code>, <code>avg_speed_mph</code>, <code>tip_pct</code>, and pickup calendar flags, yielding a 23-column cleaned dataset.</li>
+          </ul>
+
+          <!-- Pipeline Diagram -->
+          <div class="pipeline-wrapper" style="margin-top: 32px;">
+            <div class="pipeline-container">
+              <div class="pipeline-step">
+                <div class="step-badge">01</div>
+                <div class="step-card">
+                  <div class="step-title">Multi-File Parquet Ingestion</div>
+                  <p class="step-desc">Column pruning (15 cols) &amp; dtype downcasting across Jan–Jun 2026 files</p>
+                  <span class="step-tag">22,836,530 Raw Rows · 1,552.9 MB RAM</span>
+                </div>
+              </div>
+              <div class="pipeline-arrow">&darr;</div>
+              <div class="pipeline-step">
+                <div class="step-badge">02</div>
+                <div class="step-card">
+                  <div class="step-title">Temporal &amp; Duplicate Checks</div>
+                  <p class="step-desc">Verified 0 exact duplicates; removed 286,182 inverted timestamps &amp; 240,489 duration outliers</p>
+                  <span class="step-tag">1–240 Min Valid Duration Window</span>
+                </div>
+              </div>
+              <div class="pipeline-arrow">&darr;</div>
+              <div class="pipeline-step">
+                <div class="step-badge">03</div>
+                <div class="step-card">
+                  <div class="step-title">Fare, Distance &amp; Passenger Rules</div>
+                  <p class="step-desc">Removed 661,064 non-positive fares/distances, 29,838 extreme 99.9th-pct outliers, &amp; 71,681 invalid passenger counts</p>
+                  <span class="step-tag">Missing Flagged via Indicator</span>
+                </div>
+              </div>
+              <div class="pipeline-arrow">&darr;</div>
+              <div class="pipeline-step">
+                <div class="step-badge">04</div>
+                <div class="step-card">
+                  <div class="step-title">Feature Engineering &amp; Export</div>
+                  <p class="step-desc">Added speed, tip %, and temporal flags; saved Snappy-compressed Parquet output</p>
+                  <span class="step-tag">21,547,276 Rows · 23 Cols · 673.8 MB</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="figcaption">Figure 1: End-to-end Parquet ingestion, auditable cleaning, and feature engineering pipeline.</p>
+        </section>
+
+        <!-- 3. Key Decisions -->
+        <section id="key-decisions" class="cs-editorial-section">
+          <h2>Key Decisions</h2>
+
+          <div class="cs-accordion">
+            <details class="cs-accordion-item">
+              <summary>
+                <span class="acc-num">01</span>
+                <span class="acc-title">Retaining Missing Passenger Counts with a Binary Indicator</span>
+                <span class="acc-icon">+</span>
+              </summary>
+              <div class="acc-body">
+                <p>Approximately 25.51% of raw records (5,311,610 after prior filters, or 24.57%) had null <code>passenger_count</code> values due to reporting differences across vendors. Instead of dropping nearly a quarter of the dataset, rows with valid 1–6 counts or <code>NaN</code> were retained alongside an explicit <code>is_passenger_count_missing</code> flag, while only invalid 0 and &gt;6 entries (71,681 rows) were removed.</p>
+              </div>
+            </details>
+
+            <details class="cs-accordion-item">
+              <summary>
+                <span class="acc-num">02</span>
+                <span class="acc-title">Domain-Informed Capping Over Blind Statistical Trimming</span>
+                <span class="acc-icon">+</span>
+              </summary>
+              <div class="acc-body">
+                <p>Raw fares spanned from -$2,555.20 to $7,045.00 and distances reached 328,522.19 miles. Combining strict positivity checks (removing 661,064 void/refund rows) with 99.9th-percentile caps ($138.44 fare and 30.2 miles distance, removing 29,838 rows) eliminated severe right-skew distortions without discarding legitimate airport or outer-borough trips.</p>
+              </div>
+            </details>
+
+            <details class="cs-accordion-item">
+              <summary>
+                <span class="acc-num">03</span>
+                <span class="acc-title">Masking Extreme Derived Ratios Rather Than Dropping Rows</span>
+                <span class="acc-icon">+</span>
+              </summary>
+              <div class="acc-body">
+                <p>For derived metrics like <code>avg_speed_mph</code> and <code>tip_pct</code>, implausible values (speeds &gt; 100 mph, or tips &gt; 100% of fares under $2.50) were masked to <code>NaN</code> rather than dropping otherwise valid trip records, preserving full volume accuracy for demand and revenue analyses.</p>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <!-- 4. The Outcome -->
+        <section id="the-outcome" class="cs-editorial-section">
+          <h2>The Outcome</h2>
+          <p>The pipeline transformed 22,836,530 raw records into a clean, validated dataset of 21,547,276 trips across 23 columns (94.35% retention). Exact duplicates accounted for 0 dropped rows, while invalid fares/distances (661,064 rows), inverted timestamps (286,182 rows), and sub-minute or >4-hour durations (240,489 rows) represented the largest sources of noise. Across the cleaned 21.55M trips, the median trip duration was 14.07 minutes (mean 17.80 min, std 14.22 min), the median average speed was 9.16 mph (mean 10.69 mph), and the median tip percentage was 19.61% of base fare (mean 16.74%).</p>
+          <p>Exploratory data analysis confirms that urban taxi demand is heavily concentrated in short, local, single-passenger journeys. Specifically, trip distances peak sharply between 1 and 1.5 miles (exceeding 3.7 million trips per bin), with the vast majority concluding under 5 miles. Correspondingly, most rides last between 5 and 20 minutes, peaking around 10 to 12 minutes at roughly 4.1 million trips. Base fares were also tightly clustered between $10 and $15 (~3.0 million trips). A smaller segment of longer journeys was also identified, particularly airport transfers covering 16–20 miles. A distinct spike of more than 500,000 trips at the $70 JFK-to-Manhattan flat fare highlights this separate travel pattern. Regarding occupancy, solo passengers dominate at 13,456,180 trips (62.4%), followed by pairs at 1,999,337 trips (9.3%), while groups of three to six passengers combined represent less than 4% of total volume. The remaining ~25% consists of unrecorded or zero-passenger entries commonly logged by automated meters, highlighting an important data-quality limitation to account for in downstream demand forecasting and machine learning modeling.</p>
+
+          <!-- 3-Column Outcome KPI Stat Grid -->
+          <div class="cs-stat-grid">
+            <div class="cs-stat-box">
+              <span class="cs-stat-num">14.07 min</span>
+              <span class="cs-stat-label">MEDIAN TRIP DURATION</span>
+            </div>
+            <div class="cs-stat-box">
+              <span class="cs-stat-num">1–1.5 mi</span>
+              <span class="cs-stat-label">PEAK TRIP DISTANCE</span>
+            </div>
+            <div class="cs-stat-box">
+              <span class="cs-stat-num">62.4%</span>
+              <span class="cs-stat-label">SOLO PASSENGER SHARE</span>
+            </div>
+          </div>
+
+          <!-- Full Cleaning Audit Table -->
+          <div class="summary-box" style="padding: 0; overflow: hidden; margin: 28px 0;">
+            <table style="width: 100%; border-collapse: collapse; font-size: 0.92rem; text-align: left;">
+              <thead>
+                <tr style="border-bottom: 1px solid var(--line); background: rgba(255,255,255,0.03);">
+                  <th style="padding: 14px 18px; font-family: var(--font-mono); color: var(--text-muted);">Cleaning Rule / Stage</th>
+                  <th style="padding: 14px 18px; font-family: var(--font-mono); color: var(--text-muted);">Rows Dropped</th>
+                  <th style="padding: 14px 18px; font-family: var(--font-mono); color: var(--text-muted);">Key Threshold / Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr style="border-bottom: 1px solid var(--line);">
+                  <td style="padding: 14px 18px;">4.1 Exact Duplicates</td>
+                  <td style="padding: 14px 18px;">0</td>
+                  <td style="padding: 14px 18px;">0.00% duplicate rows found</td>
+                </tr>
+                <tr style="border-bottom: 1px solid var(--line);">
+                  <td style="padding: 14px 18px;">4.2 Timestamp Consistency</td>
+                  <td style="padding: 14px 18px;">286,182</td>
+                  <td style="padding: 14px 18px;">Removed <code>dropoff &lt;= pickup</code></td>
+                </tr>
+                <tr style="border-bottom: 1px solid var(--line);">
+                  <td style="padding: 14px 18px;">4.3 Trip Duration Bounds</td>
+                  <td style="padding: 14px 18px;">240,489</td>
+                  <td style="padding: 14px 18px;">Retained 1–240 min window</td>
+                </tr>
+                <tr style="border-bottom: 1px solid var(--line);">
+                  <td style="padding: 14px 18px;">4.4 Non-Positive Fare / Distance</td>
+                  <td style="padding: 14px 18px;">661,064</td>
+                  <td style="padding: 14px 18px;">Removed <code>&lt;= 0</code> values</td>
+                </tr>
+                <tr style="border-bottom: 1px solid var(--line);">
+                  <td style="padding: 14px 18px;">4.4 Extreme 99.9th Percentile</td>
+                  <td style="padding: 14px 18px;">29,838</td>
+                  <td style="padding: 14px 18px;">Cap: $138.44 fare, 30.2 mi</td>
+                </tr>
+                <tr>
+                  <td style="padding: 14px 18px; font-weight: 600; color: #38BDF8;">4.5 Passenger Count (1–6 or NaN flagged)</td>
+                  <td style="padding: 14px 18px; font-weight: 600; color: #38BDF8;">71,681</td>
+                  <td style="padding: 14px 18px; font-weight: 600; color: var(--accent-2);">Flagged 5.31M nulls</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>For downstream deployment, the cleaned Parquet dataset supports interactive BI dashboards, spatial pickup/dropoff zone heatmaps, time-series demand forecasting, and fare/tip regression modeling.</p>
+
+        </section>
+<!-- 5. Visual Artifacts -->
+        <section id="visual-artifacts" class="cs-editorial-section">
+          <h2>Visual Artifacts</h2>
+
+          <!-- Artifact Group 1: Exploratory Data Analysis (2-Column Grid) -->
+          <div class="artifact-grid-2">
+            <!-- Figure 2A -->
+            <figure class="artifact-card" style="margin: 0;">
+              <div class="artifact-card-header">
+                <span class="artifact-label">Figure 2A &middot; Distributions Overview</span>
+                <span class="artifact-badge">EDA</span>
+              </div>
+              <div class="artifact-media">
+                <img src="assets/nyc_taxi_eda/1.png" alt="NYC Yellow Taxi trip distance, duration, base fare, and passenger count distributions" loading="lazy">
+              </div>
+              <figcaption class="artifact-caption">
+                <strong>Trip Distributions Overview:</strong> Distance, duration, and base fare are heavily right-skewed, with a visible spike around $70 representing JFK flat-rate trips. Solo riders account for 62.4% of trips with recorded passenger counts.
+              </figcaption>
+            </figure>
+
+            <!-- Figure 2B -->
+            <figure class="artifact-card" style="margin: 0;">
+              <div class="artifact-card-header">
+                <span class="artifact-label">Figure 2B &middot; Payment Type Mix</span>
+                <span class="artifact-badge">EDA</span>
+              </div>
+              <div class="artifact-media">
+                <img src="assets/nyc_taxi_eda/2.png" alt="Bar chart of NYC Yellow Taxi trips by payment method" loading="lazy">
+              </div>
+              <figcaption class="artifact-caption">
+                <strong>Payment Method Breakdown:</strong> Credit card dominates recorded payments with 14.22M trips, followed by Unknown at 5.31M and Cash at 1.88M. Disputes and no-charge trips remain minimal.
+              </figcaption>
+            </figure>
+
+            <!-- Figure 2C -->
+            <figure class="artifact-card" style="margin: 0;">
+              <div class="artifact-card-header">
+                <span class="artifact-label">Figure 2C &middot; Monthly Trip Volume</span>
+                <span class="artifact-badge">EDA</span>
+              </div>
+              <div class="artifact-media">
+                <img src="assets/nyc_taxi_eda/3.png" alt="NYC Yellow Taxi monthly trip volume from January to June 2026" loading="lazy">
+              </div>
+              <figcaption class="artifact-caption">
+                <strong>Monthly Demand Trend:</strong> Volume averages 3.59M trips/month across H1 2026, dipping in February and peaking in May with steady spring-to-summer activity.
+              </figcaption>
+            </figure>
+
+            <!-- Figure 2D -->
+            <figure class="artifact-card" style="margin: 0;">
+              <div class="artifact-card-header">
+                <span class="artifact-label">Figure 2D &middot; Pickup Borough Share</span>
+                <span class="artifact-badge">EDA</span>
+              </div>
+              <div class="artifact-media">
+                <img src="assets/nyc_taxi_eda/4.png" alt="Donut chart showing NYC Yellow Taxi trip share by pickup borough" loading="lazy">
+              </div>
+              <figcaption class="artifact-caption">
+                <strong>Borough Concentration:</strong> Across all 21.55M cleaned trips, Manhattan dominates pickups with 18.66M trips, followed by Queens, Brooklyn, and Other.
+              </figcaption>
+            </figure>
+
+            <!-- Figure 2E -->
+            <figure class="artifact-card" style="margin: 0;">
+              <div class="artifact-card-header">
+                <span class="artifact-label">Figure 2E &middot; Hourly Trip Volume</span>
+                <span class="artifact-badge">EDA</span>
+              </div>
+              <div class="artifact-media">
+                <img src="assets/nyc_taxi_eda/5.png" alt="Line chart of NYC Yellow Taxi trip volume by hour of day" loading="lazy">
+              </div>
+              <figcaption class="artifact-caption">
+                <strong>Diurnal Demand Curve:</strong> Trips trough around 04:00, climb sharply from 06:00–08:00, and peak during the evening commute at 18:00 before a second late-evening bump at 21:00.
+              </figcaption>
+            </figure>
+
+            <!-- Figure 2F -->
+            <figure class="artifact-card" style="margin: 0;">
+              <div class="artifact-card-header">
+                <span class="artifact-label">Figure 2F &middot; Tip % by Rate Code</span>
+                <span class="artifact-badge">EDA</span>
+              </div>
+              <div class="artifact-media">
+                <img src="assets/nyc_taxi_eda/6.png" alt="Boxplot of tip percentage distribution by fare rate category" loading="lazy">
+              </div>
+              <figcaption class="artifact-caption">
+                <strong>Tipping Behavior by Rate Code:</strong> Against an overall median of 19.6%, Standard trips show the highest median tip, followed by JFK, Newark, and Negotiated fares, while Nassau/Westchester sits lower.
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Artifact Group 2: Full-Width Analytical Charts -->
+          <div class="artifact-stack">
+            <!-- Figure 3A: Day x Hour Heatmap -->
+            <figure class="artifact-card" style="width: 100%;">
+              <div class="artifact-card-header">
+                <span class="artifact-label">Figure 3A &middot; Demand Heatmap (Day &times; Hour)</span>
+                <span class="artifact-badge">Temporal EDA</span>
+              </div>
+              <div class="artifact-media">
+                <img src="assets/nyc_taxi_eda/7.png" alt="Heatmap of NYC Yellow Taxi trip demand by day of week and hour" loading="lazy">
+              </div>
+              <figcaption class="artifact-caption">
+                <strong>Weekday vs. Weekend Demand:</strong> Weekday demand peaks during late afternoon and evening hours (peaking Thursday at 21:00 with 232K trips), whereas Saturday (177K at 00:00, 220K at 23:00) and Sunday (190K at 00:00) sustain heavy overnight nightlife demand.
+              </figcaption>
+            </figure>
+
+            <!-- Figure 3B: Top 15 Pickup Zones -->
+            <figure class="artifact-card" style="width: 100%;">
+              <div class="artifact-card-header">
+                <span class="artifact-label">Figure 3B &middot; Top 15 Pickup Zones</span>
+                <span class="artifact-badge">Spatial EDA</span>
+              </div>
+              <div class="artifact-media">
+                <img src="assets/nyc_taxi_eda/8.png" alt="Horizontal bar chart of the top 15 NYC Yellow Taxi pickup zones" loading="lazy">
+              </div>
+              <figcaption class="artifact-caption">
+                <strong>Highest-Volume Pickup Zones:</strong> Upper East Side South (989,748 trips, 4.6%), Upper East Side North (894,592, 4.2%), and Midtown Center (889,140, 4.1%) lead all zones, while JFK Airport (808,060, 3.8%) and LaGuardia Airport (538,046, 2.5%) anchor airport traffic.
+              </figcaption>
+            </figure>
+
+            <!-- Figure 3C: Fare vs Distance Scatter -->
+            <figure class="artifact-card" style="width: 100%;">
+              <div class="artifact-card-header">
+                <span class="artifact-label">Figure 3C &middot; Base Fare vs. Trip Distance (n = 20,000)</span>
+                <span class="artifact-badge">Bivariate</span>
+              </div>
+              <div class="artifact-media">
+                <img src="assets/nyc_taxi_eda/9.png" alt="Scatter plot of base fare versus trip distance colored by rate type" loading="lazy">
+              </div>
+              <figcaption class="artifact-caption">
+                <strong>Fare-Distance Relationship by Rate Type:</strong> Base fare scales linearly with distance for Standard metered trips, while JFK trips form a clear horizontal band at the $70 flat rate and Negotiated/Newark/Nassau fares sit above the main trendline.
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Centered Correlation Matrix -->
+          <div class="artifact-stack" style="align-items: center;">
+            <figure class="artifact-card" style="width: 100%; max-width: 680px;">
+              <div class="artifact-card-header">
+                <span class="artifact-label">Figure 4 &middot; Correlation Matrix</span>
+                <span class="artifact-badge">Multivariate</span>
+              </div>
+              <div class="artifact-media">
+                <img src="assets/nyc_taxi_eda/10.png" alt="Pearson correlation matrix of NYC Yellow Taxi trip metrics" loading="lazy">
+              </div>
+              <figcaption class="artifact-caption">
+                <strong>Metric Correlations (Pearson r):</strong> Base Fare and Total Amount correlate almost perfectly (<em>r</em> = 0.96). Trip Distance strongly drives Base Fare (<em>r</em> = 0.88), Total Amount (<em>r</em> = 0.87), and Duration (<em>r</em> = 0.77), while showing moderate positive correlation with Average Speed (<em>r</em> = 0.69).
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Artifact Group 3: Pure-CSS Visual Audit Bar Chart -->
+          <div class="bar-chart-box">
+            <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 18px;">
+              <span class="artifact-label">Figure 5 &middot; Rows Removed by Cleaning Rule (1,289,254 Total Drops)</span>
+              <span class="artifact-badge">Audit</span>
+            </div>
+
+            <div class="bar-row">
+              <div class="bar-meta">
+                <span class="bar-model-name" style="color: #38BDF8; font-weight: 600;">Non-Positive Fare / Total / Distance</span>
+                <span class="bar-score" style="color: var(--accent-2); font-weight: 600;">661,064 (51.28%)</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill highlight" style="width: 51.28%;"></div>
+              </div>
+            </div>
+
+            <div class="bar-row">
+              <div class="bar-meta">
+                <span class="bar-model-name">Timestamp Consistency (dropoff &lt;= pickup)</span>
+                <span class="bar-score">286,182 (22.20%)</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill" style="width: 22.20%;"></div>
+              </div>
+            </div>
+
+            <div class="bar-row">
+              <div class="bar-meta">
+                <span class="bar-model-name">Trip Duration Outliers (&lt;1 min or &gt;240 min)</span>
+                <span class="bar-score">240,489 (18.65%)</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill" style="width: 18.65%;"></div>
+              </div>
+            </div>
+
+            <div class="bar-row">
+              <div class="bar-meta">
+                <span class="bar-model-name">Invalid Passenger Count (0 or &gt;6)</span>
+                <span class="bar-score">71,681 (5.56%)</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill" style="width: 5.56%;"></div>
+              </div>
+            </div>
+
+            <div class="bar-row">
+              <div class="bar-meta">
+                <span class="bar-model-name">Extreme 99.9th Percentile Outliers</span>
+                <span class="bar-score">29,838 (2.31%)</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill" style="width: 2.31%;"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+     </main>
+    </div>
+
+    <!-- Full-page horizontal separator line -->
+    <div class="home-divider"></div>
+
+    <!-- Centered text links row -->
+    <div class="social-row">
+      <a href="https://www.linkedin.com/in/chooladevapiyasiri/" target="_blank" rel="noopener">LINKEDIN</a>
+      <a href="mailto:chooladeva.lp@gmail.com">EMAIL</a>
+      <a href="https://github.com/chooladevapiyasiri" target="_blank" rel="noopener">GITHUB</a>
+      <a href="../contact.html">CONTACT</a>
+    </div>
+
+    <!-- Content-width horizontal line below social row -->
+    <div class="home-content-divider"></div>
+
+    <!-- Copyright notice -->
+    <p class="copyright-text">&copy; 2026 Chooladeva Piyasiri. All rights reserved.</p>
+  </div>
+</div>
+
+<!-- Scroll-Spy Script for "ON THIS PAGE" Sidebar -->
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const sections = document.querySelectorAll('.cs-editorial-section');
+    const navLinks = document.querySelectorAll('.cs-toc-link');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = entry.target.getAttribute('id');
+          navLinks.forEach(link => {
+            link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
+          });
+        }
+      });
+    }, {
+      rootMargin: '-20% 0px -65% 0px',
+      threshold: 0
+    });
+
+    sections.forEach(sec => observer.observe(sec));
+  });
+</script>
+
+</body>
+</html>
