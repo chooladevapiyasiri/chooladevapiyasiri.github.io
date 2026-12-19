@@ -35,6 +35,25 @@
   "outcomes": "Uncovered a 16.1% overall attrition rate (237 departures) with elevated turnover among 0–2 yr new hires and Sales/Laboratory roles; identified a $6,503 avg monthly income (56.5% within band, 24.4% / 359 below 85% peer threshold, 19.1% / 281 above 115%), a -4.8% net gender pay variance ($7,662 male vs. $7,496 female avg) with HR at -10.7% and Research Director at +9.1%, and 263 stagnant employees (17.9%) exceeding 2 years without promotion (2.2 yrs avg, peaking at 15.0 yrs)."
 },
 {
+  "title": "NYC TLC Taxi Trip Data — Large-Scale Data Cleaning & EDA",
+  "slug": "nyc-taxi-eda",
+  "url": "projects/nyc-taxi-eda.html",
+  "tools": [
+    "Python",
+    "PyArrow",
+    "Parquet",
+    "EDA & Data Cleaning",
+    "Data Visualization",
+    "ETL & Data Pipelines",
+    "Statistical Analysis",
+    "Big Data Analytics"
+  ],
+  "summary": "Memory-efficient Python and PyArrow data engineering and exploratory analysis pipeline processing 22.84M New York City Yellow Taxi trips (Jan–Jun 2026) into a validated 21.55M-row, 23-column Parquet dataset (94.35% retention).",
+  "pipeline": "Pruned 15 of 20 columns and applied float32/int32 downcasting via pyarrow.parquet to load 22,836,530 raw rows into 1,552.9 MB of RAM; executed auditable validation checks removing 1,289,254 invalid rows (0 exact duplicates, 286,182 inverted timestamps, 240,489 duration outliers outside 1–240 min, 661,064 non-positive fares/distances, 29,838 99.9th-percentile outliers above $138.44 or 30.2 mi, and 71,681 invalid 0/>6 passenger counts) while flagging 5.31M null passenger counts; derived 7 trip-level and temporal features and exported a 673.8 MB Snappy-compressed Parquet file.",
+  "analysis": "Analyzed univariate distributions, diurnal and monthly demand trends, day-by-hour demand heatmaps, payment method mix, tipping behavior by rate code, top-15 pickup zones, fare-vs.-distance bivariate patterns (n=20,000), and a Pearson correlation matrix (r=0.96 base fare vs. total amount, r=0.88 distance vs. base fare, r=0.77 distance vs. duration).",
+  "outcomes": "Retained 21,547,276 clean trips (94.35%) with a 14.07 min median duration, 9.16 mph median speed, and 19.61% median tip percentage; confirmed demand peaks in short solo rides (1–1.5 mi, 10–12 min, 62.4% solo riders), credit card dominance (14.22M trips), Manhattan concentration (18.66M pickups led by Upper East Side South at 989,748), a >500K-trip spike at the $70 JFK flat fare, and peak weekday evening (Thu 21:00: 232K) vs. weekend overnight demand."
+},
+{
     "title": "Pizza Sales & Revenue Intelligence",
     "slug": "pizza-sales",
     "url": "projects/pizza-sales.html",
