@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Olist Brazilian E-Commerce — Multi-Table Cleaning, EDA &amp; BI — Chooladeva Piyasiri</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="olist_ecommerce case-study-page">
+
+<nav class="topnav">
+  <a href="../index.html" class="brand">Chooladeva Piyasiri</a>
+  <ul class="topnav-links">
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="../about.html">About</a></li>
+    <li><a href="../portfolio.html" class="active">Portfolio</a></li>
+    <li><a href="../articles.html">Articles</a></li>
+    <li><a href="../contact.html">Contact</a></li>
+    <li>
+      <a href="../assets/Chooladeva Piyasiri Resume.pdf" download="Chooladeva Piyasiri Resume.pdf" class="nav-cv-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3v12"></path>
+          <polyline points="8 11 12 15 16 11"></polyline>
+          <line x1="5" y1="20" x2="19" y2="20"></line>
+        </svg>
+        <span>DOWNLOAD CV</span>
+      </a>
+    </li>
+  </ul>
+</nav>
+
+<div class="content">
+  <div class="wrap">
+
+    <!-- Header Section -->
+    <header class="cs-header">
+      <a href="../portfolio.html" class="breadcrumb">&larr; Back to Portfolio</a>
+      <h1>Olist E-Commerce — Multi-Table Cleaning, EDA &amp; Tableau BI</h1>
+      <p class="lede">An end-to-end data engineering and exploratory analysis workflow combining 9 relational tables (~1.55 million raw rows, 99,441 orders) into an analysis-ready master dataset and interactive Tableau executive suite.</p>
+
+<div class="meta-row">
+  <span class="tag">PYTHON</span>
+  <span class="tag">TABLEAU</span>
+  <span class="tag">EDA &amp; DATA CLEANING</span>
+  <span class="tag">DATA VISUALIZATION</span>
+  <span class="tag">ETL &amp; DATA PIPELINES</span>
+  <span class="tag">STATISTICAL ANALYSIS</span>
+</div>
+
+      <div class="link-row">
+        <a href="https://github.com/chooladevapiyasiri/Data_Analytics_EDA_Portfolio/tree/main/Olist%20Ecommerce%20EDA" class="btn btn-outline" target="_blank" rel="noopener">View GitHub Repository</a>
+        <a href="https://public.tableau.com/app/profile/chooladevapiyasiri/viz/E-CommerceSalesOperationsPaymentAnalytics/ExecutiveOverviewDashboard" class="btn" target="_blank" rel="noopener">Launch Live Tableau Dashboard</a>
+      </div>
+    </header>
+
+    <!-- Two-Column Case Study Layout (Sticky TOC + Main Narrative) -->
+    <div class="cs-layout">
+
+      <!-- Left Sidebar: ON THIS PAGE -->
+      <aside class="cs-sidebar" aria-label="On this page">
+        <span class="cs-toc-label">ON THIS PAGE</span>
+        <nav class="cs-toc-nav">
+          <a href="#the-problem" class="cs-toc-link active">The Problem</a>
+          <a href="#the-approach" class="cs-toc-link">The Approach</a>
+          <a href="#key-decisions" class="cs-toc-link">Key Decisions</a>
+          <a href="#the-outcome" class="cs-toc-link">The Outcome</a>
+          <a href="#visual-artifacts" class="cs-toc-link">Visual Artifacts</a>
+        </nav>
+      </aside>
+
+      <!-- Right Main Column -->
+      <main class="cs-main">
+
+        <!-- 1. The Problem -->
+        <section id="the-problem" class="cs-editorial-section">
+          <h2>The Problem</h2>
+          <p>Olist connects small businesses across Brazil with major online marketplaces and manages orders through logistics partners. The key business question is, </em>where are customers experiencing problems, and how are these issues affecting the business?</em> Answering this requires combining nine data tables covering orders, items, payments, reviews, customers, sellers, products, and geolocation. These tables have different levels of detail, with each row representing an order, item, payment, review, or ZIP-code location.</p>
+          <p>Combining these tables incorrectly can inflate order counts and distort revenue, delivery, and customer satisfaction metrics. The goal was to build an auditable data pipeline to process nine relational CSV files containing approximately 1.55 million records across 99,441 orders from 2016 to 2018. The pipeline documents each table's grain and keys, checks data relationships, creates delivery and sales-related features, and provides interactive Tableau dashboards to support business decision-making.</p>
+
+          <!-- 3-Column KPI Stat Grid -->
+          <div class="cs-stat-grid">
+            <div class="cs-stat-box">
+              <span class="cs-stat-num">1.55M</span>
+              <span class="cs-stat-label">RAW ROWS (9 TABLES)</span>
+            </div>
+            <div class="cs-stat-box">
+              <span class="cs-stat-num">99,441</span>
+              <span class="cs-stat-label">ORDERS PRESERVED</span>
+            </div>
+            <div class="cs-stat-box">
+              <span class="cs-stat-num">37</span>
+              <span class="cs-stat-label">AUDITABLE CHECKS LOGGED</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. The Approach -->
+        <section id="the-approach" class="cs-editorial-section">
+          <h2>The Approach</h2>
+          <p>A modular, grain-safe pipeline was built in Python (<code>pandas</code>, <code>numpy</code>, <code>scipy.stats</code>) to ingest, validate, and join all nine datasets before publishing clean exports to an interactive Tableau suite.</p>
+
+          <ul class="cs-bullet-list">
+            <li><strong>Multi-Table Ingestion &amp; Schema Mapping:</strong> Loaded all 9 CSVs via a custom <code>read_olist()</code> loader with <code>utf-8-sig</code> encoding and string typing for ZIP-code prefixes to preserve leading zeros and prevent BOM join artifacts.</li>
+            <li><strong>Auditable Data Cleaning:</strong> Executed 37 logged checks covering timestamp validity, order-status consistency, key uniqueness, review de-duplication, product category translation, and geolocation consolidation, flagging anomalies instead of removing them.</li>
+            <li><strong>Grain-Safe Joins &amp; Master Tables:</strong> Rather than combining all data into one large table, constructed two separate datasets: an order-level master table (99,441 × 45) and an item-level items_clean table (112,650 × 23) using validated <code>many_to_one left</code> joins with row-count checks.</li>
+            <li><strong>Feature Engineering &amp; Statistical Validation:</strong> Derived <code>delivery_days</code>, <code>delay_days</code>, <code>is_late</code>, <code>gmv</code>, <code>freight_ratio</code>, and haversine <code>avg_seller_distance_km</code>, and validated the late-delivery impact on ratings with Mann-Whitney U and Spearman correlation tests.</li>
+          </ul>
+
+          <!-- Pipeline Diagram -->
+          <div class="pipeline-wrapper" style="margin-top: 32px;">
+            <div class="pipeline-container">
+              <div class="pipeline-step">
+                <div class="step-badge">01</div>
+                <div class="step-card">
+                  <div class="step-title">Multi-Table CSV Ingestion</div>
+                  <p class="step-desc">Loaded 9 relational files with exact ZIP-code string typing &amp; schema/grain mapping</p>
+                  <span class="step-tag">1,550,922 Raw Rows · 9 Tables</span>
+                </div>
+              </div>
+              <div class="pipeline-arrow">&darr;</div>
+              <div class="pipeline-step">
+                <div class="step-badge">02</div>
+                <div class="step-card">
+                  <div class="step-title">37 Auditable Cleaning Checks</div>
+                  <p class="step-desc">Removed 261,831 duplicate GPS rows, 27 out-of-Brazil coordinates &amp; 551 superseded reviews</p>
+                  <span class="step-tag">Flagging Over Deletion</span>
+                </div>
+              </div>
+              <div class="pipeline-arrow">&darr;</div>
+              <div class="pipeline-step">
+                <div class="step-badge">03</div>
+                <div class="step-card">
+                  <div class="step-title">Grain-Safe Joins &amp; Features</div>
+                  <p class="step-desc">Pre-aggregated payments &amp; geolocation; validated <code>many_to_one</code> joins with 0 inflation</p>
+                  <span class="step-tag">Master: 99,441 &times; 45 · Items: 112,650 &times; 23</span>
+                </div>
+              </div>
+              <div class="pipeline-arrow">&darr;</div>
+              <div class="pipeline-step">
+                <div class="step-badge">04</div>
+                <div class="step-card">
+                  <div class="step-title">Statistical EDA &amp; Tableau BI</div>
+                  <p class="step-desc">Non-parametric testing &amp; 3 interactive Tableau dashboards (Executive, Operations, Payment)</p>
+                  <span class="step-tag">99.7% Payment Reconciliation</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="figcaption">Figure 1: End-to-end multi-table ingestion, grain-safe cleaning, feature engineering, and Tableau BI pipeline.</p>
+        </section>
+
+        <!-- 3. Key Decisions -->
+        <section id="key-decisions" class="cs-editorial-section">
+          <h2>Key Decisions</h2>
+
+          <div class="cs-accordion">
+            <details class="cs-accordion-item">
+              <summary>
+                <span class="acc-num">01</span>
+                <span class="acc-title">Pre-Aggregating One-to-Many Tables Before Joining</span>
+                <span class="acc-icon">+</span>
+              </summary>
+              <div class="acc-body">
+                <p>Orders can have multiple payment rows or multiple geolocation points per ZIP prefix. Aggregating payments to one row per order and geolocation to median lat/lng per ZIP prefix before joining, backed by <code>validate="many_to_one"</code> conditions, prevented row duplication and preserved accurate order-level GMV.</p>
+              </div>
+            </details>
+
+            <details class="cs-accordion-item">
+              <summary>
+                <span class="acc-num">02</span>
+                <span class="acc-title">Flagging Anomalies Rather Than Dropping Orders</span>
+                <span class="acc-icon">+</span>
+              </summary>
+              <div class="acc-body">
+                <p>Rather than deleting valid business records, anomalies such as out-of-order timelines, unfulfilled childless orders, and items where shipping cost more than the item were flagged. Delivery KPIs were computed strictly on the delivered orders with consistent timelines, preserving all orders in the master table.</p>
+              </div>
+            </details>
+
+            <details class="cs-accordion-item">
+              <summary>
+                <span class="acc-num">03</span>
+                <span class="acc-title">Using Non-Parametric Tests for Polarized Ordinal Ratings</span>
+                <span class="acc-icon">+</span>
+              </summary>
+              <div class="acc-body">
+                <p>Because review scores are ordinal and heavily polarized, with 57.8% rated 5 stars and 11.5% rated 1 star, parametric t-tests would misstate the effect size. Mann-Whitney U (rank-biserial <em>r</em> = −0.64) and Spearman correlation (&rho; = &minus;0.40 among late orders) accurately measured how each additional day of delay lower customer satisfaction.</p>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <!-- 4. The Outcome -->
+        <section id="the-outcome" class="cs-editorial-section">
+          <h2>The Outcome</h2>
+          <p>The pipeline consolidated 1,550,922 raw rows into an analysis-ready order master table (99,441 &times 45) and item table (112,650 &times 23), achieving 99.7% payment reconciliation (R$15.85M in payments vs. R$15.84M in items + freight). Monthly orders grew from under 1,000 in January 2017 to a Black Friday peak of 7,421 orders (R$1.17M GMV) in November 2017 before stabilizing between ~6,200 and ~7,200 orders/month in 2018.</p>
+          <p>Overall fulfillment is reliable (97.02% delivered, 6.8% late rate, 10.2-day median delivery vs. 23.2-day promised window), but delivery performance varied significantly by location. São Paulo delivers in 8.8 days, whereas remote states like Amazonas (26.4 days) and Alagoas (24.5 days) wait nearly three times longer. Delivery delays also had a strong impact on customer satisfaction. Orders arriving 8+ days early average 4.32 stars, compared with 2.10 stars (4–7 days late) and 1.70 stars (8+ days late), where 79.3% received 1- or 2-star reviews. Meanwhile, revenue is concentrated among a relatively small group of sellers: just 540 sellers (17.7%) generate 80% of item revenue, and credit cards dominate payments (78.3% of value). Repeat purchasing remains a major growth opportunity, as 97.0% of unique buyers (92,096 of 94,983) placed only a single order.</p>
+
+          <!-- 3-Column Outcome KPI Stat Grid -->
+          <div class="cs-stat-grid">
+            <div class="cs-stat-box">
+              <span class="cs-stat-num">97.02%</span>
+              <span class="cs-stat-label">DELIVERED ORDER RATE</span>
+            </div>
+            <div class="cs-stat-box">
+              <span class="cs-stat-num">2.27 vs 4.29</span>
+              <span class="cs-stat-label">LATE VS ON-TIME STARS</span>
+            </div>
+            <div class="cs-stat-box">
+              <span class="cs-stat-num">78.3%</span>
+              <span class="cs-stat-label">CREDIT CARD VALUE SHARE</span>
+            </div>
+          </div>
+
+          <!-- Full Cleaning Audit Table -->
+          <div class="summary-box" style="padding: 0; overflow: hidden; margin: 28px 0;">
+            <table style="width: 100%; border-collapse: collapse; font-size: 0.92rem; text-align: left;">
+              <thead>
+                <tr style="border-bottom: 1px solid var(--line); background: rgba(255,255,255,0.03);">
+                  <th style="padding: 14px 18px; font-family: var(--font-mono); color: var(--text-muted);">Cleaning Rule / Stage</th>
+                  <th style="padding: 14px 18px; font-family: var(--font-mono); color: var(--text-muted);">Records Affected</th>
+                  <th style="padding: 14px 18px; font-family: var(--font-mono); color: var(--text-muted);">Key Threshold / Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr style="border-bottom: 1px solid var(--line);">
+                  <td style="padding: 14px 18px;">Geolocation Deduplication &amp; Bounds</td>
+                  <td style="padding: 14px 18px;">261,858 dropped</td>
+                  <td style="padding: 14px 18px;">261,831 dupes + 27 out-of-Brazil &rarr; 19,011 ZIPs</td>
+                </tr>
+                <tr style="border-bottom: 1px solid var(--line);">
+                  <td style="padding: 14px 18px;">Review Deduplication</td>
+                  <td style="padding: 14px 18px;">551 dropped</td>
+                  <td style="padding: 14px 18px;">Kept latest review per order (98,673 rows)</td>
+                </tr>
+                <tr style="border-bottom: 1px solid var(--line);">
+                  <td style="padding: 14px 18px;">Timeline Consistency Checks</td>
+                  <td style="padding: 14px 18px;">203 flagged</td>
+                  <td style="padding: 14px 18px;">189 out-of-order timelines excluded from KPIs</td>
+                </tr>
+                <tr style="border-bottom: 1px solid var(--line);">
+                  <td style="padding: 14px 18px;">Payment Aggregation</td>
+                  <td style="padding: 14px 18px;">103,886 &rarr; 99,440</td>
+                  <td style="padding: 14px 18px;">Aggregated multi-payment orders pre-join</td>
+                </tr>
+                <tr style="border-bottom: 1px solid var(--line);">
+                  <td style="padding: 14px 18px;">Products &amp; Categories</td>
+                  <td style="padding: 14px 18px;">627 standardized</td>
+                  <td style="padding: 14px 18px;">610 missing &rarr; <code>unknown</code>; 4 zero sizes &rarr; <code>NaN</code></td>
+                </tr>
+                <tr>
+                  <td style="padding: 14px 18px; font-weight: 600; color: #38BDF8;">Master &amp; Item Table Reconciliation</td>
+                  <td style="padding: 14px 18px; font-weight: 600; color: #38BDF8;">0 rows inflated</td>
+                  <td style="padding: 14px 18px; font-weight: 600; color: var(--accent-2);">99.7% payment match (within R$1)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>The recommendations focus on adjusting delivery estimates in states with high late-delivery rates, including Alagoas (21.4%), Maranhão (17.5%), and Sergipe (15.3%); reviewing survey timing, as 5.2% of surveys were submitted before delivery and averaged just 1.93 stars; and increasing repeat purchases from the current low level to above 3.0%.</p>
+        </section>
+
+<!-- 5. Visual Artifacts -->
+        <section id="visual-artifacts" class="cs-editorial-section">
+          <h2>Visual Artifacts</h2>
+
+          <!-- Interactive Tableau Dashboard Suite -->
+          <div class="artifact-stack">
+            <figure class="artifact-card" style="width: 100%;">
+              <div class="artifact-card-header">
+                <span class="artifact-label">Figure 2A &middot; Executive Overview Dashboard</span>
+                <span class="artifact-badge">Tableau BI</span>
+              </div>
+              <div class="artifact-media--dark">
+                <img src="assets/olist_ecommerce_eda/1.png" alt="Olist E-Commerce Executive Overview Tableau Dashboard showing GMV, total orders, AOV, review score, on-time rate, Brazil map, top categories, and payment mix" loading="lazy">
+              </div>
+              <figcaption class="artifact-caption">
+                <strong>Executive Overview (Tableau):</strong> Tracks total GMV, order volume, AOV, average review score, and on-time rate alongside monthly trends, state-level GMV map, top 10 revenue categories, and payment-type mix.
+              </figcaption>
+            </figure>
+
+            <figure class="artifact-card" style="width: 100%;">
+              <div class="artifact-card-header">
+                <span class="artifact-label">Figure 2B &middot; Delivery &amp; Customer Experience Dashboard</span>
+                <span class="artifact-badge">Tableau BI</span>
+              </div>
+              <div class="artifact-media--dark">
+                <img src="assets/olist_ecommerce_eda/2.png" alt="Olist Delivery and Customer Experience Tableau Dashboard showing late rate, median delivery days, delay bucket review impact, Brazil state map, and pre-delivery survey impact" loading="lazy">
+              </div>
+              <figcaption class="artifact-caption">
+                <strong>Delivery &amp; Customer Experience (Tableau):</strong> Highlights the late rate, median delivery vs. promise, the late review penalty, state-level late rates, and the orders surveyed before delivery.
+              </figcaption>
+            </figure>
+
+            <figure class="artifact-card" style="width: 100%;">
+              <div class="artifact-card-header">
+                <span class="artifact-label">Figure 2C &middot; Products, Freight &amp; Sellers Dashboard</span>
+                <span class="artifact-badge">Tableau BI</span>
+              </div>
+              <div class="artifact-media--dark">
+                <img src="assets/olist_ecommerce_eda/3.png" alt="Olist Products, Freight and Sellers Tableau Dashboard showing total item revenue, freight percentage, active sellers, seller Pareto curve, category reviews, and freight share" loading="lazy">
+              </div>
+              <figcaption class="artifact-caption">
+                <strong>Products, Freight &amp; Sellers (Tableau):</strong> Analyzes item revenue, freight-to-price ratio, active sellers, average seller distance, the seller Pareto curve, and freight share by category.
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Artifact Group 2: Exploratory Data Analysis (2-Column Grid) -->
+          <div class="artifact-grid-2">
+            <!-- Figure 3A -->
+            <figure class="artifact-card" style="margin: 0;">
+              <div class="artifact-card-header">
+                <span class="artifact-label">Figure 3A &middot; Monthly Orders &amp; GMV</span>
+                <span class="artifact-badge">EDA</span>
+              </div>
+              <div class="artifact-media">
+                <img src="assets/olist_ecommerce_eda/1 Monthly Order Volume and GMV Trends.png" alt="Olist monthly order volume and GMV trends from January 2017 to August 2018" loading="lazy">
+              </div>
+              <figcaption class="artifact-caption">
+                <strong>Monthly Sales Trajectory:</strong> Orders climb from under 1,000 in Jan 2017 to a Black Friday peak of 7,421 (R$ 1.17M GMV) in Nov 2017, stabilizing at 6,200–7,200 orders/month in 2018.
+              </figcaption>
+            </figure>
+
+            <!-- Figure 3B -->
+            <figure class="artifact-card" style="margin: 0;">
+              <div class="artifact-card-header">
+                <span class="artifact-label">Figure 3B &middot; State Delivery Performance</span>
+                <span class="artifact-badge">Logistics EDA</span>
+              </div>
+              <div class="artifact-media">
+                <img src="assets/olist_ecommerce_eda/4 State-Level Order Volume & Delivery Performance.png" alt="Top 10 Brazilian states by order volume, average delivery days, and late delivery rate" loading="lazy">
+              </div>
+              <figcaption class="artifact-caption">
+                <strong>Geographic Delivery Gap:</strong> SP delivers fastest, while remote AM takes 26.4 days yet holds a 2.8% late rate thanks to realistic delivery promises—unlike AL.
+              </figcaption>
+            </figure>
+
+            <!-- Figure 3C -->
+            <figure class="artifact-card" style="margin: 0;">
+              <div class="artifact-card-header">
+                <span class="artifact-label">Figure 3C &middot; Late Delivery vs. Reviews</span>
+                <span class="artifact-badge">Impact EDA</span>
+              </div>
+              <div class="artifact-media">
+                <img src="assets/olist_ecommerce_eda/6 Review Score Distribution & Impact of Delivery Delay on Customer Ratings.png" alt="Review score distribution and average rating drop by delivery delay bucket" loading="lazy">
+              </div>
+              <figcaption class="artifact-caption">
+                <strong>Satisfaction Collapse:</strong> Ratings drop from 4.32 stars (8+ days early) to 1.70 stars (8+ days late), with 1–2 star reviews jumping from 12.4% on-time to 79.3% on severe delays.
+              </figcaption>
+            </figure>
+
+            <!-- Figure 3D -->
+            <figure class="artifact-card" style="margin: 0;">
+              <div class="artifact-card-header">
+                <span class="artifact-label">Figure 3D &middot; Seller Pareto Curve</span>
+                <span class="artifact-badge">Commercial EDA</span>
+              </div>
+              <div class="artifact-media">
+                <img src="assets/olist_ecommerce_eda/9 Seller Revenue Concentration (Pareto Analysis).png" alt="Pareto curve showing seller revenue concentration across Olist marketplace" loading="lazy">
+              </div>
+              <figcaption class="artifact-caption">
+                <strong>80/20 Seller Concentration:</strong> Just 540 sellers (17.7%) generate 80% of item revenue, showing heavy reliance on top-performing merchants.
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Artifact Group 3: Full-Width Analytical Charts -->
+          <div class="artifact-stack">
+            <figure class="artifact-card" style="width: 100%;">
+              <div class="artifact-card-header">
+                <span class="artifact-label">Figure 4A &middot; Order Volume Heatmap (Day &times; Hour)</span>
+                <span class="artifact-badge">Temporal EDA</span>
+              </div>
+              <div class="artifact-media">
+                <img src="assets/olist_ecommerce_eda/12 Order Volume Heatmap (Day of Week & Hour).png" alt="Heatmap of Olist order volume by day of week and hour of day" loading="lazy">
+              </div>
+              <figcaption class="artifact-caption">
+                <strong>Weekday &amp; Weekend Demand:</strong> Weekday volume peaks at 900–1,000+ orders/hour between 10:00 and 16:00. Saturday is the quietest day, while Sunday rebounds sharply to 870–967 orders/hour from 18:00 to 22:00.
+              </figcaption>
+            </figure>
+
+            <figure class="artifact-card" style="width: 100%; max-width: 720px; align-self: center;">
+              <div class="artifact-card-header">
+                <span class="artifact-label">Figure 4B &middot; Customer Repeat Purchase Rate &amp; Order Frequency</span>
+                <span class="artifact-badge">Retention EDA</span>
+              </div>
+              <div class="artifact-media">
+                <img src="assets/olist_ecommerce_eda/11 Customer Repeat Purchase Rate & Order Frequency.png" alt="Bar chart of customers by number of orders showing 97% one-time buyers" loading="lazy">
+              </div>
+              <figcaption class="artifact-caption">
+                <strong>Low Repeat Purchasing:</strong> 92,096 customers (97.0%) placed only a single order, while just 2,651 (2.8%) ordered twice and 188 (0.2%) ordered three times, highlighting a major retention opportunity.
+              </figcaption>
+            </figure>
+          </div>
+
+<!-- Artifact Group 4: Pure-CSS Visual Audit Bar Chart -->
+          <div class="bar-chart-box">
+            <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 18px;">
+              <span class="artifact-label">Figure 5 &middot; Rows Removed by Cleaning Rule (262,409 Total Drops)</span>
+              <span class="artifact-badge">Audit</span>
+            </div>
+
+            <div class="bar-row">
+              <div class="bar-meta">
+                <span class="bar-model-name" style="color: #38BDF8; font-weight: 600;">Geolocation Duplicate GPS Coordinates</span>
+                <span class="bar-score" style="color: var(--accent-2); font-weight: 600;">261,831 (99.78%)</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill highlight" style="width: 99.78%;"></div>
+              </div>
+            </div>
+
+            <div class="bar-row">
+              <div class="bar-meta">
+                <span class="bar-model-name">Review Deduplication (Superseded Reviews)</span>
+                <span class="bar-score">551 (0.21%)</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill" style="width: 1%;"></div>
+              </div>
+            </div>
+
+            <div class="bar-row">
+              <div class="bar-meta">
+                <span class="bar-model-name">Out-of-Brazil Geolocation Coordinates</span>
+                <span class="bar-score">27 (0.01%)</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill" style="width: 0.5%;"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Full-page horizontal separator line -->
+    <div class="home-divider"></div>
+
+    <!-- Centered text links row -->
+    <div class="social-row">
+      <a href="https://www.linkedin.com/in/chooladevapiyasiri/" target="_blank" rel="noopener">LINKEDIN</a>
+      <a href="mailto:chooladeva.lp@gmail.com">EMAIL</a>
+      <a href="https://github.com/chooladevapiyasiri" target="_blank" rel="noopener">GITHUB</a>
+      <a href="../contact.html">CONTACT</a>
+      <a href="../chatbot.html">ASK PORTFOLIO</a>
+    </div>
+
+    <!-- Content-width horizontal line below social row -->
+    <div class="home-content-divider"></div>
+
+    <!-- Copyright notice -->
+    <p class="copyright-text">&copy; 2026 Chooladeva Piyasiri. All rights reserved.</p>
+  </div>
+</div>
+
+<!-- Scroll-Spy Script for "ON THIS PAGE" Sidebar -->
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const sections = document.querySelectorAll('.cs-editorial-section');
+    const navLinks = document.querySelectorAll('.cs-toc-link');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = entry.target.getAttribute('id');
+          navLinks.forEach(link => {
+            link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
+          });
+        }
+      });
+    }, {
+      rootMargin: '-20% 0px -65% 0px',
+      threshold: 0
+    });
+
+    sections.forEach(sec => observer.observe(sec));
+  });
+</script>
+
+</body>
+</html>
