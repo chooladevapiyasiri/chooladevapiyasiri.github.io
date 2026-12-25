@@ -35,6 +35,23 @@
   "outcomes": "Uncovered a 16.1% overall attrition rate (237 departures) with elevated turnover among 0–2 yr new hires and Sales/Laboratory roles; identified a $6,503 avg monthly income (56.5% within band, 24.4% / 359 below 85% peer threshold, 19.1% / 281 above 115%), a -4.8% net gender pay variance ($7,662 male vs. $7,496 female avg) with HR at -10.7% and Research Director at +9.1%, and 263 stagnant employees (17.9%) exceeding 2 years without promotion (2.2 yrs avg, peaking at 15.0 yrs)."
 },
 {
+  "title": "Olist E-Commerce — Multi-Table Cleaning, EDA & Tableau BI",
+  "slug": "olist-ecommerce-eda",
+  "url": "projects/olist-ecommerce-eda.html",
+  "tools": [
+    "Python",
+    "Tableau",
+    "EDA & Data Cleaning",
+    "Data Visualization",
+    "ETL & Data Pipelines",
+    "Statistical Analysis"
+  ],
+  "summary": "End-to-end Python data engineering, exploratory analysis, and interactive Tableau BI suite combining 9 relational tables (~1.55M raw rows, 99,441 orders from 2016–2018) into grain-safe master and item datasets with 99.7% payment reconciliation.",
+  "pipeline": "Ingested 9 relational CSVs (1,550,922 raw rows) via a custom utf-8-sig read_olist() loader with string-typed ZIP prefixes; executed 37 auditable checks dropping 262,409 rows (261,831 duplicate GPS rows, 27 out-of-Brazil coordinates, 551 superseded reviews) while flagging anomalies (203 timeline checks, 189 out-of-order timelines); pre-aggregated one-to-many payments (103,886 to 99,440) and geolocation (19,011 ZIPs) before validated many_to_one left joins to build an order master table (99,441 x 45) and item table (112,650 x 23) with 0 inflated rows.",
+  "analysis": "Derived delivery_days, delay_days, is_late, gmv, freight_ratio, and haversine avg_seller_distance_km; applied Mann-Whitney U (rank-biserial r = -0.64) and Spearman correlation (rho = -0.40 among late orders) tests for polarized ordinal ratings; analyzed monthly GMV trajectories, state-level delivery gaps, seller Pareto concentration, day-by-hour demand heatmaps, and repeat purchasing across 3 Tableau dashboards.",
+  "outcomes": "Achieved 99.7% payment reconciliation (R$15.85M payments vs. R$15.84M items + freight) with a 97.02% delivered rate, 6.8% late rate, and 10.2-day median delivery (vs. 23.2-day promise); uncovered a Black Friday peak of 7,421 orders (R$1.17M GMV), severe rating drops on delays (4.32 stars 8+ days early vs. 1.70 stars 8+ days late; 79.3% 1–2 star reviews), 80/20 seller concentration (540 sellers / 17.7% driving 80% of item revenue), 78.3% credit card payment value share, and 97.0% one-time buyers (92,096 of 94,983)."
+},
+{
   "title": "NYC TLC Taxi Trip Data — Large-Scale Data Cleaning & EDA",
   "slug": "nyc-taxi-eda",
   "url": "projects/nyc-taxi-eda.html",
