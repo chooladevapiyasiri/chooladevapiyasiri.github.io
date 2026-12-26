@@ -162,7 +162,7 @@
                 <span class="acc-icon">+</span>
               </summary>
               <div class="acc-body">
-                <p>Approximately 25.51% of raw records (5,311,610 after prior filters, or 24.57%) had null <code>passenger_count</code> values due to reporting differences across vendors. Instead of dropping nearly a quarter of the dataset, rows with valid 1–6 counts or <code>NaN</code> were retained alongside an explicit <code>is_passenger_count_missing</code> flag, while only invalid 0 and &gt;6 entries (71,681 rows) were removed.</p>
+                <p>Approximately 25.51% of raw records (about 5.31M) had null <code>passenger_count</code> values due to reporting differences across vendors. Instead of dropping nearly a quarter of the dataset, rows with valid 1–6 counts or <code>NaN</code> were retained alongside an explicit <code>is_passenger_count_missing</code> flag, while only invalid 0 and &gt;6 entries (71,681 rows) were removed.</p>
               </div>
             </details>
 
@@ -276,7 +276,7 @@
                 <img src="assets/nyc_taxi_eda/1.png" alt="NYC Yellow Taxi trip distance, duration, base fare, and passenger count distributions" loading="lazy">
               </div>
               <figcaption class="artifact-caption">
-                <strong>Trip Distributions Overview:</strong> Distance, duration, and base fare are heavily right-skewed, with a visible spike around $70 representing JFK flat-rate trips. Solo riders account for 62.4% of trips with recorded passenger counts.
+                <strong>Trip Distributions Overview:</strong> Distance, duration, and base fare are heavily right-skewed, with a visible spike around $70 representing JFK flat-rate trips. Solo riders account for 62.4% of all cleaned trips.
               </figcaption>
             </figure>
 
