@@ -12,6 +12,13 @@
 
 <nav class="topnav">
   <a href="index.html" class="brand">Chooladeva Piyasiri</a>
+<button type="button" class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </button>
   <ul class="topnav-links">
     <li><a href="index.html">Home</a></li>
     <li><a href="about.html">About</a></li>
@@ -285,8 +292,8 @@
 
         <!-- Card 6 -->
         <div class="proj-card" data-tools="Python,Scikit-learn" data-skills="Machine Learning,EDA & Data Cleaning,Data Visualization,Statistical Analysis">
-          <div class="proj-card-img">
-            <img src="projects/assets/demand_forecasting/supermarket_analysis.jpg" alt="Project 6 screenshot">
+          <div class="proj-card-img fit-supermarket">
+             <img src="projects/assets/demand_forecasting/supermarket_analysis.jpg" alt="Project 6 screenshot">
           </div>
           <div class="proj-card-content">
             <div class="proj-tags">
@@ -326,7 +333,7 @@
 
         <!-- Card 10 -->
         <div class="proj-card" data-tools="Python,Scikit-learn" data-skills="Machine Learning,EDA & Data Cleaning,Data Visualization,Statistical Analysis">
-          <div class="proj-card-img">
+          <div class="proj-card-img fit-energy">
             <img src="projects/assets/energy_forecasting/energy_consumption.jpg" alt="Regional Energy Demand Forecasting & Planning Screenshot">
           </div>
           <div class="proj-card-content">
@@ -415,6 +422,14 @@
 <!-- Search & Pill Filtering Script -->
 <script>
   document.addEventListener('DOMContentLoaded', () => {
+const nav = document.querySelector('.topnav');
+    const toggle = document.querySelector('.nav-toggle');
+    if (nav && toggle) {
+      toggle.addEventListener('click', () => {
+        const isOpen = nav.classList.toggle('menu-open');
+        toggle.setAttribute('aria-expanded', String(isOpen));
+      });
+    }
     const searchInput = document.getElementById('project-search');
     const countDisplay = document.getElementById('project-count');
     const pills = document.querySelectorAll('.filter-pill');
