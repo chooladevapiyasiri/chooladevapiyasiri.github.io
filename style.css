@@ -424,7 +424,7 @@ body.case-study-page .social-row a:hover {
 
 @media (max-width: 720px) {
   .home .wrap {
-    padding: 0 24px;
+    padding: 0 44px;
   }
 
   .home-hero-editorial {
@@ -823,6 +823,17 @@ body:has(.portfolio-grid) .wrap {
   .portfolio-grid {
     grid-template-columns: 1fr;
     gap: 24px;
+  }
+
+.proj-card-img {
+    height: auto !important;
+  }
+
+  .proj-card-img img {
+    width: 100% !important;
+    height: auto !important;
+    object-fit: contain !important;
+    display: block;
   }
 
 /* Keep "14 of 14" inside the search box */
@@ -3007,7 +3018,7 @@ figcaption,
 .proj-card-img.fit-supermarket img,
 .proj-card-img.fit-energy img {
   width: 100% !important;
-  height: 100% !important;
+  height: auto !important;
   object-fit: cover !important;
   object-position: center !important;
   display: block;
