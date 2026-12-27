@@ -2998,3 +2998,20 @@ figcaption,
     font-size: 0.78rem !important;
   }
 }
+
+/* Hide mobile CTA copy on desktop */
+.cta-mobile-only {
+  display: none !important;
+}
+
+@media (max-width: 720px) {
+  .cta-desktop-only {
+    display: none !important;
+  }
+
+  .cta-mobile-only {
+    display: flex !important;
+    margin-top: 32px !important;
+    margin-bottom: 16px !important;
+  }
+}
