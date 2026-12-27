@@ -440,7 +440,16 @@ body.case-study-page .social-row a:hover {
     letter-spacing: -1px;
     margin-bottom: 24px;
   }
-
+ 
+ body.home .social-row,
+  body.about .social-row,
+  body.portfolio .social-row,
+  body.articles .social-row,
+  body.contact .social-row,
+  body.case-study-page .social-row {
+    justify-content: flex-start !important;
+    gap: 18px 24px !important;
+  }
  body.home .copyright-text,
  body.home p.copyright-text,
  body.about .copyright-text,
@@ -816,15 +825,35 @@ body:has(.portfolio-grid) .wrap {
     gap: 24px;
   }
 
+/* Keep "14 of 14" inside the search box */
+  .search-bar-box {
+    gap: 8px;
+    padding: 10px 12px !important;
+  }
+
+  .search-bar-box input {
+    min-width: 0 !important;
+    width: 100%;
+    font-size: 0.85rem !important;
+  }
+
+  .project-count {
+    flex-shrink: 0;
+    margin-left: 4px !important;
+    font-size: 0.75rem !important;
+  }
+
+  /* Fill card images edge-to-edge on mobile (fixes empty side/top/bottom bars) */
   .proj-card-img {
-    height: auto;
+    height: 200px !important;
     aspect-ratio: 16 / 9;
   }
 
   .proj-card-img img {
-    height: 100%;
-    object-fit: contain;
-    background-color: var(--bg-panel);
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: center !important;
   }
 }
 
@@ -1517,16 +1546,48 @@ body.about .hero .lede-accent {
     margin-top: 0;
   }
 
+/* About page: Photo -> Bio -> Skills -> Academic -> CTA buttons */
   .about-bio-grid {
-    flex-direction: column;
-    align-items: center;
-    gap: 24px;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 28px !important;
+  }
+
+  .about-left-sticky,
+  .about-right-col {
+    display: contents !important;
   }
 
   .bio-photo-float {
-    width: 220px;
-    height: auto;
-    margin-top: 0;
+    order: 1;
+    width: 220px !important;
+    margin: 0 auto !important;
+    display: block;
+  }
+
+  .about-bio-text {
+    order: 2;
+    text-align: left !important;
+    width: 100%;
+  }
+
+  .about-skills-block {
+    order: 3;
+    width: 100%;
+    margin-top: 24px !important;
+    padding-top: 28px !important;
+  }
+
+  /* Push CTA buttons below the Academic section */
+  .about-cta-row {
+    order: 5;
+    margin-top: 32px !important;
+    margin-bottom: 12px !important;
+  }
+
+  .academic-section {
+    padding-top: 28px !important;
   }
 }
 
@@ -2142,6 +2203,37 @@ figcaption,
     gap: 16px;
   }
 
+/* Allow outcome tables to scroll cleanly without clipping */
+  .cs-editorial-section .summary-box {
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+  }
+
+  .cs-editorial-section .summary-box table {
+    min-width: 520px;
+    width: 100%;
+  }
+
+  /* Fix KPI card right border artifact on mobile */
+  .cs-stat-grid {
+    grid-template-columns: 1fr !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    background-clip: padding-box;
+  }
+
+  .cs-stat-box {
+    width: 100% !important;
+    box-sizing: border-box !important;
+    border-right: none !important;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .cs-stat-box:last-child {
+    border-bottom: none !important;
+  }
+
   .cs-section {
     padding: 28px 0;
   }
@@ -2516,19 +2608,26 @@ figcaption,
   .cs-sidebar {
     position: static;
     border-bottom: 1px solid var(--line);
-    padding-bottom: 16px;
+    padding-bottom: 20px;
+    text-align: center;
+  }
+
+  .cs-toc-label {
+    text-align: center;
   }
 
   .cs-toc-nav {
-    flex-direction: row;
-    flex-wrap: wrap;
-    gap: 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
   }
 
   .cs-toc-link {
     border-left: none;
     border-bottom: 2px solid transparent;
-    padding: 4px 2px;
+    padding: 6px 10px;
+    text-align: center;
   }
 
   .cs-toc-link.active {
@@ -2808,4 +2907,94 @@ figcaption,
   padding: 0;
   border-radius: 0;
   display: block;
+}
+
+/* =========================================================
+   Mobile Fixes Only (<= 720px) — Desktop Untouched
+   ========================================================= */
+
+/* Hide hamburger button on desktop */
+.nav-toggle {
+  display: none;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--text);
+  width: 40px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+}
+
+.nav-toggle svg {
+  width: 22px;
+  height: 22px;
+}
+
+@media (max-width: 720px) {
+  :root {
+    --nav-h: 64px;
+  }
+
+  .topnav {
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    height: var(--nav-h) !important;
+    padding: 0 20px !important;
+    gap: 0 !important;
+  }
+
+  .topnav .brand {
+    font-size: 1.05rem !important;
+    white-space: nowrap;
+    text-align: left;
+  }
+
+  .nav-toggle {
+    display: inline-flex;
+  }
+
+  /* Slide-down menu panel */
+  .topnav-links {
+    display: none !important;
+    position: fixed;
+    top: var(--nav-h);
+    left: 0;
+    width: 100%;
+    background: var(--bg-panel);
+    border-bottom: 1px solid var(--line);
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    padding: 20px 24px 28px !important;
+    gap: 18px !important;
+    z-index: 40;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+  }
+
+  .topnav.menu-open .topnav-links {
+    display: flex !important;
+  }
+
+  .topnav-links li {
+    width: 100%;
+    margin-left: 0 !important;
+  }
+
+  .topnav-links li:has(.nav-cv-btn) {
+    margin-left: 0 !important;
+    margin-top: 6px;
+  }
+
+  .topnav-links a {
+    display: inline-block;
+    font-size: 1.05rem !important;
+  }
+
+  .topnav-links a.nav-cv-btn {
+    padding: 10px 18px !important;
+    font-size: 0.78rem !important;
+  }
 }
