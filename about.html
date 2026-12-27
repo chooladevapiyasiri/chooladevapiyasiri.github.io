@@ -12,6 +12,13 @@
 
 <nav class="topnav">
   <a href="index.html" class="brand">Chooladeva Piyasiri</a>
+<button type="button" class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </button>
   <ul class="topnav-links">
     <li><a href="index.html">Home</a></li>
     <li><a href="about.html" class="active">About</a></li>
@@ -45,7 +52,7 @@
         <div class="about-left-sticky">
           <img src="assets/Linkedin Profile Picture.jpg" alt="Chooladeva Piyasiri" class="bio-photo-float">
 
-          <div class="about-cta-row">
+          <div class="about-cta-row cta-desktop-only">
             <a href="portfolio.html" class="home-cta-btn">
               <span>View Selected Work</span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -129,7 +136,23 @@
       </div>
     
    </section>
+<div class="about-cta-row cta-mobile-only">
+  <a href="portfolio.html" class="home-cta-btn">
+    <span>View Selected Work</span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="7" y1="17" x2="17" y2="7"></line>
+      <polyline points="7 7 17 7 17 17"></polyline>
+    </svg>
+  </a>
 
+  <a href="contact.html" class="about-cta-outline">
+    <span>Start a Conversation</span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="7" y1="17" x2="17" y2="7"></line>
+      <polyline points="7 7 17 7 17 17"></polyline>
+    </svg>
+  </a>
+</div>
     <!-- Full-page horizontal separator line -->
     <div class="home-divider"></div>
 
@@ -150,5 +173,17 @@
     <p class="copyright-text">&copy; 2026 Chooladeva Piyasiri. All rights reserved.</p>
     </div>
 </div> 
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const nav = document.querySelector('.topnav');
+    const toggle = document.querySelector('.nav-toggle');
+    if (nav && toggle) {
+      toggle.addEventListener('click', () => {
+        const isOpen = nav.classList.toggle('menu-open');
+        toggle.setAttribute('aria-expanded', String(isOpen));
+      });
+    }
+  });
+</script>
 </body>
 </html>
