@@ -370,5 +370,17 @@ VsDeptBench    = YearsSinceLastPromotion - AVG(YearsSinceLastPromotion) OVER (PA
   });
 </script>
 
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const nav = document.querySelector('.topnav');
+    const toggle = document.querySelector('.nav-toggle');
+    if (nav && toggle) {
+      toggle.addEventListener('click', () => {
+        const isOpen = nav.classList.toggle('menu-open');
+        toggle.setAttribute('aria-expanded', String(isOpen));
+      });
+    }
+  });
+</script>
 </body>
 </html>
