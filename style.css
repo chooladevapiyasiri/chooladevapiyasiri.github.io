@@ -843,18 +843,6 @@ body:has(.portfolio-grid) .wrap {
     font-size: 0.75rem !important;
   }
 
-  /* Fill card images edge-to-edge on mobile (fixes empty side/top/bottom bars) */
-  .proj-card-img {
-    height: 200px !important;
-    aspect-ratio: 16 / 9;
-  }
-
-  .proj-card-img img {
-    width: 100% !important;
-    height: 100% !important;
-    object-fit: cover !important;
-    object-position: center !important;
-  }
 }
 
 /* =========================================================
@@ -1581,7 +1569,6 @@ body.about .hero .lede-accent {
 
   /* Push CTA buttons below the Academic section */
   .about-cta-row {
-    order: 5;
     margin-top: 32px !important;
     margin-bottom: 12px !important;
   }
@@ -3014,4 +3001,14 @@ figcaption,
     margin-top: 32px !important;
     margin-bottom: 16px !important;
   }
+}
+
+/* Individual card image fits — Supermarket & Regional Energy */
+.proj-card-img.fit-supermarket img,
+.proj-card-img.fit-energy img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center !important;
+  display: block;
 }
