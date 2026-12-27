@@ -12,6 +12,13 @@
 <canvas id="hero-network" aria-hidden="true"></canvas>
 <nav class="topnav">
   <a href="index.html" class="brand">Chooladeva Piyasiri</a>
+<button type="button" class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </button>
   <ul class="topnav-links">
     <li><a href="index.html" class="active">Home</a></li>
     <li><a href="about.html">About</a></li>
@@ -175,6 +182,13 @@
 
 <script>
   document.addEventListener('DOMContentLoaded', () => {
+    const nav = document.querySelector('.topnav');
+    const toggle = document.querySelector('.nav-toggle');
+    if (nav && toggle) {
+      toggle.addEventListener('click', () => {
+        const isOpen = nav.classList.toggle('menu-open');
+        toggle.setAttribute('aria-expanded', String(isOpen));
+      });
     const canvas = document.getElementById('hero-network');
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
