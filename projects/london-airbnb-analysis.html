@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>London Inside Airbnb Pricing Analysis — Chooladeva Piyasiri</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="london_airbnb case-study-page">
+
+<nav class="topnav">
+  <a href="../index.html" class="brand">Chooladeva Piyasiri</a>
+  <button type="button" class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </button>
+  <ul class="topnav-links">
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="../about.html">About</a></li>
+    <li><a href="../portfolio.html" class="active">Portfolio</a></li>
+    <li><a href="../articles.html">Articles</a></li>
+    <li><a href="../contact.html">Contact</a></li>
+    <li>   
+      <a href="../assets/Chooladeva Piyasiri Resume.pdf" download="Chooladeva Piyasiri Resume.pdf" class="nav-cv-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3v12"></path>
+          <polyline points="8 11 12 15 16 11"></polyline>
+          <line x1="5" y1="20" x2="19" y2="20"></line>
+        </svg>
+        <span>DOWNLOAD CV</span>
+      </a>
+    </li>
+  </ul>
+</nav>
+
+<div class="content">
+  <div class="wrap">
+
+    <!-- Header Section -->
+    <header class="cs-header">
+      <a href="../portfolio.html" class="breadcrumb">&larr; Back to Portfolio</a>
+      <h1>London Inside Airbnb Pricing Analysis</h1>
+      <p class="lede">An end-to-end Microsoft SQL Server data pipeline and formula-connected Excel analytics dashboard analyzing London Airbnb supply, neighbourhood pricing benchmarks, housing saturation risk, and host review-activity cohorts.</p>
+      
+      <div class="meta-row">
+        <span class="tag">SQL</span>
+        <span class="tag">EXCEL</span>
+        <span class="tag">EDA &amp; DATA CLEANING</span>
+        <span class="tag">DATA WAREHOUSING &amp; SCHEMA DESIGN</span>
+        <span class="tag">ETL &amp; DATA PIPELINES</span>
+        <span class="tag">DATA STORYTELLING</span>
+      </div>
+
+      <div class="link-row">
+        <a href="https://github.com/chooladevapiyasiri/SQL_Project_Portfolio/tree/main/London%20Inside%20Airbnb%20Pricing%20Analysis" class="btn" target="_blank" rel="noopener">View GitHub Repository</a>
+        <a href="https://github.com/chooladevapiyasiri/SQL_Project_Portfolio/tree/main/London%20Inside%20Airbnb%20Pricing%20Analysis/Excel%20Dashboard" class="btn btn-outline">View Excel Dashboard &amp; Outputs</a>
+      </div>
+    </header>
+
+    <!-- Two-Column Case Study Layout (Sticky TOC + Main Narrative) -->
+    <div class="cs-layout">
+
+      <!-- Left Sidebar: ON THIS PAGE -->
+      <aside class="cs-sidebar" aria-label="On this page">
+        <span class="cs-toc-label">ON THIS PAGE</span>
+        <nav class="cs-toc-nav">
+          <a href="#the-problem" class="cs-toc-link active">The Problem</a>
+          <a href="#the-approach" class="cs-toc-link">The Approach</a>
+          <a href="#key-decisions" class="cs-toc-link">Key Decisions</a>
+          <a href="#the-outcome" class="cs-toc-link">The Outcome</a>
+          <a href="#visual-artifacts" class="cs-toc-link">Visual Artifacts</a>
+        </nav>
+      </aside>
+
+      <!-- Right Main Column -->
+      <main class="cs-main">
+
+        <!-- 1. The Problem -->
+        <section id="the-problem" class="cs-editorial-section">
+          <h2>The Problem</h2>
+          <p>Short-term rental markets in major cities like London are difficult to evaluate from raw CSV exports alone. Listing prices are formatted as currency strings, roughly a third of snapshot records lack usable prices, and supply is heavily concentrated in specific central boroughs, masking housing saturation risks and true neighbourhood pricing tiers.</p>
+          <p>Using Inside Airbnb London snapshot data (91,954 raw listings, with 59,905 priced listings usable for pricing analysis), the goal was to build an idempotent SQL Server analytics pipeline and interactive Excel reporting layer capable of benchmarking neighbourhood prices, flagging high-risk entire-home saturation, and tracking host review-activity cohorts.</p>
+
+<!-- 3-Column KPI Stat Grid -->
+          <div class="cs-stat-grid">
+            <div class="cs-stat-box">
+              <span class="cs-stat-num">91,954</span>
+              <span class="cs-stat-label">RAW LONDON LISTINGS</span>
+            </div>
+            <div class="cs-stat-box">
+              <span class="cs-stat-num">35%</span>
+              <span class="cs-stat-label">MISSING USABLE PRICE</span>
+            </div>
+            <div class="cs-stat-box">
+              <span class="cs-stat-num">6</span>
+              <span class="cs-stat-label">ANALYTICAL SQL OBJECTS</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. The Approach -->
+        <section id="the-approach" class="cs-editorial-section">
+          <h2>The Approach</h2>
+          <p>Raw Inside Airbnb CSV files were ingested, audited, and transformed inside Microsoft SQL Server across four structured stages:</p>
+
+          <ul class="cs-bullet-list">
+            <li><strong>Raw Landing &amp; Typed Staging:</strong> Loaded London listings and review summaries into SQL Server via <code>BULK INSERT</code>, then applied <code>TRY_CAST</code> and <code>NULLIF</code> validation into typed staging tables.</li>
+            <li><strong>Cleaning &amp; Window-Function Benchmarking:</strong> Standardized superhost flags, parsed currency strings into <code>DECIMAL(10,2)</code>, and computed <code>estimated_booked_nights</code> (<code>365 - availability_365</code>). Applied <code>PERCENT_RANK()</code>, <code>NTILE(4)</code>, <code>PERCENTILE_CONT</code>, and <code>ROW_NUMBER()</code> to analyse price distributions and neighbourhood-level rankings.</li>
+            <li><strong>Saturation &amp; Host Cohort Materialization:</strong> Created neighbourhood-level KPI and saturation datasets (retaining unpriced records and flagging neighbourhoods as <code>High saturation risk</code> when <code>saturation_index &gt; 1.5</code> and <code>pct_entire_home &gt; 0.7</code>, <code>Above average</code> when <code>&gt; 1.0</code>, and <code>Below average</code> otherwise) alongside cohort retention analysis to measure monthly host review-activity retention using <code>DATEDIFF(MONTH, ...)</code>.</li>
+            <li><strong>BI Export &amp; Excel Reporting Layer:</strong> Exposed a flattened fact view and connected a formula-driven Excel dashboard featuring interactive dropdown filters (<code>Room Type</code>, <code>Host Type</code>, <code>Price Band</code>) and a Kepler.gl geospatial map link.</li>
+          </ul>
+
+          <!-- Pipeline Diagram -->
+          <div class="pipeline-wrapper" style="margin-top: 32px;">
+            <div class="pipeline-container">
+              <div class="pipeline-step">
+                <div class="step-badge">01</div>
+                <div class="step-card">
+                  <div class="step-title">Raw CSV Ingestion &amp; Staging</div>
+                  <p class="step-desc">91,954 London listings and review history loaded into raw landing and typed staging tables</p>
+                </div>
+              </div>
+              <div class="pipeline-arrow">&darr;</div>
+              <div class="pipeline-step">
+                <div class="step-badge">02</div>
+                <div class="step-card">
+                  <div class="step-title">Cleaning &amp; Price Benchmarking</div>
+                  <p class="step-desc">Currency parsing, superhost standardization, and neighbourhood percentile/quartile views</p>
+                  <span class="step-tag">T-SQL Window Functions</span>
+                </div>
+              </div>
+              <div class="pipeline-arrow">&darr;</div>
+              <div class="pipeline-step">
+                <div class="step-badge">03</div>
+                <div class="step-card">
+                  <div class="step-title">Saturation &amp; Cohort Tables</div>
+                  <p class="step-desc">Materialized borough KPIs, saturation risk indices, and host review-activity cohorts</p>
+                  <span class="step-tag">CTEs &amp; Materialized Tables</span>
+                </div>
+              </div>
+              <div class="pipeline-arrow">&darr;</div>
+              <div class="pipeline-step">
+                <div class="step-badge">04</div>
+                <div class="step-card">
+                  <div class="step-title">BI Fact View &amp; Excel Dashboard</div>
+                  <p class="step-desc">Flattened <code>dbo.vw_bi_main_fact</code> feeding live Excel visuals and Kepler.gl mapping</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="figcaption">Figure 1: End-to-end SQL Server geospatial and pricing analytics pipeline to Excel and Kepler.gl.</p>
+
+          <p><strong>Core Analytical Logic:</strong> Neighbourhood pricing positions, estimated occupancy proxies, and saturation risk flags are computed natively in T-SQL:</p>
+          <pre><code>-- Estimated Booked Nights Proxy
+estimated_booked_nights = 365 - availability_365
+
+-- Derived recent-demand proxy (reviews_per_month is empty in snapshot)
+reviews_per_month = CAST(ISNULL(number_of_reviews_ltm, 0) / 12.0 AS DECIMAL(6,2))
+
+-- Neighbourhood Price Position
+PricePctRank = PERCENT_RANK() OVER (PARTITION BY neighbourhood ORDER BY price)
+PriceQuartile = NTILE(4) OVER (PARTITION BY neighbourhood ORDER BY price)
+NeighbourhoodMedian = PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY price) OVER (PARTITION BY neighbourhood)
+
+-- Saturation Risk Classification
+saturation_flag = CASE
+  WHEN saturation_index > 1.5 AND pct_entire_home > 0.7 THEN 'High saturation risk'
+  WHEN saturation_index > 1.0 THEN 'Above average'
+  ELSE 'Below average'
+END</code></pre>
+        </section>
+
+        <!-- 3. Key Decisions -->
+        <section id="key-decisions" class="cs-editorial-section">
+          <h2>Key Decisions</h2>
+
+          <div class="cs-accordion">
+            <details class="cs-accordion-item">
+              <summary>
+                <span class="acc-num">01</span>
+                <span class="acc-title">Retaining Unpriced Listings for Saturation Audits</span>
+                <span class="acc-icon">+</span>
+              </summary>
+              <div class="acc-body">
+                <p>Only 59,905 of 91,954 London listings (65%) had usable positive prices. While pricing views filter to valid priced listings, wider listing and neighbourhood datasets deliberately retain unpriced records to track <code>pct_unpriced</code> and avoid undercounting borough supply.</p>
+              </div>
+            </details>
+
+            <details class="cs-accordion-item">
+              <summary>
+                <span class="acc-num">02</span>
+                <span class="acc-title">First-Review Month as a Proxy for Host Cohorts</span>
+                <span class="acc-icon">+</span>
+              </summary>
+              <div class="acc-body">
+                <p>Because <code>host_since</code> was unpopulated in the London snapshot, host retention cohorts were based on each host's first recorded review month, explicitly labeled as <strong>host review-activity retention</strong> (validated at 100% in Month 0) rather than confirmed host churn. Hosts with no recorded reviews are excluded, and hosts with multiple listings are counted once per activity month.</p>
+              </div>
+            </details>
+
+            <details class="cs-accordion-item">
+              <summary>
+                <span class="acc-num">03</span>
+                <span class="acc-title">Repeatable Pipeline &amp; Materialized Summary Tables</span>
+                <span class="acc-icon">+</span>
+              </summary>
+              <div class="acc-body">
+                <p>Used <code>DROP ... IF EXISTS</code>, <code>TRY_CAST</code>, and materialized summary tables alongside a single flattened view so Excel, Power BI, or Tableau can refresh cleanly without recomputing heavy window logic on every query.</p>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <!-- 4. The Outcome -->
+        <section id="the-outcome" class="cs-editorial-section">
+          <h2>The Outcome</h2>
+          <p>The SQL Server pipeline and Excel dashboard reveal a highly concentrated London market: across <strong>59,905 cleaned priced listings</strong>, the average nightly rate is <strong>&pound;248.35</strong>, <strong>25.0%</strong> of listings are hosted by Superhosts, and estimated booked nights average <strong>142.9 nights/year</strong>. Entire Home/Apt listings dominate supply with <strong>40,521 listings (&pound;309 avg)</strong>, followed by Private Rooms at <strong>19,085 (&pound;122 avg)</strong>, Shared Rooms at <strong>165 (&pound;74 avg)</strong>, and Hotel Rooms at <strong>134 (&pound;263 avg)</strong>.</p>
+          <p>Central boroughs drive both price premiums and saturation risk. <strong>Westminster</strong> leads median price (£282) and tops the saturation leaderboard with <strong>8,181 listings</strong> (78% entire homes, Saturation Index <strong>3.29</strong>), followed by <strong>Kensington and Chelsea</strong> (5,526 listings, 81% entire homes, Index <strong>2.22</strong>) and <strong>Camden</strong> (4,593 listings, 73% entire homes, Index <strong>1.84</strong>)—all flagged as <strong>High Saturation Risk</strong>. In the 2025 host review-activity cohort heatmap, Month-1 active review rates range from <strong>76% to 91%</strong>, tapering to <strong>17%</strong> by Month 12 for the 2025-01 cohort.</p>
+
+<!-- 3-Column Outcome KPI Stat Grid -->
+          <div class="cs-stat-grid">
+            <div class="cs-stat-box">
+              <span class="cs-stat-num">59,905</span>
+              <span class="cs-stat-label">CLEANED PRICED LISTINGS</span>
+            </div>
+            <div class="cs-stat-box">
+              <span class="cs-stat-num">&pound;248.35</span>
+              <span class="cs-stat-label">AVERAGE NIGHTLY PRICE</span>
+            </div>
+            <div class="cs-stat-box">
+              <span class="cs-stat-num">25.0%</span>
+              <span class="cs-stat-label">SUPERHOST SHARE</span>
+            </div>
+          </div>         
+
+ <!-- Database Objects Summary Table -->
+          <div class="summary-box" style="padding: 0; overflow: hidden; margin: 28px 0;">
+            <table style="width: 100%; border-collapse: collapse; font-size: 0.92rem; text-align: left;">
+              <thead>
+                <tr style="border-bottom: 1px solid var(--line); background: rgba(255,255,255,0.03);">
+                  <th style="padding: 14px 18px; font-family: var(--font-mono); color: var(--text-muted);">SQL Server Object</th>
+                  <th style="padding: 14px 18px; font-family: var(--font-mono); color: var(--text-muted);">SQL Techniques Used</th>
+                  <th style="padding: 14px 18px; font-family: var(--font-mono); color: var(--text-muted);">Analytical Output</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr style="border-bottom: 1px solid var(--line);">
+                  <td style="padding: 14px 18px; font-weight: 600; color: #38BDF8;">vw_listings_clean</td>
+                  <td style="padding: 14px 18px;">Currency parsing &amp; <code>DECIMAL(10,2)</code> cast</td>
+                  <td style="padding: 14px 18px;">Cleaned priced listings &amp; est. booked nights</td>
+                </tr>
+                <tr style="border-bottom: 1px solid var(--line);">
+                  <td style="padding: 14px 18px; font-weight: 600; color: #38BDF8;">vw_price_percentile_by_neighbourhood</td>
+                  <td style="padding: 14px 18px;"><code>PERCENT_RANK</code>, <code>NTILE(4)</code>, <code>PERCENTILE_CONT</code></td>
+                  <td style="padding: 14px 18px;">Borough price ranks, quartiles &amp; median variance</td>
+                </tr>
+                <tr style="border-bottom: 1px solid var(--line);">
+                  <td style="padding: 14px 18px; font-weight: 600; color: #38BDF8;">tbl_neighbourhood_kpis</td>
+                  <td style="padding: 14px 18px;">Materialized borough aggregations</td>
+                  <td style="padding: 14px 18px;">Supply, avg/median price, superhost &amp; share of city</td>
+                </tr>
+                <tr style="border-bottom: 1px solid var(--line);">
+                  <td style="padding: 14px 18px; font-weight: 600; color: #38BDF8;">tbl_neighbourhood_saturation</td>
+                  <td style="padding: 14px 18px;">Full-supply audit &amp; risk flagging</td>
+                  <td style="padding: 14px 18px;"><code>% unpriced</code>, <code>% entire home</code> &amp; saturation index</td>
+                </tr>
+                <tr style="border-bottom: 1px solid var(--line);">
+                  <td style="padding: 14px 18px; font-weight: 600; color: #38BDF8;">tbl_host_cohort_retention</td>
+                  <td style="padding: 14px 18px;">CTEs &amp; <code>DATEDIFF(MONTH, ...)</code></td>
+                  <td style="padding: 14px 18px;">Monthly host review-activity retention rates</td>
+                </tr>
+                <tr>
+                  <td style="padding: 14px 18px; font-weight: 600; color: #38BDF8;">vw_bi_main_fact</td>
+                  <td style="padding: 14px 18px;">Flattened multi-object reporting join</td>
+                  <td style="padding: 14px 18px;">Single BI export view for Excel, Power BI &amp; Tableau</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>Because the flattened view decouples data cleaning and window calculations from the presentation layer, the same SQL Server backend can feed recurring quarterly snapshots into Power BI, Tableau, or Excel with zero changes to downstream dashboards.</p>
+        </section>
+
+        <!-- 5. Visual Artifacts -->
+        <section id="visual-artifacts" class="cs-editorial-section">
+          <h2>Visual Artifacts</h2>
+          <p>Click report screen below to open the interactive Excel dashboard validating the London Inside Airbnb pipeline.</p>
+
+          <div class="dashboard-gallery-vertical">
+
+            <!-- Main Excel Dashboard -->
+            <figure class="artifact-card" style="margin: 0;">
+              <div class="artifact-card-header">
+                <span class="artifact-label">Executive Dashboard &middot; Inside Airbnb London</span>
+                <span class="artifact-badge">Excel</span>
+              </div>
+              <a href="https://github.com/chooladevapiyasiri/SQL_Project_Portfolio/tree/main/London%20Inside%20Airbnb%20Pricing%20Analysis/Excel%20Dashboard" target="_blank" rel="noopener" class="dash-card-large artifact-media--dark" style="border: none; border-radius: 0;">
+              <div class="artifact-media">
+                <img src="assets/london_airbnb/Inside_Airbnb_London_Dashboard.png" alt="Inside Airbnb London — Advanced Analytics Dashboard (Excel)" class="dash-card-large-img" loading="lazy">
+              </div>
+              </a>
+              <figcaption class="artifact-caption">
+                <strong>Inside Airbnb London | Advanced Analytics Dashboard:</strong> Live formula-connected Excel dashboard featuring KPI cards, Top 10 neighbourhoods by median price, room-type supply &amp; pricing, supply vs. median price scatter, Top 10 saturation leaderboard, 2025 host review-activity cohort heatmap, and a Kepler.gl geospatial map preview.
+              </figcaption>
+            </figure>
+          </div>
+         </section>
+
+      </main>
+    </div>
+
+    <!-- Full-page horizontal separator line -->
+    <div class="home-divider"></div>
+
+    <!-- Right-aligned text links row -->
+    <div class="social-row">
+      <a href="https://www.linkedin.com/in/chooladevapiyasiri/" target="_blank" rel="noopener">LINKEDIN</a>
+      <a href="mailto:chooladeva.lp@gmail.com">EMAIL</a>
+      <a href="https://github.com/chooladevapiyasiri" target="_blank" rel="noopener">GITHUB</a>
+      <a href="../contact.html">CONTACT</a>
+      <a href="../chatbot.html">ASK PORTFOLIO</a>
+    </div> 
+
+    <!-- Content-width horizontal line below social row -->
+    <div class="home-content-divider"></div>
+
+    <!-- Copyright notice -->
+    <p class="copyright-text">&copy; 2026 Chooladeva Piyasiri. All rights reserved.</p>
+  </div>
+</div> 
+
+<!-- Scroll-Spy Script for "ON THIS PAGE" Sidebar -->
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const sections = document.querySelectorAll('.cs-editorial-section');
+    const navLinks = document.querySelectorAll('.cs-toc-link');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = entry.target.getAttribute('id');
+          navLinks.forEach(link => {
+            link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
+          });
+        }
+      });
+    }, {
+      rootMargin: '-20% 0px -65% 0px',
+      threshold: 0
+    });
+
+    sections.forEach(sec => observer.observe(sec));
+  });
+</script>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const nav = document.querySelector('.topnav');
+    const toggle = document.querySelector('.nav-toggle');
+    if (nav && toggle) {
+      toggle.addEventListener('click', () => {
+        const isOpen = nav.classList.toggle('menu-open');
+        toggle.setAttribute('aria-expanded', String(isOpen));
+      });
+    }
+  });
+</script>
+</body>
+</html>
