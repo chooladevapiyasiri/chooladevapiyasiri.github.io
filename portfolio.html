@@ -60,7 +60,7 @@
             <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
           </svg>
           <input type="text" id="project-search" placeholder="search_projects( )" autocomplete="off">
-          <span id="project-count" class="project-count">14 of 14</span>
+          <span id="project-count" class="project-count">15 of 15</span>
         </div>
 
 <div class="filter-group">
@@ -70,6 +70,7 @@
             <button type="button" class="filter-pill" data-type="tool" data-value="SQL">SQL</button>
             <button type="button" class="filter-pill" data-type="tool" data-value="Power BI">Power BI</button>
             <button type="button" class="filter-pill" data-type="tool" data-value="Tableau">Tableau</button>
+            <button type="button" class="filter-pill" data-type="tool" data-value="Excel">Excel</button>
             <button type="button" class="filter-pill" data-type="tool" data-value="Figma">Figma</button>
             <button type="button" class="filter-pill" data-type="tool" data-value="Vega">Vega</button>
             <button type="button" class="filter-pill" data-type="tool" data-value="PyTorch">PyTorch</button>
@@ -164,6 +165,26 @@
             <h3>Olist E-Commerce — Multi-Table Cleaning, EDA &amp; Tableau BI</h3>
             <p>Built a grain-safe Python ETL pipeline and Tableau executive suite integrating nine relational tables (~1.55M raw rows, 99,441 orders) with 37 auditable checks and 99.7% payment reconciliation. The analysis revealed that late deliveries drop review scores from 4.32 to 1.70 stars, 17.7% of sellers drive 80% of revenue, and 97.0% of customers are one-time buyers.</p>
             <a class="view" href="projects/olist-ecommerce-eda.html">View case study &rarr;</a>
+          </div>
+        </div>
+
+<!-- Card 16: London Inside Airbnb Pricing Analysis -->
+        <div class="proj-card" data-tools="SQL,Excel" data-skills="EDA & Data Cleaning,Data Warehousing & Schema Design,ETL & Data Pipelines,Data Storytelling">
+          <div class="proj-card-img">
+            <img src="projects/assets/london_airbnb/Airbnb_London.jpeg" alt="London Inside Airbnb Pricing Analysis Excel Dashboard Screenshot">
+          </div>
+          <div class="proj-card-content">
+            <div class="proj-tags">
+              <span class="tag">SQL</span>
+              <span class="tag">EXCEL</span>
+              <span class="tag">EDA &amp; DATA CLEANING</span>
+              <span class="tag">DATA WAREHOUSING &amp; SCHEMA DESIGN</span>
+              <span class="tag">ETL &amp; DATA PIPELINES</span>
+              <span class="tag">DATA STORYTELLING</span>
+            </div>
+            <h3>London Inside Airbnb Pricing Analysis</h3>
+            <p>Built a six-object SQL Server pipeline and formula-driven Excel dashboard processing 91,954 raw London listings (59,905 priced) to benchmark neighbourhood rates, saturation risk, and host review-activity cohorts. The analysis revealed a £248.35 average nightly rate (25.0% Superhost share), flagged central boroughs like Westminster (3.29 saturation index, £282 median) as high housing-saturation risks, and tracked 2025 Month-1 host review retention ranging from 76% to 91%.</p>
+            <a class="view" href="projects/london-airbnb-analysis.html">View case study &rarr;</a>
           </div>
         </div>
 
@@ -422,7 +443,7 @@
 <!-- Search & Pill Filtering Script -->
 <script>
   document.addEventListener('DOMContentLoaded', () => {
-const nav = document.querySelector('.topnav');
+    const nav = document.querySelector('.topnav');
     const toggle = document.querySelector('.nav-toggle');
     if (nav && toggle) {
       toggle.addEventListener('click', () => {
