@@ -52,6 +52,25 @@
   "outcomes": "Achieved 99.7% payment reconciliation (R$15.85M payments vs. R$15.84M items + freight) with a 97.02% delivered rate, 6.8% late rate, and 10.2-day median delivery (vs. 23.2-day promise); uncovered a Black Friday peak of 7,421 orders (R$1.17M GMV), severe rating drops on delays (4.32 stars 8+ days early vs. 1.70 stars 8+ days late; 79.3% 1–2 star reviews), 80/20 seller concentration (540 sellers / 17.7% driving 80% of item revenue), 78.3% credit card payment value share, and 97.0% one-time buyers (92,096 of 94,983)."
 },
 {
+  "title": "London Inside Airbnb Pricing Analysis",
+  "slug": "london-airbnb-analysis",
+  "url": "projects/london-airbnb-analysis.html",
+  "tools": [
+    "SQL",
+    "T-SQL",
+    "SQL Server",
+    "Excel",
+    "Kepler.gl",
+    "EDA & Data Cleaning",
+    "Data Warehousing & Schema Design",
+    "ETL & Data Pipelines"
+  ],
+  "summary": "End-to-end Microsoft SQL Server data pipeline and formula-connected Excel analytics dashboard analyzing 91,954 London Airbnb listings (59,905 priced) to benchmark neighbourhood prices, flag housing saturation risk, and track host review-activity cohorts.",
+  "pipeline": "Loaded Inside Airbnb London listings and review history into SQL Server via BULK INSERT with TRY_CAST and NULLIF validation; standardized superhost flags, parsed currency strings into DECIMAL(10,2), and materialized 6 analytical SQL objects (including vw_listings_clean, vw_price_percentile_by_neighbourhood, tbl_neighbourhood_kpis, tbl_neighbourhood_saturation, tbl_host_cohort_retention, and flattened vw_bi_main_fact) feeding a live Excel dashboard and Kepler.gl map.",
+  "analysis": "Computed estimated booked nights (365 - availability_365) and derived reviews_per_month proxies; applied PERCENT_RANK(), NTILE(4), PERCENTILE_CONT(0.5), and ROW_NUMBER() for borough price benchmarking; classified saturation risk (High saturation risk when saturation_index > 1.5 and pct_entire_home > 0.7) while retaining unpriced records (~35%) to prevent supply undercounting; and tracked monthly host review-activity cohorts using DATEDIFF(MONTH, ...) from each host's first recorded review month.",
+  "outcomes": "Across 59,905 cleaned priced listings, uncovered a £248.35 average nightly rate, 25.0% Superhost share, and 142.9 estimated booked nights/year, led by Entire Home/Apt supply (40,521 listings, £309 avg) vs. Private Rooms (19,085, £122 avg); flagged Westminster (8,181 listings, £282 median, 78% entire homes, 3.29 saturation index), Kensington and Chelsea (5,526, 81% entire homes, 2.22 index), and Camden (4,593, 73% entire homes, 1.84 index) as High Saturation Risk; and measured 2025 Month-1 host review-activity retention at 76%–91% tapering to 17% by Month 12 (2025-01 cohort)."
+},  
+{
   "title": "NYC TLC Taxi Trip Data — Large-Scale Data Cleaning & EDA",
   "slug": "nyc-taxi-eda",
   "url": "projects/nyc-taxi-eda.html",
